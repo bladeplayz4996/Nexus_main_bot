@@ -1,0 +1,48 @@
+// Single schema transformation used by the runtime and Termux manifest.
+const str=(name,description,required=true,extra={})=>({type:3,name,description,required,max_length:2000,...extra});
+const int=(name,description,min_value,max_value,required=true)=>({type:4,name,description,required,min_value,max_value});
+const sel=(name,description,values,required=true)=>str(name,description,required,{choices:values.map(value=>({name:value,value}))});
+const usr=(name='user',required=true)=>({type:6,name,description:'Server member',required});
+const role=(name='role',required=true)=>({type:8,name,description:'Server role',required});
+const att=(name,description)=>({type:11,name,description,required:false});
+const sub=(name,description,options=[])=>({type:1,name,description,options});
+const grp=(name,description,options)=>({type:2,name,description,options});
+const clone=x=>structuredClone(x);
+export function upgradedDefinitions(input){
+ const old=new Map(input.filter(x=>(x.type??1)===1).map(c=>[c.name,c]));const by=n=>clone(old.get(n));
+ const leaf=(n,s,g)=>clone((g?old.get(n).options.find(o=>o.name===g).options:old.get(n).options).find(o=>o.name===s));
+ const root=(name,description,options,from,permission)=>{const base=by(from??name)??{type:1,integration_types:[0],contexts:[0]};return {...base,name,description,options,...(permission!==undefined?{default_member_permissions:permission}: {})}};
+ const out=new Map([...old].map(([k,v])=>[k,clone(v)]));
+ const set=(...a)=>{const c=root(...a);out.set(c.name,c)};
+ const remove=(...names)=>names.forEach(n=>out.delete(n));
+ const addLeaf=(n,s,desc,from)=>sub(s,desc,by(from).options);
+ const f=by('fun'); f.options=f.options.filter(o=>o.name!=='complaint');f.options.push({...leaf('tools','choose','tools'),description:'Randomly choose from comma-separated options'});out.set('fun',f);
+ set('complaint','Share a lighthearted complaint with an opted-in member',leaf('fun','complaint').options,'fun');
+ set('coin','Add or remove coins from a member wallet', ['credit','debit'].map(n=>addLeaf('coin',n,by(n).description,n)),'credit','8');
+ set('leaderboard','View overall, weekly or monthly server XP rankings',[sel('period','Leaderboard period (default overall)',['weekly','monthly'],false)],'lb');
+ set('add','Owner only: add or remove experience or levels',[usr(),sel('type','XP or levels',['xp','level']),sel('adjust','Add or remove',['add','remove']),int('amount','Amount',1,1000000)],'lb','8');
+ const game=by('game');game.options.push(addLeaf('game','score','View game scores and rankings','gamescore'));out.set('game',game);
+ const meme=by('meme');meme.description='Find random, relatable or community memes';meme.options=meme.options.filter(o=>!['pokecard','yugioh'].includes(o.name));out.set('meme',meme);
+ set('lookup','Find weather, definitions, GitHub, Steam and timezones',by('tools').options.find(o=>o.name==='lookup').options.filter(o=>o.name!=='translate'),'tools');
+ set('tools','Convert common units or generate Discord timestamps',by('tools').options.find(o=>o.name==='tools').options.filter(o=>o.name!=='choose'),'tools');
+ const reason=by('reason');reason.description='Update a case reason and optionally attach private image evidence';reason.options.push(att('evidence','Select a private evidence image (up to 1 MB)'));out.set('reason',reason);
+ const auto=by('auto'),roast=auto.options.find(o=>o.name==='roast');auto.options=[grp('selfroast','Manage your own automatic roasts',roast.options.slice(0,3).map(o=>({...o,name:o.name==='hourly-list'?'view':o.name}))),{...roast,description:'Manage your personal keyword and mention roast rules.',options:roast.options.slice(3)},auto.options.find(o=>o.name==='wlcm')];out.set('auto',auto);
+ const trigger=by('trigger');trigger.options=trigger.options.filter(o=>o.name!=='run');out.set('trigger',trigger);
+ set('announce','Post an announcement using a saved template or a new message',[by('announce').options[0],sel('type','Message format',['plain','embed']),sel('source','Message source',['template','new']),str('template','Choose an existing template',false,{autocomplete:true,max_length:100})],'announce');
+ set('form','Open an available application form',[str('choose','Choose an available form',true,{autocomplete:true,max_length:100})],'form');
+ const poll=by('poll');poll.description='Create a poll with 2 to 10 choices and an optional image';for(let n=3;n<=10;n++)poll.options.push(str('option'+n,'Choice '+n,false,{max_length:80}));poll.options.push(att('image','Optional picture from your device'));out.set('poll',poll);
+ const server=by('server');server.options=server.options.filter(o=>o.type===1&&!/^(count-|voice-)/.test(o.name));out.set('server',server);
+ set('manage','Staff moderation, case materials and emergency tools',by('server').options.find(o=>o.name==='manage').options,'server');
+ set('count','Manage server counting progress',['status','reset'].map(n=>({...leaf('server','count-'+n),name:n})),'server');
+ set('voice','Manage voice channel capacity, access and member transfers',[sub('limit','Set member limit',[int('limit','Member limit',0,99)]),sub('lock','Lock the room for new members temporarily',[int('period','Minutes before unlock',1,1440,false)]),sub('unlock','Restore original voice access'),sub('transfer','Move a member to another voice channel',[usr(),{type:7,name:'channel',description:'Destination voice channel',required:true,channel_types:[2,13]}])],'server');
+ set('suggest','Submit suggestions or view them as staff',[sub('give','Submit a community suggestion',by('suggest').options),sub('view','Staff: view submitted suggestions')],'suggest');
+ const roles=by('role');const many=[usr(),role(),...Array.from({length:4},(_,i)=>role('role'+(i+2),false))];roles.options=[sub('add','Assign one or several roles to a member',many),sub('remove','Remove one or several roles from a member',many),grp('temporary','Manage time-limited roles',[{...leaf('role','temporary'),name:'single'},sub('mass','Grant a temporary role to selected members',[str('members','Space or comma-separated member IDs or mentions'),role(),int('minutes','Duration in minutes',1,43200)]),sub('view','View pending temporary roles')]),grp('mass','Manage roles for multiple members',['add','remove'].map(op=>sub(op,(op==='add'?'Assign':'Remove')+' a role for selected or all members',[role(),sel('scope','Select target scope',['selected','all']),str('members','Member IDs or mentions for selected scope',false),{type:5,name:'confirm',description:'Confirm mass role changes',required:false}])) )];out.set('role',roles);
+ const invite=by('invite');invite.options=invite.options.filter(o=>o.name!=='count').map(o=>o.name==='leaderboard'?{...o,name:'lb',description:'Rank members by total invites',options:[...o.options,{...sel('period','Leaderboard time period',['all','1','7','30','90','365'],false),choices:[['All time','all'],['Last 24 hours','1'],['Last 7 days','7'],['Last 30 days','30'],['Last 90 days','90'],['Last year','365']].map(([name,value])=>({name,value}))}]}:o);out.set('invite',invite);
+ const emoji=by('emoji');emoji.options=emoji.options.map(o=>o.name==='steal'?sub('steal','Import up to 30 custom emojis with their original names',[str('emoji','Paste up to 30 custom emojis')]):o);out.set('emoji',emoji);
+ const sticker=by('sticker');sticker.options.push(sub('steal','Import stickers sent within the next two minutes'));out.set('sticker',sticker);
+ set('social','Private friend list, profile and letters',[sub('view','View your friends and best friend'),sub('profile','View your private social profile'),sub('letter','Send a private letter to a friend',[usr(),str('message','Letter')]),sub('bff','Choose a consenting best friend',[usr()]),grp('frnd','Manage your friends',[sub('list','List friends'),sub('add','Add a consenting friend',[usr()])])],'social');
+ set('bond','Private mutual relationship requests, stats and letters',[sub('purpose','Propose or respond to a private mutual bond request',[usr('user',false),sel('action','Request action',['propose','accept','decline','opt-in','opt-out'],false),str('id','Request ID for accept or decline',false)]),sub('view','View your bond'),sub('stats','View bond duration'),sub('break','End your bond'),sub('hug','Send a private hug to your partner'),sub('letter','Send your partner a private letter',[str('message','Letter')])],'social');
+ const backup=by('backup');backup.description='Owner only: privately snapshot roles, channels and permission overwrites';out.set('backup',backup);
+ remove('credit','debit','lb','gamescore','privacy','verify','studio');
+ return [...out.values(),...input.filter(c=>(c.type??1)!==1).map(clone)];
+}

@@ -1,0 +1,165 @@
+/* Adapted from Testify index.css under MIT: dashboard/interface/design/TESTIFY-MIT.txt. */
+@font-face {
+	font-family: "Rubik";
+	src: url("/fonts/rubik-latin.woff2") format("woff2");
+	font-weight: 300 900;
+	font-display: swap;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Rubik";
+	src: url("/fonts/rubik-latin-ext.woff2") format("woff2");
+	font-weight: 300 900;
+	font-display: swap;
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Rubik";
+	src: url("/fonts/rubik-cyrillic.woff2") format("woff2");
+	font-weight: 300 900;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-latin-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-latin-ext-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-cyrillic-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-latin-700.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+		U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-latin-ext-700.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Fira Mono";
+	src: url("/fonts/fira-mono-cyrillic-700.woff2") format("woff2");
+	font-weight: 700;
+	font-display: swap;
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+
+:root[data-theme="light"]{
+ --color-background:#f2f3f6;
+ --color-foreground:#1b1e24;
+ --color-muted:#e7e9ee;
+ --color-muted-foreground:#565d6b;
+ --color-card:#ffffff;
+ --color-popover:#ffffff;
+ --color-border:#d9dde4;
+ --color-input:#767d8a;
+ --color-sidebar:#e7e9ee;
+ --color-primary:#8a2a6b;
+ --color-accent:#7a2260;
+ --color-accent-wash:#f6e9f2;
+ --color-ring:#8a2a6b;
+ --color-success:#047857;
+ --color-warning:#a16207;
+ --color-destructive:#b91c1c;
+ --color-destructive-text:#b91c1c;
+ --color-hue-violet:#6d28d9;
+ --color-hue-amber:#a16207;
+ --color-hue-red:#b91c1c;
+ --color-hue-green:#047857;
+ --color-hue-blue:#1d4ed8;
+ --color-hue-pink:#be185d;
+ --color-primary-foreground:#fff;
+}
+:root[data-theme="light"][data-accent="plum"]{--color-primary:#8a2a6b;--color-accent:#7a2260;--color-accent-wash:#f6e9f2;--color-ring:#8a2a6b;}
+:root[data-theme="light"][data-accent="indigo"]{--color-primary:#4338ca;--color-accent:#3730a3;--color-accent-wash:#f0effa;--color-ring:#4338ca;}
+:root[data-theme="light"][data-accent="blue"]{--color-primary:#1d4ed8;--color-accent:#1e40af;--color-accent-wash:#ecf0fa;--color-ring:#1d4ed8;}
+:root[data-theme="light"][data-accent="sky"]{--color-primary:#0369a1;--color-accent:#075985;--color-accent-wash:#e6f2f8;--color-ring:#0369a1;}
+:root[data-theme="light"][data-accent="cyan"]{--color-primary:#0e7490;--color-accent:#155e75;--color-accent-wash:#e3f3f7;--color-ring:#0e7490;}
+:root[data-theme="light"][data-accent="teal"]{--color-primary:#0f766e;--color-accent:#115e59;--color-accent-wash:#ddf5f3;--color-ring:#0f766e;}
+:root[data-theme="light"][data-accent="emerald"]{--color-primary:#047857;--color-accent:#065f46;--color-accent-wash:#def5ef;--color-ring:#047857;}
+:root[data-theme="light"][data-accent="amber"]{--color-primary:#b45309;--color-accent:#92400e;--color-accent-wash:#f8efe7;--color-ring:#b45309;}
+:root[data-theme="light"][data-accent="orange"]{--color-primary:#c2410c;--color-accent:#9a3412;--color-accent-wash:#f9eee9;--color-ring:#c2410c;}
+:root[data-theme="light"][data-accent="rose"]{--color-primary:#be123c;--color-accent:#9f1239;--color-accent-wash:#faedf0;--color-ring:#be123c;}
+:root[data-theme="light"][data-accent="pink"]{--color-primary:#be185d;--color-accent:#9d174d;--color-accent-wash:#faedf2;--color-ring:#be185d;}
+:root[data-theme="light"][data-accent="slate"]{--color-primary:#475569;--color-accent:#334155;--color-accent-wash:#eef0f4;--color-ring:#475569;}
+:root[data-theme="light"][data-accent="custom"]{--color-primary:var(--custom-primary-light);--color-accent:var(--custom-accent-light);--color-accent-wash:var(--custom-wash-light);--color-ring:var(--custom-primary-light);}
+
+:root[data-theme="dark"]{
+ --color-background:#1f2125;
+ --color-foreground:#eceef1;
+ --color-muted:#33363c;
+ --color-muted-foreground:#a2a7b0;
+ --color-card:#282b30;
+ --color-popover:#2e3137;
+ --color-border:#383c43;
+ --color-input:#7d838e;
+ --color-sidebar:#191b1f;
+ --color-primary:#bf3a94;
+ --color-accent:#e08ac4;
+ --color-accent-wash:#3a2433;
+ --color-ring:#e08ac4;
+ --color-success:#3ddc97;
+ --color-warning:#fbbf24;
+ --color-destructive:#dc2626;
+ --color-destructive-text:#f87171;
+ --color-hue-violet:#a78bfa;
+ --color-hue-amber:#fbbf24;
+ --color-hue-red:#f87171;
+ --color-hue-green:#3ddc97;
+ --color-hue-blue:#60a5fa;
+ --color-hue-pink:#f472b6;
+ --color-primary-foreground:#fff;
+}
+:root[data-theme="dark"][data-accent="plum"]{--color-primary:#bf3a94;--color-accent:#e08ac4;--color-accent-wash:#3a2433;--color-ring:#e08ac4;}
+:root[data-theme="dark"][data-accent="indigo"]{--color-primary:#6961d5;--color-accent:#a5b4fc;--color-accent-wash:#2a2849;--color-ring:#a5b4fc;}
+:root[data-theme="dark"][data-accent="blue"]{--color-primary:#3a66e5;--color-accent:#93c5fd;--color-accent-wash:#242b42;--color-ring:#93c5fd;}
+:root[data-theme="dark"][data-accent="sky"]{--color-primary:#0376b4;--color-accent:#7dd3fc;--color-accent-wash:#1d2e37;--color-ring:#7dd3fc;}
+:root[data-theme="dark"][data-accent="cyan"]{--color-primary:#0f7997;--color-accent:#67e8f9;--color-accent-wash:#1c2e34;--color-ring:#67e8f9;}
+:root[data-theme="dark"][data-accent="teal"]{--color-primary:#107e75;--color-accent:#5eead4;--color-accent-wash:#1a2f2e;--color-ring:#5eead4;}
+:root[data-theme="dark"][data-accent="emerald"]{--color-primary:#04805c;--color-accent:#6ee7b7;--color-accent-wash:#1a3029;--color-ring:#6ee7b7;}
+:root[data-theme="dark"][data-accent="amber"]{--color-primary:#b65409;--color-accent:#fcd34d;--color-accent-wash:#37291e;--color-ring:#fcd34d;}
+:root[data-theme="dark"][data-accent="orange"]{--color-primary:#c7430c;--color-accent:#fdba74;--color-accent-wash:#3b2720;--color-ring:#fdba74;}
+:root[data-theme="dark"][data-accent="rose"]{--color-primary:#dc1546;--color-accent:#fda4af;--color-accent-wash:#41232a;--color-ring:#fda4af;}
+:root[data-theme="dark"][data-accent="pink"]{--color-primary:#d71b69;--color-accent:#f9a8d4;--color-accent-wash:#40232f;--color-ring:#f9a8d4;}
+:root[data-theme="dark"][data-accent="slate"]{--color-primary:#5f718c;--color-accent:#cbd5e1;--color-accent-wash:#252c37;--color-ring:#cbd5e1;}
+:root[data-theme="dark"][data-accent="custom"]{--color-primary:var(--custom-primary-dark);--color-accent:var(--custom-accent-dark);--color-accent-wash:var(--custom-wash-dark);--color-ring:var(--custom-accent-dark);}

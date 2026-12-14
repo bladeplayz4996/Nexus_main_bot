@@ -1,0 +1,2 @@
+export const cardFonts=["sans-serif", "serif", "monospace", "Barlow Condensed", "Bebas Neue", "Bodoni Moda", "Carlito", "Caveat", "Cormorant Garamond", "DM Mono", "DM Sans", "Eczar", "Fraunces", "IBM Plex Sans", "Inter", "Jost", "Lato", "Lora", "Manrope", "Merriweather", "Montserrat", "Nunito", "Oswald", "Playfair Display", "Poppins", "Raleway", "Roboto", "Space Grotesk", "Work Sans"];
+export const cardFont=value=>cardFonts.includes(value)?value:"sans-serif";

@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nexus test report</title><style>body{max-width:920px;margin:2rem auto;padding:0 1rem;background:#0c1420;color:#e2e8f0;font:16px/1.6 system-ui}a{color:#9ee8d2}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style><a href="/home">← Nexus home</a><pre># V17.0.0 release verification
+
+Verification was performed against the extracted V16.7.0 baseline and the V17.0.0 source using Node.js 24.24.0, npm locked dependencies, Vite and headless Chromium. No production Discord server, live social API credentials or production database was accessed.
+
+| Check | Result |
+|---|---|
+| Server syntax (npm run check) | Pass |
+| Vite production build | Pass |
+| Dedicated V17 unit and provider-fixture tests | 7/7 pass |
+| New Chromium UI fixtures | Pass: four social source/panel create + save flows, Reddit keywords, Twitch requirements, LoveCalc save, feature landing on mobile and desktop; no uncaught page errors |
+| Existing broad Chromium smoke | Blocked at obsolete sidebar label “Setting” (the baseline and V17 both use “Settings”); not a full legacy UI pass |
+| MySQL integration | Skipped: MYSQL_TEST_URL not supplied |
+| Real Discord, provider permissions, provider delivery | Not exercised: credentials and live test guild unavailable |
+
+## Full suite comparison
+
+| Version | Total | Pass | Fail | Skip |
+|---|---:|---:|---:|---:|
+| V16.7.0 unchanged baseline | 429 | 393 | 36 | 0 |
+| V17.0.0 final | 436 | 404 | 31 | 1 |
+
+Newly failing test names: 0. Existing failing assertions remain; they include historical command inventories, old navigation, legacy log expiry assertions, and earlier command/owner-studio expectations. Some may represent older defects. No claim of a clean all-green suite or zero bugs is made. The previous MySQL test parse error was repaired; the integration now skips when no test DB is configured. The configuration card mapping was reconciled with the current schema.
+
+## Remaining existing failing tests
+
+- Nexus 11 exact visible navigation and owner-only access
+- Nexus 8 manifest is serializable, unique, bounded and covers upgraded command families
+- actual event adapter restores day-old message after simulated restart
+- add-level retains 98 root commands, is private and requires actual guild ownership
+- all original slash execution leaves have prefix entry points, confidential arguments require form
+- argument descriptions are validated against actual leaf arguments; immutable option shape preserved
+- canonical commands remove duplicate aliases and group ticket slash commands while keeping moderation and riddle
+- command paths include nested controls while preserving recovery access
+- description overlays leave immutable original routing and permissions unchanged
+- disk cache restores a day-old private message after reopening and expires after seven days
+- each supported log event belongs to exactly one section, routing inherits without mutation
+- every active command path gets its reviewed description and matching registered manifest
+- failed initial bulk or single invalid command cannot stop unrelated commands
+- fresh application syncs the complete 96 slash + 2 context manifest with guild installation contexts
+- game, rank, social and utility replies are public by default
+- global studio catalog uses real commands, events, defaults and options
+- help includes every category in an interactive directory and UI wording uses stable identifiers
+- hybrid inventory is registry derived, covers every slash leaf, with private forms for sensitive inputs
+- manifest groups are bounded and navigation includes new modules
+- meme topics are optional and explicit external mode stays within the existing root
+- old saved owner command settings migrate only renamed paths and keep unrelated data
+- original Nexus command paths are unchanged except dashboard-only XP/resource refresh and owner-only level command
+- parser handles subgroups, shortcuts, quoted strings and default group actions
+- periodic audit recovers a wiped registry once, then respects creation cooldown
+- read-only verification recognizes an already registered full manifest
+- registry contains only new leveling surface and flattened community commands
+- retire only administrative XP roots and route admin adjustment
+- sensitive paths and existing private flows remain private
+- studio validates keys, rejects invalid modules and permits safe render formats
+- verification detects present commands whose definitions are still wrong
+- workspace restore validates authorized guild and retains forms, voice and economy pages
+
+## Reproduce
+
+```sh
+npm ci
+npm run check
+npm run build
+node --test --test-concurrency=4 tests/*.test.js
+node --test tests/social-release-v17.test.js
+```
+
+For the separate browser fixture, install Playwright outside this project and set `PLAYWRIGHT_MODULE` to that module location plus `CHROMIUM_PATH` to a functioning Chromium executable. Run `node tests/social-release-v17-browser.mjs`. Use an isolated disposable MySQL/TiDB database and authorized test guild for live integration verification before production rollout.
+</pre><article><h1>V17.1.0 dashboard refinement verification</h1><div class="line"></div><div class="line">Tests were executed against an isolated local HTTP fixture and the locked dependencies (Node.js 24.24.0, Vite, headless Chromium). No live Discord guild, production data, database, command registration or destructive action was accessed.</div><div class="line"></div><div class="line">| Check | Result |</div><div class="line">|---|---|</div><div class="line">| Server syntax | Pass |</div><div class="line">| Production frontend build | Pass |</div><div class="line">| New targeted unit tests | 3/3 pass (trap readiness and fail-closed warning checks, command inventory bounds) |</div><div class="line">| Section navigation Chromium | Pass (Invite Tracker, AutoMod, Anti-Nuke, Lockdown, Honeypot, Leveling, Announcements, independent Settings and Economy editors; 360/390/768/1440 px; draft/history/save and reports; no uncaught page errors) |</div><div class="line">| Announcement rows | Pass (desktop/tablet and 320px mobile, status toggle, detail and refresh) |</div><div class="line">| Rank/welcome card rendering | Pass (real 960px PNGs, font changes, mobile) |</div><div class="line">| Personal rank/emoji | Pass |</div><div class="line">| Frontend shell | Pass (desktop account details, mobile drawer, anonymous sign-in return, lazy schema, command catalog and Welcome DM navigation) |</div><div class="line">| Social panels / LoveCalc / public home | Pass (four providers&#x27; panel search/create/save in fixtures, Reddit keywords, Twitch requirements, LoveCalc save, public landing) |</div><div class="line">| MySQL integration | Skipped because MYSQL_TEST_URL was not supplied |</div><div class="line">| Live Discord permissions and providers | Not tested; operator&#x27;s authorized test credentials required |</div><div class="line"></div><h2>Full unit suite</h2><div class="line"></div><div class="line">| Version | Total | Pass | Fail | Skip |</div><div class="line">|---|---:|---:|---:|---:|</div><div class="line">| V17.0.0 unchanged | 436 | 404 | 31 | 1 |</div><div class="line">| V17.1.0 | 439 | 419 | 19 | 1 |</div><div class="line"></div><div class="line">The 12 resolved baseline failures were obsolete command-count, log-retention, routing, navigation, help fixture and security-access assertions. Tests now enforce the active 98 slash + 2 context inventory, 24-hour message evidence retention, explicit event opt-out, and owner-only/security-permit access. This is not evidence that all previous defects were repaired. No new failing test names were introduced. The remaining tests include legacy expectations for retired or regrouped command paths, older owner-management and navigation structures, and visibility expectations. They were preserved for further review rather than skipped. A zero-bug or production readiness guarantee is not made.</div><div class="line"></div><h2>Remaining failed legacy assertions</h2><div class="line"></div><div class="line">- add-level retains 98 root commands, is private and requires actual guild ownership</div><div class="line">- argument descriptions are validated against actual leaf arguments; immutable option shape preserved</div><div class="line">- command paths include nested controls while preserving recovery access</div><div class="line">- hybrid inventory is registry derived, covers every slash leaf, with private forms for sensitive inputs</div><div class="line">- parser handles subgroups, shortcuts, quoted strings and default group actions</div><div class="line">- canonical commands remove duplicate aliases and group ticket slash commands while keeping moderation and riddle</div><div class="line">- Nexus 8 manifest is serializable, unique, bounded and covers upgraded command families</div><div class="line">- global studio catalog uses real commands, events, defaults and options</div><div class="line">- studio validates keys, rejects invalid modules and permits safe render formats</div><div class="line">- description overlays leave immutable original routing and permissions unchanged</div><div class="line">- registry contains only new leveling surface and flattened community commands</div><div class="line">- old saved owner command settings migrate only renamed paths and keep unrelated data</div><div class="line">- every active command path gets its reviewed description and matching registered manifest</div><div class="line">- Nexus 11 exact visible navigation and owner-only access</div><div class="line">- retire only administrative XP roots and route admin adjustment</div><div class="line">- original Nexus command paths are unchanged except dashboard-only XP/resource refresh and owner-only level command</div><div class="line">- all original slash execution leaves have prefix entry points, confidential arguments require form</div><div class="line">- game, rank, social and utility replies are public by default</div><div class="line">- sensitive paths and existing private flows remain private</div><div class="line"></div><h2>Design and security references</h2><div class="line"></div><div class="line">Public Koya dashboard/documentation (announcement cards, message builder, levels and social/watch workflows), Invite Tracker documentation (honeypot, raid response) and Wick security feature documentation were reviewed as functional references. No proprietary source code or visual interface was copied. Nexus uses its existing theme, components, permissions and storage schemas.</div><div class="line"></div><h2>Deployment</h2><div class="line"></div><div class="line">Retain your unmodified deployment and take a database backup. Extract the archive into a new folder, configure the existing environment, run npm ci, npm run check and npm run build. Verify the bot in a private test guild before replacing production. No automatic command registration was added.</div></article></html>

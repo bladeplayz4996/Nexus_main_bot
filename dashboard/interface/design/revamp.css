@@ -1,0 +1,91 @@
+/* Shared native Nexus component adapters; donor palette and font values in tokens.css. */
+:root[data-theme]{
+ font-family:Rubik,system-ui,sans-serif;
+ --bg:var(--color-background);--fg:var(--color-foreground);--text:var(--color-foreground);--muted:var(--color-muted-foreground);--panel:var(--color-card);--panel2:var(--color-muted);--border:var(--color-border);--surface:var(--color-card);--accent:var(--color-primary);--blue:var(--color-primary);--accent-fg:var(--color-accent);--field-bg:var(--color-card);--nx-focus:var(--color-ring);--nx-active:var(--color-accent);--nx-active-bg:var(--color-accent-wash);--nx-field-bg:var(--color-card);--nx-surface:var(--color-card);--nx-danger:var(--color-destructive-text);--disabled-fg:var(--color-muted-foreground);
+ color:var(--fg);background:var(--bg);
+}
+:root[data-theme] body,:root[data-theme] .shell,:root[data-theme] .workspace{background:var(--bg);color:var(--fg)}
+:root[data-theme] :is(.panel,.metric,.inner,.card,.topbar,.savebar,.owner-header,.owner-save,.resource-choice-card){background:var(--panel);border:1px solid var(--border);color:var(--fg);box-shadow:none}
+:root[data-theme] :is(.sidebar,.owner-sidebar){background:var(--color-sidebar);color:var(--fg);border-color:var(--border)}
+:root[data-theme] :is(.nx-anchored-popover,.resource-menu,.variable-popup,.nx-emoji-popover,.resource-popover,.menu,.nx-json-dialog){background:var(--color-popover);color:var(--fg);border-color:var(--border)}
+:root[data-theme] :where(button:not(.nx-swatch,.nx-custom-swatch,.nx-emoji-toggle,.resource-chip-name,.remove-chip),a.button){background:var(--color-primary);color:#fff;font-weight:500;border-radius:10px;min-height:40px;transition:background-color .15s,color .15s}
+:root[data-theme] :where(button:not(.nx-swatch,.nx-custom-swatch,.nx-emoji-toggle,.resource-chip-name,.remove-chip),a.button):hover{background:color-mix(in srgb,var(--color-primary) 90%,black)}
+:root[data-theme] :is(.secondary,.chip,.resource-chip,.navgroup,.navitem,.resource-option,.variable-option,.link,.brand,.remove-chip,.resource-chip-name,.resource-trigger,.nx-emoji-toggle,.owner-sidebar button){background:transparent;color:var(--fg);border-color:var(--border)}
+:root[data-theme] :is(.secondary,.chip,.resource-chip){background:var(--color-muted);border:1px solid var(--border)}
+:root[data-theme] :is(.secondary:hover,.navitem:hover,.resource-option:hover,.variable-option:hover,.link:hover,.resource-trigger:hover){background:var(--color-muted);color:var(--fg)}
+:root[data-theme] :is(.secondary.active,.navitem.selected,.resource-option.chosen,.variable-option.current,.owner-sidebar button.active,[aria-pressed=true].nx-accent-option,[aria-pressed=true].nx-theme-option,.module-tabs button.active,.family-card-grid button.active){background:var(--color-accent-wash);color:var(--color-accent);border-color:var(--color-ring)}
+:root[data-theme] :is(.danger,.danger:hover){color:white;background:var(--color-destructive);border-color:var(--color-destructive)}
+:root[data-theme] :is(.link,a:not(.button),.eyebrow,.resource-icon,.variable-popup-title){color:var(--color-accent)}
+:root[data-theme] :is(input,textarea,select,.nx-emoji-visual){background:var(--color-card);color:var(--fg);border:1px solid var(--color-input);border-radius:8px}
+:root[data-theme] :is(input,textarea)::placeholder{color:var(--muted)}
+:root[data-theme] :is(.muted,.field small,.breadcrumb,small,.pageheading p){color:var(--muted)}
+:root[data-theme] :is(button,a,input,textarea,select,[contenteditable=true]):focus-visible{outline:2px solid var(--color-ring);outline-offset:2px}
+:root[data-theme] :is(.switchvisual,.switchtrack){background:var(--color-muted)}
+:root[data-theme] input:checked+.switchvisual{background:var(--color-primary)}
+:root[data-theme] :is(input[type=checkbox],input[type=radio]){accent-color:var(--color-primary)}
+:root[data-theme] :is(.notice,.badge){background:var(--color-accent-wash);color:var(--color-accent);border-color:var(--border)}
+:root[data-theme] :is(.green,.success){color:var(--color-success);background:color-mix(in srgb,var(--color-success) 10%,var(--panel))}
+:root[data-theme] :is(.amber,.warning){color:var(--color-warning);background:color-mix(in srgb,var(--color-warning) 10%,var(--panel))}
+:root[data-theme] :is(.error,.globalerror){color:var(--color-destructive-text);background:color-mix(in srgb,var(--color-destructive) 9%,var(--panel));border-color:var(--color-destructive-text)}
+:root[data-theme] :is(.hero,.landing,.directory){background:var(--bg)}
+:root[data-theme] :is(h1,h2,h3,h4){color:var(--fg);font-weight:600;letter-spacing:-.02em}
+:root[data-theme] .hero h1 span{color:var(--color-accent);background:none;-webkit-text-fill-color:currentColor}
+code,pre,.variable-option{font-family:'Fira Mono',ui-monospace,monospace}
+.panel,.metric,.inner{border-radius:10px}
+.workspace{max-width:1200px;width:100%;margin:0 auto;padding:24px 24px 100px}
+.pageheading{gap:16px;margin-bottom:20px}
+.pageheading h1{font-size:1.65rem;line-height:1.2;margin:0 0 6px}
+.panel{padding:24px}
+.inner{padding:16px}
+.nx-pad-none{padding:0}.nx-pad-compact{padding:16px 24px}.nx-pad-default{padding:24px}
+.nx-card-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.nx-preference-grid,.nx-accent-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;margin:12px 0 20px}
+.nx-theme-option{flex-direction:column;gap:10px;padding:12px}
+.nx-theme-sample{display:grid;gap:6px;background:#fff;border:1px solid #d9dde4;width:100%;height:65px;border-radius:8px;padding:8px;text-align:left}
+.nx-theme-sample.dark{background:#282b30;border-color:#383c43}.nx-theme-sample.system{background:linear-gradient(90deg,#fff 50%,#282b30 50%)}
+.nx-theme-sample i{height:6px;width:70%;border-radius:8px;background:#7d838e}.nx-theme-sample i:nth-child(2){width:90%;opacity:.6}.nx-theme-sample i:nth-child(3){width:50%;opacity:.6}
+.nx-accent-option{justify-content:flex-start;gap:8px}.nx-accent-dot{width:20px;height:20px;border-radius:50%;flex:none}
+.nx-personal{max-width:900px}.nx-personal input[type=color]{width:44px;min-width:44px;padding:4px;height:40px}.nx-personal .row input:not([type=color]){flex:1;min-width:100px}
+.nx-profile-footer{margin-top:auto;position:sticky;bottom:0;padding:12px 0 0;background:var(--color-sidebar);border-top:1px solid var(--border)}
+.nx-profile-trigger{width:100%;justify-content:flex-start;overflow:hidden}.nx-profile-trigger img,.nx-user-avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;background:var(--panel2);display:grid;place-items:center;flex:none}
+.nx-profile-trigger span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-profile-menu{display:grid;gap:4px;padding:8px}.nx-profile-menu button{justify-content:flex-start}
+.sidebar{display:flex;flex-direction:column;gap:4px}
+.nx-nav-scroll{flex:1;min-height:0;overflow:auto}
+.sidebar .navgroup{border:0;font-size:12px;letter-spacing:normal;text-transform:none;color:var(--muted);font-weight:600;min-height:34px}
+.sidebar .navitem{border:0;border-radius:9px;min-height:40px;justify-content:flex-start;gap:12px;font-weight:500}
+.sidebar .navitem[aria-current=page]{border:0}
+.nx-global-nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 20px}
+
+
+:root[data-motion=reduced] *, :root[data-motion=reduced] *::before,:root[data-motion=reduced] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){:root:not([data-motion=full]) *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:799px){.workspace,.directory,.landing{padding:16px 14px 85px}.panel{padding:16px}.nx-preference-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nx-personal .row{flex-wrap:wrap}.topbar .badge{font-size:11px}.sidebar .nx-nav-scroll{overflow:auto}}
+.nx-directory-list{display:grid;gap:6px;margin:12px 0;max-height:500px;overflow:auto}.nx-directory-row{display:flex;justify-content:flex-start;gap:12px;text-align:left}.nx-directory-row small{display:block}
+.nx-table-scroll{overflow-x:auto}.owner-sidebar button{display:flex;align-items:center;gap:10px}.owner-sidebar button svg{flex:none}
+
+:root[data-theme] button.nx-swatch{min-height:34px;border-radius:50%;background:var(--swatch)}
+:root[data-theme] button.nx-custom-swatch{background:var(--nx-field-bg);color:var(--fg)}
+:root[data-theme] .navgroup{color:var(--muted)}
+.nx-compare-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;max-height:260px;overflow:auto;padding:10px 0}.nx-command-categories{gap:6px;flex-wrap:wrap}.nx-global-nav svg{flex:none}
+
+
+/* Semantic text colors on themed dashboard surfaces. Keep simulated Discord
+   messages and user-configured rank/card artwork on their own palette. */
+:root[data-theme] :is(.field>span,.field>label,.metric span,.listrow small,.settings-card label,.nx-panel-setting label){color:var(--fg)}
+:root[data-theme] :is(.field small,.metric small,.nx-panel-open small,.nx-panel-setting small,.nx-panel-empty,.fieldrow>small){color:var(--muted)}
+:root[data-theme] .field-error{color:var(--color-destructive-text)}
+:root[data-theme] :is(.nx-select-trigger,.nx-select-option){color:var(--fg)}
+:root[data-theme] :is(.discord,.discord-embed,.nx-inline-preview,.nx-live-builder .nx-discord-preview) :is(h1,h2,h3,h4){color:inherit}
+:root[data-theme] :is(.discord,.discord-embed) :is(small,.muted){color:#b5bac1}
+:root[data-theme] .discord :is(a,.link){color:#a4cfff}
+:root[data-theme] .bot-profile-card[data-preview-theme=dark] :is(h1,h2,h3,h4){color:#f0f6ff}
+:root[data-theme] .bot-profile-card[data-preview-theme=light] :is(h1,h2,h3,h4){color:#14233d}
+:root[data-theme] .bot-profile-card[data-preview-theme=light] .about-preview p{color:#14233d!important}
+
+/* The inline builder uses the current theme, not the fixed dark Discord card. */
+:root[data-theme] .nx-inline-preview .discord{color:var(--fg)}
+:root[data-theme] .nx-inline-preview .discord :is(p,h1,h2,h3,h4,strong){color:var(--fg)}
+:root[data-theme] .nx-inline-preview :is(small,.muted){color:var(--muted)}
+:root[data-theme] .nx-inline-preview .discord :is(a,.link,.nx-preview-link){color:var(--color-accent)}
+:root[data-theme] .nx-inline-preview .discord :is(code,.nx-preview-timestamp){background:var(--panel2);color:var(--fg)}

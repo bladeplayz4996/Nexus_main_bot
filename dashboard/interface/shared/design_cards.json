@@ -1,0 +1,2369 @@
+{
+  "settings": [
+    [
+      "Access & exclusions",
+      [
+        "ignoredRoles",
+        "ignoredChannels",
+        "ignoredUsers"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "commandCooldown"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "slashEnabled",
+        "prefixEnabled",
+        "prefix"
+      ]
+    ]
+  ],
+  "profile": [
+    [
+      "Profile name",
+      [
+        "nicknameMode",
+        "nickname"
+      ]
+    ],
+    [
+      "Avatar",
+      [
+        "avatarMode",
+        "avatarId"
+      ]
+    ],
+    [
+      "Banner",
+      [
+        "bannerMode",
+        "bannerId"
+      ]
+    ],
+    [
+      "About me",
+      [
+        "bioMode",
+        "bio"
+      ]
+    ],
+    [
+      "Display name styling",
+      [
+        "nameStyleMode",
+        "nameStyleFont",
+        "nameStyleEffect",
+        "nameStyleColor",
+        "nameStyleColor2",
+        "nameStyleColor3",
+        "nameStyleColor4",
+        "nameStyleColor5"
+      ]
+    ]
+  ],
+  "join": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "skipBots"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ]
+  ],
+  "welcome_image": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "attachToWelcome",
+        "attachToDM",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "welcome_dm": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "shared",
+        "skipBots",
+        "imageMode",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundPaint",
+        "imageId",
+        "title",
+        "subtitle",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "overlay",
+        "shadow",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "leave": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "dm",
+        "shared",
+        "skipBots",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message",
+        "dmMessage"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "ban": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "dm",
+        "shared",
+        "skipBots",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message",
+        "dmMessage"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "boost": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "skipBots",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "server_tag": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "role",
+        "channel",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "sendAnnouncement"
+      ]
+    ]
+  ],
+  "autoresponders": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "cooldown"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "keyword",
+        "match",
+        "caseSensitive"
+      ]
+    ]
+  ],
+  "autothreads": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "minimum"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "name"
+      ]
+    ]
+  ],
+  "sticky": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "interval"
+      ]
+    ]
+  ],
+  "tickets": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "supportRole",
+        "blacklistRoles"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "category",
+        "maxOpen",
+        "inactiveHours",
+        "name"
+      ]
+    ]
+  ],
+  "giveaways": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "requiredRole"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "minAccountAge"
+      ]
+    ]
+  ],
+  "calendar": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "forms": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "reviewRole"
+      ]
+    ]
+  ],
+  "polls": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "suggestions": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ]
+  ],
+  "actions": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "trigger"
+      ]
+    ]
+  ],
+  "context_menu": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "profile",
+        "bookmark"
+      ]
+    ]
+  ],
+  "rank_card": [
+    [
+      "Background & appearance",
+      [
+        "imageId",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "overlay",
+        "secondaryColor",
+        "transparent",
+        "cornerRadius",
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Member avatar",
+      [
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY",
+        "avatarBorderColor",
+        "avatarBorderWidth"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "title",
+        "subtitle",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "shadow",
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Progress indicator",
+      [
+        "trackColor",
+        "progressColor",
+        "barX",
+        "barY",
+        "barWidth",
+        "barHeight"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "backgroundPaint",
+        "layout"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign",
+        "layoutMode",
+        "rankColor"
+      ]
+    ]
+  ],
+  "levels": [
+    [
+      "Behavior",
+      [
+        "xpRate",
+        "min",
+        "max",
+        "cooldown",
+        "minimum",
+        "resetOnLeave"
+      ]
+    ],
+    [
+      "Level-up notifications",
+      [
+        "announce"
+      ]
+    ],
+    [
+      "Legacy reward",
+      [
+        "rewardRole",
+        "rewardLevel"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled",
+        "leaderboard"
+      ]
+    ]
+  ],
+  "temporary_voice": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "limit"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "hub",
+        "category",
+        "name"
+      ]
+    ]
+  ],
+  "analytics": [
+    [
+      "What Nexus records",
+      [
+        "recordMessages",
+        "recordVoice",
+        "recordMembership",
+        "retentionDays"
+      ]
+    ],
+    [
+      "What to leave out",
+      [
+        "excludeBots",
+        "channelMode",
+        "analyticsChannels",
+        "roleMode",
+        "analyticsRoles"
+      ]
+    ],
+    [
+      "Days and periods",
+      [
+        "timeZone",
+        "defaultPeriod"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "statistics_channels": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "template"
+      ]
+    ]
+  ],
+  "starboard": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "threshold"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "source",
+        "emoji",
+        "customEmoji"
+      ]
+    ]
+  ],
+  "birthdays": [
+    [
+      "Announcement settings",
+      [
+        "enabled",
+        "channel",
+        "role",
+        "announcementHour"
+      ]
+    ],
+    [
+      "Birthday preferences",
+      [
+        "allowYear",
+        "requireYear",
+        "cleanupAnnouncements",
+        "privateUpcoming"
+      ]
+    ],
+    [
+      "Announcement templates",
+      [
+        "message",
+        "messageWithAge"
+      ]
+    ],
+    [
+      "Setup message",
+      [
+        "setupChannel",
+        "setupMessage"
+      ]
+    ]
+  ],
+  "voice_text": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "voice",
+        "category"
+      ]
+    ]
+  ],
+  "temporary_roles": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "role"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "duration"
+      ]
+    ]
+  ],
+  "factions": [
+    [
+      "Faction settings",
+      [
+        "enabled",
+        "guildCooldown"
+      ]
+    ]
+  ],
+  "auto_roles": [
+    [
+      "Automatic assignment",
+      [
+        "enabled",
+        "role",
+        "skipBots",
+        "botRole"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "delay",
+        "waitForScreening",
+        "extraRoles"
+      ]
+    ]
+  ],
+  "reaction_roles": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "role"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "messageId"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "emoji",
+        "customEmoji"
+      ]
+    ]
+  ],
+  "persistent_roles": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "role"
+      ]
+    ]
+  ],
+  "auto_nicks": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "format"
+      ]
+    ]
+  ],
+  "anti_nuke": [
+    [
+      "Status",
+      [
+        "enabled",
+        "detectPrunes",
+        "guardVanity"
+      ]
+    ],
+    [
+      "Auto quarantine",
+      [
+        "autoQuarantine",
+        "strictMode",
+        "strictMemberRole",
+        "monitorPublicRoles",
+        "monitorChannelPermissions",
+        "trustedUsers"
+      ]
+    ],
+    [
+      "Kicks & bans",
+      [
+        "kickBanEnabled",
+        "kickBanMinute",
+        "kickBanHour",
+        "kickBanHeat"
+      ]
+    ],
+    [
+      "Role creations",
+      [
+        "roleCreateEnabled",
+        "roleCreateMinute",
+        "roleCreateHour",
+        "roleCreateHeat"
+      ]
+    ],
+    [
+      "Role deletions",
+      [
+        "roleDeleteEnabled",
+        "roleDeleteMinute",
+        "roleDeleteHour",
+        "roleDeleteHeat"
+      ]
+    ],
+    [
+      "Channel creations",
+      [
+        "channelCreateEnabled",
+        "channelCreateMinute",
+        "channelCreateHour",
+        "channelCreateHeat"
+      ]
+    ],
+    [
+      "Channel deletions",
+      [
+        "channelDeleteEnabled",
+        "channelDeleteMinute",
+        "channelDeleteHour",
+        "channelDeleteHeat"
+      ]
+    ],
+    [
+      "Webhook creations",
+      [
+        "webhookCreateEnabled",
+        "webhookCreateMinute",
+        "webhookCreateHour",
+        "webhookCreateHeat"
+      ]
+    ],
+    [
+      "Webhook deletions",
+      [
+        "webhookDeleteEnabled",
+        "webhookDeleteMinute",
+        "webhookDeleteHour",
+        "webhookDeleteHeat"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "responsePolicy",
+        "channel",
+        "threshold",
+        "windowSeconds",
+        "trustedRoles",
+        "action",
+        "quarantineRole",
+        "trustedRole"
+      ]
+    ]
+  ],
+  "emergency": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "channels"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "autoRaid"
+      ]
+    ]
+  ],
+  "counting": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "start",
+        "alternate",
+        "resetOnError"
+      ]
+    ]
+  ],
+  "anti_raid": [
+    [
+      "Raid detection",
+      [
+        "enabled",
+        "channel",
+        "joinsPerMinute",
+        "youngAgeDays",
+        "youngRatio",
+        "responseMinutes"
+      ]
+    ],
+    [
+      "Automatic response",
+      [
+        "respondAutomatically",
+        "pauseInvites",
+        "forceVerification",
+        "kickYoung",
+        "pauseCrediting"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "gateSplit",
+        "responsePolicy",
+        "minAge",
+        "defaultAvatar",
+        "waveThreshold",
+        "waveWindow",
+        "waveAction",
+        "waveHold",
+        "timeout",
+        "quarantineRole",
+        "exemptRoles",
+        "action"
+      ]
+    ]
+  ],
+  "verification": [
+    [
+      "General",
+      [
+        "quarantineOnJoin",
+        "replaceRoles",
+        "targets",
+        "failAction",
+        "mode",
+        "helpfulNotes",
+        "duration",
+        "maxAttempts",
+        "channel"
+      ]
+    ],
+    [
+      "Nexus CAPTCHA",
+      [
+        "captchaHeight",
+        "captchaWidth",
+        "fontSize",
+        "fontColor",
+        "answerLength",
+        "alphabet",
+        "traceDecoy",
+        "characterDecoy",
+        "scatterDecoy",
+        "decoyColor"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled",
+        "role",
+        "pendingRole",
+        "minAge",
+        "challengeMinutes",
+        "challenge",
+        "message"
+      ]
+    ]
+  ],
+  "automod": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "blacklist"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "timeout"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "maxMentions",
+        "maxLength",
+        "blockInvites",
+        "action"
+      ]
+    ]
+  ],
+  "heat_system": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "deleteMessage"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "exemptRoles",
+        "exemptChannels",
+        "blacklistHeat"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "threshold"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "decay",
+        "points",
+        "lengthHeat",
+        "mentionsHeat",
+        "inviteHeat",
+        "linkHeat",
+        "floodHeat",
+        "duplicateHeat",
+        "capsHeat",
+        "emojiHeat",
+        "customHeat"
+      ]
+    ]
+  ],
+  "invite_tracker": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "retentionDays"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "fakeAge",
+        "excludeRejoins"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "joinEnabled",
+        "leaveEnabled",
+        "joinChannel",
+        "leaveChannel",
+        "joinEmoji",
+        "joinMessages",
+        "leaveMessages",
+        "joinLabels",
+        "leaveLabels",
+        "roleBlacklist",
+        "inviteBlacklist",
+        "hiddenLeaderboard",
+        "inviteLogChannel",
+        "logInviteCreate",
+        "logInviteDelete"
+      ]
+    ]
+  ],
+  "permits": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "reportEnabled",
+        "appealEnabled"
+      ]
+    ]
+  ],
+  "honeypot": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "action",
+        "log"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "singleTrap",
+        "warningMessage",
+        "timeout",
+        "warnDM",
+        "dmMessage",
+        "ignoreBots",
+        "exemptRoles"
+      ]
+    ]
+  ],
+  "logs": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "messages",
+        "messageContent",
+        "retainMessageSnapshots",
+        "commandResponseLogs",
+        "defaultMessage",
+        "messagesChannel"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "roles",
+        "channels",
+        "exemptChannels",
+        "joinsChannel",
+        "leavesChannel",
+        "rolesChannel",
+        "channelsChannel",
+        "voiceChannel",
+        "nicknamesChannel",
+        "serverChannel",
+        "emojiChannel",
+        "stickersChannel",
+        "permissionsChannel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "retentionDays"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "routing",
+        "deliveryMode",
+        "economy",
+        "joins",
+        "leaves",
+        "customDefault",
+        "voice",
+        "nicknames",
+        "server",
+        "emoji",
+        "stickers",
+        "permissions"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customWebhooks",
+        "specificChannels",
+        "ignoredRoles",
+        "showFormerRoles",
+        "showIds",
+        "moderationLogChannel",
+        "moderationLogActions"
+      ]
+    ]
+  ],
+  "auto_delete": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "seconds"
+      ]
+    ]
+  ],
+  "slowmode": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "seconds"
+      ]
+    ]
+  ],
+  "subscriptions": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "youtube": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "creator"
+      ]
+    ]
+  ],
+  "twitch": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "creator"
+      ]
+    ]
+  ],
+  "custom_guard": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ]
+  ],
+  "advanced_guard": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "exemptRoles",
+        "exemptChannels"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "timeout"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "window",
+        "flood",
+        "duplicates",
+        "caps",
+        "emoji",
+        "blockLinks",
+        "blockedDomains",
+        "action"
+      ]
+    ]
+  ],
+  "moderation_plus": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "moderatorRoles",
+        "immuneRoles",
+        "immuneUsers",
+        "ignoredChannels"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "imageOnly",
+        "appeal"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "configured",
+        "deleteCommand",
+        "respondReason",
+        "sendBeforeBan",
+        "dmBan",
+        "dmKick",
+        "dmMute",
+        "dmTimeout",
+        "dmWarn",
+        "dmSoftban",
+        "administratorRoles",
+        "ignoredRoles",
+        "mutedRole"
+      ]
+    ]
+  ],
+  "warning_points": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "dm"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "expireDays"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "defaultPoints"
+      ]
+    ]
+  ],
+  "mod_policy": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "dm"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "evidenceDays",
+        "threshold",
+        "timeout"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "notice",
+        "log"
+      ]
+    ]
+  ],
+  "engagement_plus": [
+    [
+      "Rewards",
+      [
+        "rewardRules",
+        "stackRewards",
+        "removeRewardsOnLevelDown",
+        "prestigeLevel"
+      ]
+    ],
+    [
+      "XP eligibility",
+      [
+        "roleMode",
+        "excludedRoles",
+        "channelMode",
+        "excludedChannels"
+      ]
+    ],
+    [
+      "Voice XP",
+      [
+        "voiceEnabled",
+        "voiceMode",
+        "voiceMin",
+        "voiceMax",
+        "voiceXP",
+        "voiceSkipMuted",
+        "voiceSkipDeaf",
+        "voiceSkipAfk",
+        "voiceMinimum"
+      ]
+    ],
+    [
+      "XP boost and bonus",
+      [
+        "bonusRoles",
+        "bonusChannels",
+        "multiplier"
+      ]
+    ],
+    [
+      "Rankings",
+      [
+        "periodRankings"
+      ]
+    ],
+    [
+      "Level-up message",
+      [
+        "announcement"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "social": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "channels"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "cooldown",
+        "gameMinutes"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "reputation",
+        "requireOptIn",
+        "relationships"
+      ]
+    ]
+  ],
+  "games": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "chance"
+      ]
+    ],
+    [
+      "Channels",
+      [
+        "channelMode",
+        "gameChannels"
+      ]
+    ],
+    [
+      "Game selection",
+      [
+        "disabledGames",
+        "animeSeries"
+      ]
+    ]
+  ],
+  "utility_plus": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "timezone"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "weather",
+        "dictionary",
+        "github",
+        "steam",
+        "translate"
+      ]
+    ]
+  ],
+  "love": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Results",
+      [
+        "scoreChange",
+        "buttons"
+      ]
+    ],
+    [
+      "Background",
+      [
+        "theme",
+        "background"
+      ]
+    ]
+  ],
+  "economy": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ],
+    [
+      "Access & exclusions",
+      [
+        "chatExcludedChannels",
+        "chatExcludedRoles",
+        "voiceExcludedChannels",
+        "voiceExcludedRoles"
+      ]
+    ],
+    [
+      "Timing & limits",
+      [
+        "chatCoinCooldown",
+        "voiceCoinInterval",
+        "chatCoinMinimum",
+        "voiceCoinMinimum",
+        "robCooldown"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "wagersEnabled",
+        "maxWager",
+        "currency",
+        "startingWallet",
+        "startingBank",
+        "cap",
+        "walletCap",
+        "chatCoinsEnabled",
+        "chatCoins",
+        "chatDailyCap",
+        "voiceDailyCap",
+        "voiceCoinsEnabled",
+        "voiceCoins",
+        "transfers",
+        "leaderboard",
+        "robEnabled",
+        "robMax"
+      ]
+    ],
+    [
+      "Robbery",
+      [
+        "robMin",
+        "robSuccess",
+        "robFine"
+      ]
+    ],
+    [
+      "Successful command rewards",
+      [
+        "currencySymbol",
+        "commandCoinsEnabled",
+        "commandCoins",
+        "commandCoinCooldown",
+        "commandDailyCap"
+      ]
+    ]
+  ],
+  "earning": [
+    [
+      "Timing & limits",
+      [
+        "crimeCooldown",
+        "begCooldown",
+        "digCooldown",
+        "workCooldown",
+        "dailyCooldown",
+        "weeklyCooldown",
+        "monthlyCooldown"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "crimeEnabled",
+        "begEnabled",
+        "digEnabled",
+        "streakMilestone",
+        "streakBonus",
+        "streakBoxes",
+        "workEnabled",
+        "workMin",
+        "workMax",
+        "dailyEnabled",
+        "dailyMin",
+        "dailyMax",
+        "weeklyEnabled",
+        "weeklyMin",
+        "weeklyMax",
+        "monthlyEnabled",
+        "monthlyMin",
+        "monthlyMax"
+      ]
+    ],
+    [
+      "Crime reward balancing",
+      [
+        "crimeSuccess",
+        "crimeMin",
+        "crimeMax",
+        "crimeFineMin",
+        "crimeFineMax"
+      ]
+    ],
+    [
+      "Work outcomes",
+      [
+        "workSuccess",
+        "workFine"
+      ]
+    ],
+    [
+      "Fixed periodic rewards",
+      [
+        "dailyAmount",
+        "weeklyAmount",
+        "monthlyAmount"
+      ]
+    ]
+  ],
+  "shop": [
+    [
+      "Activation & delivery",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "role_reward": [
+    [
+      "Activation & delivery",
+      [
+        "enabled",
+        "channel",
+        "skipBots",
+        "image",
+        "imagePlacement"
+      ]
+    ],
+    [
+      "Message composition",
+      [
+        "message"
+      ]
+    ],
+    [
+      "Typography & positioning",
+      [
+        "cardLayout",
+        "cardMessage"
+      ]
+    ],
+    [
+      "Background & appearance",
+      [
+        "overlayColor",
+        "titleColor",
+        "usernameColor",
+        "messageColor",
+        "avatarRingColor",
+        "backgroundPaint",
+        "imageId",
+        "title",
+        "subtitle",
+        "background",
+        "foreground",
+        "accent",
+        "template",
+        "showAvatar",
+        "avatarPosition",
+        "avatarShape",
+        "avatarSize",
+        "avatarX",
+        "avatarY",
+        "textX",
+        "textY",
+        "font",
+        "fontSize",
+        "alignment",
+        "overlay",
+        "shadow",
+        "backgroundMode"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "customDesign"
+      ]
+    ]
+  ],
+  "social_gifs": [
+    [
+      "Interaction GIFs",
+      [
+        "interactions"
+      ]
+    ]
+  ],
+  "colours": [
+    [
+      "Role placement",
+      [
+        "enabled",
+        "anchor"
+      ]
+    ],
+    [
+      "Palette",
+      [
+        "palette"
+      ]
+    ],
+    [
+      "Eligibility",
+      [
+        "allowedRoles",
+        "minLevel"
+      ]
+    ]
+  ],
+  "security_general": [
+    [
+      "Security roles",
+      [
+        "quarantineRole",
+        "mainUserRole",
+        "mainBotRole",
+        "moderatorRoles",
+        "reviewChannel"
+      ]
+    ],
+    [
+      "On-join automatic roles",
+      [
+        "joinRolesEnabled",
+        "joinRoles",
+        "botJoinRoles",
+        "joinDelay"
+      ]
+    ]
+  ],
+  "security_permits": [
+    [
+      "Security permits",
+      [
+        "trustedUsers"
+      ]
+    ]
+  ],
+  "role_trigger_auto": [
+    [
+      "Role received trigger",
+      [
+        "triggerRole",
+        "roles"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "join_gate": [
+    [
+      "General",
+      [
+        "dmPunished"
+      ]
+    ],
+    [
+      "Bot additions",
+      [
+        "botAdditionEnabled",
+        "botAdditionAction",
+        "botAdditionTimeout"
+      ]
+    ],
+    [
+      "Unverified bot additions",
+      [
+        "unverifiedBotEnabled",
+        "unverifiedBotAction",
+        "unverifiedBotTimeout"
+      ]
+    ],
+    [
+      "No avatar",
+      [
+        "noAvatarEnabled",
+        "noAvatarAction",
+        "noAvatarTimeout"
+      ]
+    ],
+    [
+      "Suspicious account",
+      [
+        "suspiciousEnabled",
+        "suspiciousAction",
+        "suspiciousTimeout"
+      ]
+    ],
+    [
+      "Advertising name",
+      [
+        "advertisingEnabled",
+        "advertisingAction",
+        "advertisingTimeout"
+      ]
+    ],
+    [
+      "Account age",
+      [
+        "accountAgeEnabled",
+        "accountAgeAction",
+        "accountAgeTimeout",
+        "minimumAge",
+        "showMinimumAge"
+      ]
+    ],
+    [
+      "Username",
+      [
+        "usernameEnabled",
+        "usernameAction",
+        "usernameTimeout",
+        "usernamePostJoin",
+        "strictWords",
+        "wildcardWords"
+      ]
+    ],
+    [
+      "Additional settings",
+      [
+        "enabled"
+      ]
+    ]
+  ],
+  "automod_next": [
+    [
+      "Additional settings",
+      [
+        "configured",
+        "enabled",
+        "antiSpam",
+        "webhookMonitor",
+        "autoTimeout",
+        "regularDuration",
+        "capDuration",
+        "multiply",
+        "multiplier",
+        "threshold",
+        "decay",
+        "reset",
+        "incidentChannel",
+        "regularEnabled",
+        "regularHeat",
+        "regularAction",
+        "similarEnabled",
+        "similarHeat",
+        "similarRatio",
+        "similarAction",
+        "similarDuration",
+        "emojiEnabled",
+        "emojiHeat",
+        "emojiAction",
+        "emojiDuration",
+        "newlineEnabled",
+        "newlineHeat",
+        "newlineAction",
+        "newlineDuration",
+        "zalgoEnabled",
+        "zalgoHeat",
+        "zalgoAction",
+        "zalgoDuration",
+        "charactersEnabled",
+        "charactersHeat",
+        "charactersUpperHeat",
+        "charactersAction",
+        "charactersDuration",
+        "suspicionEnabled",
+        "suspicionHeat",
+        "suspicionAction",
+        "suspicionDuration",
+        "inactiveEnabled",
+        "inactiveHeat",
+        "inactiveWindow",
+        "inactiveAction",
+        "inactiveDuration",
+        "userMentionEnabled",
+        "userMentionHeat",
+        "roleMentionEnabled",
+        "roleMentionHeat",
+        "everyoneEnabled",
+        "everyoneHeat",
+        "embedEnabled",
+        "embedHeat",
+        "imageEnabled",
+        "imageHeat",
+        "fileEnabled",
+        "fileHeat",
+        "linkEnabled",
+        "linkHeat",
+        "stickerEnabled",
+        "stickerHeat",
+        "inviteEnabled",
+        "inviteHeat",
+        "inviteAction",
+        "inviteDuration",
+        "maliciousEnabled",
+        "maliciousHeat",
+        "maliciousScam",
+        "maliciousAction",
+        "maliciousDuration",
+        "nsfwEnabled",
+        "nsfwHeat",
+        "nsfwShortener",
+        "nsfwAction",
+        "nsfwDuration",
+        "domainEnabled",
+        "domainHeat",
+        "domainList",
+        "domainAction",
+        "domainDuration",
+        "wordEnabled",
+        "wordHeat",
+        "wordProfane",
+        "wordVulgar",
+        "wordRacist",
+        "wordAction",
+        "wordDuration",
+        "wordLibraryEnabled",
+        "domainLibraryEnabled",
+        "wordLibraryCategories",
+        "domainLibraryCategories",
+        "wordLibraryExcluded",
+        "domainLibraryExcluded",
+        "mentionEnabled",
+        "mentionAction",
+        "mentionDuration",
+        "mentionCap",
+        "attachmentEnabled",
+        "attachmentAction",
+        "attachmentDuration",
+        "strictWords",
+        "wildcardWords",
+        "allowspamMembers",
+        "allowspamRoles",
+        "allowspamChannels",
+        "allowspamCategories",
+        "allowspamWebhooks",
+        "allowinviteMembers",
+        "allowinviteRoles",
+        "allowinviteChannels",
+        "allowinviteCategories",
+        "allowinviteWebhooks",
+        "allowmentionsMembers",
+        "allowmentionsRoles",
+        "allowmentionsChannels",
+        "allowmentionsCategories",
+        "allowmentionsWebhooks",
+        "alloweveryoneMembers",
+        "alloweveryoneRoles",
+        "alloweveryoneChannels",
+        "alloweveryoneCategories",
+        "alloweveryoneWebhooks"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+import React,{useRef,useState} from 'react';
+import AnchoredPopover from '../shared/anchored_popover.jsx';
+import {NavIcon} from './icons.jsx';
+export default function ProfileMenu({user,onSettings,onLogout,onServerDashboards}){
+ const anchor=useRef(null),[open,setOpen]=useState(false),[failedAvatar,setFailedAvatar]=useState('');
+ if(!user)return null;
+ const avatar=user.avatar&&/^\w+$/.test(user.avatar)&&/^\d+$/.test(user.id)&&failedAvatar!==user.avatar?<img src={'https://cdn.discordapp.com/avatars/'+user.id+'/'+user.avatar+'.webp?size=64'} alt="" onError={()=>setFailedAvatar(user.avatar)}/>:<span className="nx-user-avatar" aria-hidden="true">{user.username?.slice(0,2).toUpperCase()}</span>;
+ return <div className="nx-header-profile"><button type="button" className="secondary nx-profile-trigger" ref={anchor} aria-haspopup="menu" aria-expanded={open} aria-label="Account settings menu" title={user.username+' account'} onClick={()=>setOpen(v=>!v)}>{avatar}<span className="nx-account-details"><b>{user.username}</b></span><svg className="nx-profile-chevron" aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2"><path d="m6 9 6 6 6-6"/></svg></button>
+ {open&&<AnchoredPopover anchor={anchor} preferred="below" align="end" className="nx-profile-menu" width={236} onDismiss={()=>setOpen(false)} role="menu" ariaLabel="Account"><div className="nx-account-menu-header"><b>{user.username}</b><small>Personal account</small></div>{onServerDashboards&&<button type="button" className="secondary" onClick={()=>{setOpen(false);onServerDashboards()}}><NavIcon name="Servers"/>Server dashboards</button>}<button type="button" className="secondary" onClick={()=>{setOpen(false);onSettings()}}><NavIcon name="Setting"/>Settings</button><button type="button" className="secondary" onClick={()=>{setOpen(false);onLogout()}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"/></svg>Sign out</button></AnchoredPopover>}</div>
+}

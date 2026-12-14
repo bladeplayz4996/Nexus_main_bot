@@ -1,0 +1,5648 @@
+[
+  {
+    "name": "softban",
+    "description": "Clean up a member's recent messages with a ban and immediate unban.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "reason",
+        "description": "Required moderation reason",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "default_member_permissions": "4",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "kick",
+    "description": "Kick a member and log the reason.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "reason",
+        "description": "Required moderation reason",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "default_member_permissions": "2",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "unban",
+    "description": "Give a banned member another chance using their user ID.",
+    "options": [
+      {
+        "type": 3,
+        "name": "user_id",
+        "description": "User ID",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "type": 3,
+        "name": "reason",
+        "description": "Required moderation reason",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "default_member_permissions": "4",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "case",
+    "description": "Look up a moderation case by number.",
+    "options": [
+      {
+        "type": 4,
+        "name": "case_id",
+        "description": "Which moderation case?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 100000000
+      }
+    ],
+    "default_member_permissions": "1099511627776",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "slowmode",
+    "description": "Give this chat a little breathing room.",
+    "options": [
+      {
+        "type": 4,
+        "name": "seconds",
+        "description": "How many seconds?",
+        "required": true,
+        "min_value": 0,
+        "max_value": 21600
+      }
+    ],
+    "default_member_permissions": "16",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "unlock",
+    "description": "Reopen a channel locked by Nexus.",
+    "options": [
+      {
+        "type": 3,
+        "name": "reason",
+        "description": "Required moderation reason",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "default_member_permissions": "16",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "ban",
+    "description": "Manage server bans and look up banned members.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Ban a member and log why.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See who's banned from this server.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "check",
+        "description": "Look up a ban, its reason and who issued it.",
+        "options": [
+          {
+            "type": 3,
+            "name": "user_id",
+            "description": "Discord user ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "4",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "warn",
+    "description": "Manage warnings and warning points.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Give a member a warning.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 4,
+            "name": "points",
+            "description": "Points.",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100
+          },
+          {
+            "type": 3,
+            "name": "preset",
+            "description": "Choose a saved warning type",
+            "required": false,
+            "max_length": 100,
+            "autocomplete": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "Check a member's active warnings.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "clear",
+        "description": "Clear all active warnings for a member.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove one warning by case number.",
+        "options": [
+          {
+            "type": 4,
+            "name": "case_id",
+            "description": "Which moderation case?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "1099511627776",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "lock",
+    "description": "Lock a channel or see which ones are locked.",
+    "options": [
+      {
+        "type": 1,
+        "name": "channel",
+        "description": "Stop members from chatting in this channel.",
+        "options": [
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See the channels Nexus has locked.",
+        "options": []
+      }
+    ],
+    "default_member_permissions": "16",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "purne",
+    "description": "Clean up recent messages in bulk.",
+    "options": [
+      {
+        "type": 1,
+        "name": "type",
+        "description": "Delete recent bot or human messages.",
+        "options": [
+          {
+            "type": 3,
+            "name": "type",
+            "description": "Author type",
+            "required": true,
+            "choices": [
+              {
+                "name": "Bots and webhooks",
+                "value": "bot"
+              },
+              {
+                "name": "Human members",
+                "value": "human"
+              }
+            ]
+          },
+          {
+            "type": 4,
+            "name": "count",
+            "description": "How many messages or items?",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Moderation reason",
+            "required": false,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "user",
+        "description": "Clear recent messages from a member or this channel.",
+        "options": [
+          {
+            "type": 4,
+            "name": "count",
+            "description": "How many messages or items?",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100
+          },
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Moderation reason",
+            "required": false,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "8192",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "note",
+    "description": "Keep private staff notes about members.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Leave a private note for the mod team.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Reason for this action",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "Read a member's private staff notes.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove a staff note by case number.",
+        "options": [
+          {
+            "type": 4,
+            "name": "case_id",
+            "description": "Which moderation case?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "1099511627776",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "reason",
+    "description": "Update a case reason and optionally attach private image evidence",
+    "options": [
+      {
+        "type": 4,
+        "name": "case_id",
+        "description": "Which moderation case?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 100000000
+      },
+      {
+        "type": 3,
+        "name": "reason",
+        "description": "Reason for this action",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "type": 11,
+        "name": "evidence",
+        "description": "Select a private evidence image (up to 1 MB)",
+        "required": false
+      }
+    ],
+    "default_member_permissions": "1099511627776",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "timeout",
+    "description": "Put a member on a timeout or lift one.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Give a member a temporary time-out.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 4,
+            "name": "seconds",
+            "description": "How many seconds?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 2419200
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "mute",
+        "description": "Temporarily stop a member from interacting.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 4,
+            "name": "seconds",
+            "description": "How many seconds?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 2419200
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "unmute",
+        "description": "Let a timed-out member chat again.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "untimeout",
+        "description": "End a member's timeout early.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required moderation reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "manage",
+    "description": "Staff moderation, case materials and emergency tools",
+    "options": [
+      {
+        "type": 1,
+        "name": "amend",
+        "description": "Append a case amendment",
+        "options": [
+          {
+            "type": 4,
+            "name": "case",
+            "description": "Case.",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          },
+          {
+            "type": 3,
+            "name": "note",
+            "description": "Amendment",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "evidence",
+        "description": "Attach private case evidence",
+        "options": [
+          {
+            "type": 4,
+            "name": "case",
+            "description": "Case.",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          },
+          {
+            "type": 11,
+            "name": "file",
+            "description": "Evidence attachment, max 1 MB",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "materials",
+        "description": "List case material references",
+        "options": [
+          {
+            "type": 4,
+            "name": "case",
+            "description": "Case.",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "lockdown",
+        "description": "Owner: lock selected emergency channels",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "unlockdown",
+        "description": "Owner: restore emergency channels",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "tempban",
+        "description": "Ban a member for a defined time",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 4,
+            "name": "minutes",
+            "description": "How many minutes?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 43200
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Required reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "note",
+        "description": "Record a confidential staff note",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Note",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "history",
+        "description": "Read a member case history",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "nickname",
+        "description": "Set a member nickname",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "name",
+            "description": "New nickname",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "purge",
+        "description": "Purge by filter",
+        "options": [
+          {
+            "type": 4,
+            "name": "count",
+            "description": "How many messages or items?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100
+          },
+          {
+            "type": 3,
+            "name": "filter",
+            "description": "Choose filter",
+            "required": true,
+            "max_length": 2000,
+            "choices": [
+              {
+                "name": "bots",
+                "value": "bots"
+              },
+              {
+                "name": "links",
+                "value": "links"
+              },
+              {
+                "name": "attachments",
+                "value": "attachments"
+              },
+              {
+                "name": "member",
+                "value": "member"
+              }
+            ]
+          },
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "balance",
+    "description": "Check how many coins you or someone else has.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "work",
+    "description": "Clock in, do some work and earn coins.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "daily",
+    "description": "Grab your daily coins. Come back tomorrow for more!",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "weekly",
+    "description": "It's payday! Collect your weekly coins.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "monthly",
+    "description": "Collect your big monthly payday.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "give",
+    "description": "Send some coins to a friend.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": true
+      },
+      {
+        "type": 4,
+        "name": "amount",
+        "description": "How many?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 100000000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "shop",
+    "description": "Go shopping for items, perks and roles.",
+    "options": [
+      {
+        "type": 3,
+        "name": "item",
+        "description": "Optional category ID",
+        "required": false,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "inventory",
+    "description": "See all the stuff you've collected.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "crime",
+    "description": "Try a fictional heist. Success pays; failure can cost you.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "steal",
+    "description": "Try your luck stealing coins from the imaginary vault.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "beg",
+    "description": "Ask a fictional stranger for spare change.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "dig",
+    "description": "Grab a shovel and see what you dig up.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "streak",
+    "description": "See how long you've kept your reward streak going.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "bet",
+    "description": "Try your luck with virtual coins or a free game.",
+    "options": [
+      {
+        "type": 1,
+        "name": "dice",
+        "description": "Roll the dice and see if your coin wager pays off.",
+        "options": [
+          {
+            "type": 4,
+            "name": "stake",
+            "description": "How many virtual coins?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 1000000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "slots",
+        "description": "Spin the slots with virtual coins.",
+        "options": [
+          {
+            "type": 4,
+            "name": "stake",
+            "description": "How many virtual coins?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 1000000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "free-slots",
+        "description": "Spin for fun without risking any coins.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "blackjack",
+    "description": "Try to beat the dealer without going over 21.",
+    "options": [
+      {
+        "type": 4,
+        "name": "stake",
+        "description": "How many virtual coins?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 1000000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "snakeeyes",
+    "description": "Bet virtual coins on rolling a pair of ones.",
+    "options": [
+      {
+        "type": 4,
+        "name": "stake",
+        "description": "How many virtual coins?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 1000000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "cups",
+    "description": "Find the prize hiding under a cup.",
+    "options": [
+      {
+        "type": 4,
+        "name": "stake",
+        "description": "How many virtual coins?",
+        "required": true,
+        "min_value": 1,
+        "max_value": 1000000
+      },
+      {
+        "type": 4,
+        "name": "cup",
+        "description": "Cup.",
+        "required": true,
+        "min_value": 1,
+        "max_value": 3
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "item",
+    "description": "Buy, use, inspect or return something from the shop.",
+    "options": [
+      {
+        "type": 1,
+        "name": "buy",
+        "description": "Pick up something from the server shop.",
+        "options": [
+          {
+            "type": 3,
+            "name": "item",
+            "description": "Item ID",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 4,
+            "name": "amount",
+            "description": "How many?",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "refund",
+        "description": "See what you can get back for an eligible item.",
+        "options": [
+          {
+            "type": 3,
+            "name": "item",
+            "description": "Item ID",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 4,
+            "name": "amount",
+            "description": "How many?",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "use",
+        "description": "Use something from your inventory.",
+        "options": [
+          {
+            "type": 3,
+            "name": "item",
+            "description": "Item ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "info",
+        "description": "Take a closer look at a shop item.",
+        "options": [
+          {
+            "type": 3,
+            "name": "item",
+            "description": "Item ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "bank",
+    "description": "Put coins away, take them out or see who's richest.",
+    "options": [
+      {
+        "type": 1,
+        "name": "deposit",
+        "description": "Stash your wallet coins in the bank.",
+        "options": [
+          {
+            "type": 3,
+            "name": "amount",
+            "description": "Positive amount or all",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "withdraw",
+        "description": "Take some savings out of your bank.",
+        "options": [
+          {
+            "type": 3,
+            "name": "amount",
+            "description": "Positive amount or all",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "richlist",
+        "description": "See who's sitting on the biggest fortune.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "coin",
+    "description": "Add or remove coins from a member wallet",
+    "options": [
+      {
+        "type": 1,
+        "name": "credit",
+        "description": "Add Nexus Coins to a member balance",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 4,
+            "name": "amount",
+            "description": "How many?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "debit",
+        "description": "Remove Nexus Coins from a member balance",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          },
+          {
+            "type": 4,
+            "name": "amount",
+            "description": "How many?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "8",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "rank",
+    "description": "Check out your rank card or someone else's.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "leaderboard",
+    "description": "View overall, weekly or monthly server XP rankings",
+    "options": [
+      {
+        "type": 3,
+        "name": "period",
+        "description": "Leaderboard period (default overall)",
+        "required": false,
+        "max_length": 2000,
+        "choices": [
+          {
+            "name": "weekly",
+            "value": "weekly"
+          },
+          {
+            "name": "monthly",
+            "value": "monthly"
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "add",
+    "description": "Owner only: add or remove experience or levels",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Server member",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "type",
+        "description": "XP or levels",
+        "required": true,
+        "max_length": 2000,
+        "choices": [
+          {
+            "name": "xp",
+            "value": "xp"
+          },
+          {
+            "name": "level",
+            "value": "level"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "adjust",
+        "description": "Add or remove",
+        "required": true,
+        "max_length": 2000,
+        "choices": [
+          {
+            "name": "add",
+            "value": "add"
+          },
+          {
+            "name": "remove",
+            "value": "remove"
+          }
+        ]
+      },
+      {
+        "type": 4,
+        "name": "amount",
+        "description": "Amount",
+        "required": true,
+        "min_value": 1,
+        "max_value": 1000000
+      }
+    ],
+    "default_member_permissions": "8",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "8ball",
+    "description": "Ask the magic ball a question. It might know the answer.",
+    "options": [
+      {
+        "type": 3,
+        "name": "question",
+        "description": "Question",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "td",
+    "description": "Truth or dare? Pick your challenge.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "trivia",
+    "description": "Think you know your stuff? Take a trivia question.",
+    "options": [
+      {
+        "type": 3,
+        "name": "answer",
+        "description": "Optional answer to an active trivia round",
+        "required": false,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "wordguess",
+    "description": "Use the clue to figure out the hidden word.",
+    "options": [
+      {
+        "type": 3,
+        "name": "guess",
+        "description": "Optional guess for an active word round",
+        "required": false,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "riddle",
+    "description": "Put your brain to work on a riddle.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "hangman",
+    "description": "Guess the word before you run out of chances.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "arcade",
+    "description": "Take a break and play an arcade game.",
+    "options": [
+      {
+        "type": 3,
+        "name": "game",
+        "description": "Select an arcade game",
+        "required": true,
+        "choices": [
+          {
+            "name": "2048",
+            "value": "2048"
+          },
+          {
+            "name": "snake",
+            "value": "snake"
+          },
+          {
+            "name": "battleship",
+            "value": "battleship"
+          },
+          {
+            "name": "reaction",
+            "value": "reaction"
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "game",
+    "description": "Grab a friend or play a puzzle on your own.",
+    "options": [
+      {
+        "type": 1,
+        "name": "tictactoe",
+        "description": "Challenge a friend to three in a row.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "rps",
+        "description": "Rock, paper or scissors? Make your move.",
+        "options": [
+          {
+            "type": 3,
+            "name": "choice",
+            "description": "Optional direct choice",
+            "required": false,
+            "choices": [
+              {
+                "name": "rock",
+                "value": "rock"
+              },
+              {
+                "name": "paper",
+                "value": "paper"
+              },
+              {
+                "name": "scissors",
+                "value": "scissors"
+              }
+            ]
+          },
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "connect4",
+        "description": "Challenge a friend to connect four.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "puzzle",
+        "description": "Give your brain a solo puzzle to solve.",
+        "options": [
+          {
+            "type": 3,
+            "name": "game",
+            "description": "Select a puzzle",
+            "required": true,
+            "choices": [
+              {
+                "name": "scramble",
+                "value": "scramble"
+              },
+              {
+                "name": "number",
+                "value": "number"
+              },
+              {
+                "name": "math",
+                "value": "math"
+              },
+              {
+                "name": "higher-lower",
+                "value": "higher-lower"
+              },
+              {
+                "name": "memory",
+                "value": "memory"
+              },
+              {
+                "name": "typing",
+                "value": "typing"
+              },
+              {
+                "name": "daily",
+                "value": "daily"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "guess",
+        "description": "Identify an anime character from a blurred image.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "album",
+        "description": "Identify an album from its title clue or cover when available.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "wordle",
+        "description": "Find the daily five-letter character name.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "onepiece-quiz",
+        "description": "Test your knowledge of the series.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "bombparty",
+        "description": "Find a valid word containing the displayed syllable.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "spellrace",
+        "description": "Type the displayed word before your opponent.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "hangman",
+        "description": "Reveal a hidden word before running out of attempts.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "minesweeper",
+        "description": "Reveal safe tiles and avoid hidden mines.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "bingo",
+        "description": "Complete a line on a randomly generated number board.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "elimination",
+        "description": "A fictional random elimination round with no weapons or stakes.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "score",
+        "description": "View game scores and rankings",
+        "options": [
+          {
+            "type": 3,
+            "name": "game",
+            "description": "Select a game leaderboard",
+            "required": true,
+            "choices": [
+              {
+                "name": "hangman",
+                "value": "hangman"
+              },
+              {
+                "name": "scramble",
+                "value": "scramble"
+              },
+              {
+                "name": "number",
+                "value": "number"
+              },
+              {
+                "name": "math",
+                "value": "math"
+              },
+              {
+                "name": "trivia",
+                "value": "trivia"
+              },
+              {
+                "name": "higher-lower",
+                "value": "higher-lower"
+              },
+              {
+                "name": "memory",
+                "value": "memory"
+              },
+              {
+                "name": "typing",
+                "value": "typing"
+              },
+              {
+                "name": "daily",
+                "value": "daily"
+              },
+              {
+                "name": "wordguess",
+                "value": "wordguess"
+              },
+              {
+                "name": "riddle",
+                "value": "riddle"
+              },
+              {
+                "name": "2048",
+                "value": "2048"
+              },
+              {
+                "name": "snake",
+                "value": "snake"
+              },
+              {
+                "name": "battleship",
+                "value": "battleship"
+              },
+              {
+                "name": "reaction",
+                "value": "reaction"
+              },
+              {
+                "name": "rps",
+                "value": "rps"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "joke",
+    "description": "Need a laugh? Get a joke or pick a topic.",
+    "options": [
+      {
+        "type": 3,
+        "name": "category",
+        "description": "Choose a joke category (random by default)",
+        "required": false,
+        "choices": [
+          {
+            "name": "Random · all categories",
+            "value": "random"
+          },
+          {
+            "name": "Dad jokes",
+            "value": "dad"
+          },
+          {
+            "name": "Puns & wordplay",
+            "value": "puns"
+          },
+          {
+            "name": "Programming & technology",
+            "value": "programming"
+          },
+          {
+            "name": "Animals",
+            "value": "animals"
+          },
+          {
+            "name": "Food & drinks",
+            "value": "food"
+          },
+          {
+            "name": "Science & space",
+            "value": "science"
+          },
+          {
+            "name": "Math",
+            "value": "math"
+          },
+          {
+            "name": "School & books",
+            "value": "school"
+          },
+          {
+            "name": "Music",
+            "value": "music"
+          },
+          {
+            "name": "Sports",
+            "value": "sports"
+          },
+          {
+            "name": "Everyday life",
+            "value": "everyday"
+          },
+          {
+            "name": "Nature & weather",
+            "value": "nature"
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "roast",
+    "description": "Playfully roast a friend who opted in.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "compliment",
+    "description": "Make someone's day with a nice compliment.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "coinflip",
+    "description": "Flip a coin just for fun or with virtual coins.",
+    "options": [
+      {
+        "type": 1,
+        "name": "play",
+        "description": "Heads or tails? Leave it up to a coin.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "bid",
+        "description": "Pick heads or tails and wager virtual coins.",
+        "options": [
+          {
+            "type": 4,
+            "name": "stake",
+            "description": "How many virtual coins?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 1000000
+          },
+          {
+            "type": 3,
+            "name": "side",
+            "description": "Choose a side",
+            "required": true,
+            "choices": [
+              {
+                "name": "heads",
+                "value": "heads"
+              },
+              {
+                "name": "tails",
+                "value": "tails"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "meme",
+    "description": "Find random, relatable or community memes",
+    "options": [
+      {
+        "type": 1,
+        "name": "random",
+        "description": "Grab a random meme or choose a topic.",
+        "options": [
+          {
+            "type": 3,
+            "name": "type",
+            "description": "Choose a meme format (random by default)",
+            "required": false,
+            "choices": [
+              {
+                "name": "Random",
+                "value": "random"
+              },
+              {
+                "name": "Text meme",
+                "value": "text"
+              },
+              {
+                "name": "Picture meme",
+                "value": "image"
+              }
+            ]
+          },
+          {
+            "type": 3,
+            "name": "category",
+            "description": "Choose a meme topic; omit for a random topic",
+            "required": false,
+            "choices": [
+              {
+                "name": "Random · all topics",
+                "value": "random"
+              },
+              {
+                "name": "Relatable / Me IRL",
+                "value": "relatable"
+              },
+              {
+                "name": "Wholesome",
+                "value": "wholesome"
+              },
+              {
+                "name": "Gaming",
+                "value": "gaming"
+              },
+              {
+                "name": "Technology & programming",
+                "value": "technology"
+              },
+              {
+                "name": "School & studying",
+                "value": "school"
+              },
+              {
+                "name": "Food & snacks",
+                "value": "food"
+              },
+              {
+                "name": "Animals",
+                "value": "animals"
+              },
+              {
+                "name": "Casual & everyday",
+                "value": "casual"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "external",
+        "description": "Find a meme from an external community source.",
+        "options": [
+          {
+            "type": 3,
+            "name": "category",
+            "description": "Choose an external meme topic",
+            "required": false,
+            "choices": [
+              {
+                "name": "Random · all topics",
+                "value": "random"
+              },
+              {
+                "name": "Relatable / Me IRL",
+                "value": "relatable"
+              },
+              {
+                "name": "Wholesome",
+                "value": "wholesome"
+              },
+              {
+                "name": "Technology & programming",
+                "value": "technology"
+              },
+              {
+                "name": "Casual & everyday",
+                "value": "casual"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "meirl",
+        "description": "Find a meme that hits a little too close to home.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "casual",
+        "description": "Get a laid-back community meme.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "colour",
+    "description": "Play with colors, palettes and server color roles.",
+    "options": [
+      {
+        "type": 1,
+        "name": "show",
+        "description": "Discover a random color and its values.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "palette",
+        "description": "Find a little color inspiration.",
+        "options": []
+      },
+      {
+        "type": 2,
+        "name": "role",
+        "description": "Pick an available server color role.",
+        "options": [
+          {
+            "type": 1,
+            "name": "pick",
+            "description": "Choose an available color role",
+            "options": [
+              {
+                "type": 3,
+                "name": "color",
+                "description": "Color name or hexadecimal code",
+                "required": false,
+                "max_length": 40
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "list",
+            "description": "List available color roles",
+            "options": []
+          },
+          {
+            "type": 1,
+            "name": "remove",
+            "description": "Remove your Nexus color role",
+            "options": []
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "attack",
+        "description": "Think fast! Identify the color on screen.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "dice",
+    "description": "Roll a die with as many sides as you choose.",
+    "options": [
+      {
+        "type": 4,
+        "name": "sides",
+        "description": "How many sides?",
+        "required": false,
+        "min_value": 2,
+        "max_value": 1000000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "xkcd",
+    "description": "Read a random comic from xkcd.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "text",
+    "description": "Give your words a little makeover.",
+    "options": [
+      {
+        "type": 1,
+        "name": "emoji",
+        "description": "Add a playful emoji to every word.",
+        "options": [
+          {
+            "type": 3,
+            "name": "text",
+            "description": "Text",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "lenguage",
+        "description": "Say it in another language.",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Text",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "language",
+            "description": "Pair e.g. en|hi",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "symbol",
+        "description": "Turn ordinary letters into full-width symbols.",
+        "options": [
+          {
+            "type": 3,
+            "name": "text",
+            "description": "Text",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "style",
+        "description": "Flip, reverse or space out your words.",
+        "options": [
+          {
+            "type": 3,
+            "name": "text",
+            "description": "Text",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "style",
+            "description": "Choose style",
+            "required": true,
+            "choices": [
+              {
+                "name": "reverse",
+                "value": "reverse"
+              },
+              {
+                "name": "spacing",
+                "value": "spacing"
+              },
+              {
+                "name": "flip",
+                "value": "flip"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "cowsay",
+        "description": "Let a cow do the talking for you.",
+        "options": [
+          {
+            "type": 3,
+            "name": "text",
+            "description": "Message",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "auto",
+    "description": "Set up automatic roasts or casual welcomes.",
+    "options": [
+      {
+        "type": 2,
+        "name": "selfroast",
+        "description": "Manage your own automatic roasts",
+        "options": [
+          {
+            "type": 1,
+            "name": "add",
+            "description": "Opt into hourly self-roasts",
+            "options": []
+          },
+          {
+            "type": 1,
+            "name": "remove",
+            "description": "Opt out of hourly self-roasts",
+            "options": []
+          },
+          {
+            "type": 1,
+            "name": "view",
+            "description": "View your hourly roast preference",
+            "options": []
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "roast",
+        "description": "Manage your personal keyword and mention roast rules.",
+        "options": [
+          {
+            "type": 1,
+            "name": "on",
+            "description": "Enable a personal keyword or mention roast trigger.",
+            "options": [
+              {
+                "type": 3,
+                "name": "name",
+                "description": "Unique name for your roast rule",
+                "required": true,
+                "max_length": 32
+              },
+              {
+                "type": 3,
+                "name": "word",
+                "description": "Word, phrase or Discord mention",
+                "required": true,
+                "max_length": 200
+              },
+              {
+                "type": 3,
+                "name": "match",
+                "description": "Match a whole word, substring or complete message",
+                "required": false,
+                "choices": [
+                  {
+                    "name": "word",
+                    "value": "word"
+                  },
+                  {
+                    "name": "contains",
+                    "value": "contains"
+                  },
+                  {
+                    "name": "exact",
+                    "value": "exact"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "off",
+            "description": "Remove one of your roast triggers.",
+            "options": [
+              {
+                "type": 3,
+                "name": "name",
+                "description": "Your roast rule name",
+                "required": true,
+                "max_length": 32
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "list",
+            "description": "View your active roast triggers.",
+            "options": [
+              {
+                "type": 4,
+                "name": "page",
+                "description": "Page.",
+                "required": false,
+                "min_value": 1,
+                "max_value": 100000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "wlcm",
+        "description": "Manage the separate casual welcome feature.",
+        "options": [
+          {
+            "type": 1,
+            "name": "on",
+            "description": "Turn on casual welcomes in a channel.",
+            "options": [
+              {
+                "type": 7,
+                "name": "channel",
+                "description": "Which channel?",
+                "required": true,
+                "channel_types": [
+                  0,
+                  5
+                ]
+              },
+              {
+                "type": 3,
+                "name": "type",
+                "description": "Welcome mode",
+                "required": true,
+                "choices": [
+                  {
+                    "name": "praise",
+                    "value": "praise"
+                  },
+                  {
+                    "name": "roast",
+                    "value": "roast"
+                  }
+                ]
+              },
+              {
+                "type": 5,
+                "name": "gif",
+                "description": "Include a playful animated GIF (default false)",
+                "required": false
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "off",
+            "description": "Turn off casual welcomes.",
+            "options": []
+          },
+          {
+            "type": 1,
+            "name": "config",
+            "description": "Check your server's casual welcome settings privately.",
+            "options": []
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "fun",
+    "description": "Find random entertainment and share fun moments with friends.",
+    "options": [
+      {
+        "type": 1,
+        "name": "content",
+        "description": "Get a fact, pun, quote, question or conversation starter.",
+        "options": [
+          {
+            "type": 3,
+            "name": "kind",
+            "description": "Choose a kind of entertainment",
+            "required": true,
+            "choices": [
+              {
+                "name": "dadjoke",
+                "value": "dadjoke"
+              },
+              {
+                "name": "pun",
+                "value": "pun"
+              },
+              {
+                "name": "truth",
+                "value": "truth"
+              },
+              {
+                "name": "dare",
+                "value": "dare"
+              },
+              {
+                "name": "never",
+                "value": "never"
+              },
+              {
+                "name": "quote",
+                "value": "quote"
+              },
+              {
+                "name": "conversation",
+                "value": "conversation"
+              },
+              {
+                "name": "challenge",
+                "value": "challenge"
+              },
+              {
+                "name": "fact",
+                "value": "fact"
+              },
+              {
+                "name": "wouldyou",
+                "value": "wouldyou"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "mixname",
+        "description": "Mash two names together and see what you get.",
+        "options": [
+          {
+            "type": 3,
+            "name": "first",
+            "description": "First name",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "second",
+            "description": "Second name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "rate",
+        "description": "Get a just-for-fun rating for something.",
+        "options": [
+          {
+            "type": 3,
+            "name": "subject",
+            "description": "Something to rate",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "ship",
+        "description": "See how compatible two people are, just for fun.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "kill",
+        "description": "Create a fictional arcade defeat scene.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "praise",
+        "description": "Show someone a little appreciation.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "quote",
+        "description": "Find a thought to brighten your day.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "lovecalc",
+        "description": "Calculate a fictional love score, just for laughs.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "pickteam",
+        "description": "Shuffle your group into two teams.",
+        "options": [
+          {
+            "type": 3,
+            "name": "names",
+            "description": "Comma-separated participant names",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "wanted",
+        "description": "Make a fictional wanted poster for a friend.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "choose",
+        "description": "Randomly choose from comma-separated options",
+        "options": [
+          {
+            "type": 3,
+            "name": "options",
+            "description": "List of choices",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "complaint",
+    "description": "Share a lighthearted complaint with an opted-in member",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "ping",
+    "description": "Pong! See how quickly Nexus is responding.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "banner",
+    "description": "Take a look at a member's profile banner.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "help",
+    "description": "Not sure where to start? Find a command here.",
+    "options": [
+      {
+        "type": 3,
+        "name": "command",
+        "description": "Command name",
+        "required": false,
+        "max_length": 2000,
+        "autocomplete": true
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "afk",
+    "description": "Let people know when you're away.",
+    "options": [
+      {
+        "type": 1,
+        "name": "set",
+        "description": "Tell everyone you're away for a bit.",
+        "options": [
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Reason",
+            "required": false,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Clear your away status when you get back.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "toggle",
+        "description": "Switch your away status on or off.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See who's away right now.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "birthday",
+    "description": "Save, check or remove your optional birthday.",
+    "options": [
+      {
+        "type": 1,
+        "name": "set",
+        "description": "Tell Nexus your birthday without sharing your birth year.",
+        "options": [
+          {
+            "type": 4,
+            "name": "month",
+            "description": "Which month?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 12
+          },
+          {
+            "type": 4,
+            "name": "day",
+            "description": "Which day?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 31
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove your saved birthday.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "show",
+        "description": "Check the birthday you've saved.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "faction",
+    "description": "Find a faction and join your community team.",
+    "options": [
+      {
+        "type": 1,
+        "name": "join",
+        "description": "Join a faction that's available in this server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Faction name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "leave",
+        "description": "Leave your current faction.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Faction name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See all available factions.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "giveaway",
+    "description": "Host a giveaway and manage the winners.",
+    "options": [
+      {
+        "type": 1,
+        "name": "start",
+        "description": "Start a giveaway for your server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "prize",
+            "description": "Prize name",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 4,
+            "name": "minutes",
+            "description": "How many minutes?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 43200
+          },
+          {
+            "type": 4,
+            "name": "winners",
+            "description": "Winners.",
+            "required": true,
+            "min_value": 1,
+            "max_value": 20
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "end",
+        "description": "End a giveaway and choose its winners.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Giveaway ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "reroll",
+        "description": "Pick new winners for a finished giveaway.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Giveaway ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "delete",
+        "description": "Cancel an active giveaway.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Giveaway ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "8192",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "remindme",
+    "description": "Set a reminder for your future self.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Ask Nexus to DM you a reminder later.",
+        "options": [
+          {
+            "type": 4,
+            "name": "minutes",
+            "description": "How many minutes?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 43200
+          },
+          {
+            "type": 3,
+            "name": "message",
+            "description": "Reminder text",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See your upcoming reminders.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "maths",
+    "description": "Let Nexus do the math for you.",
+    "options": [
+      {
+        "type": 3,
+        "name": "expression",
+        "description": "Arithmetic expression",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "define",
+    "description": "Find out what an English word means.",
+    "options": [
+      {
+        "type": 3,
+        "name": "query",
+        "description": "English word",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "translate",
+    "description": "Translate text or manage your preferred translation language.",
+    "options": [
+      {
+        "type": 1,
+        "name": "now",
+        "description": "Translate a word, phrase or message to a selected language.",
+        "options": [
+          {
+            "type": 3,
+            "name": "word",
+            "description": "Word, phrase or message to translate",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "language",
+            "description": "Choose the target language",
+            "required": true,
+            "choices": [
+              {
+                "name": "English",
+                "value": "en"
+              },
+              {
+                "name": "Hindi",
+                "value": "hi"
+              },
+              {
+                "name": "Spanish",
+                "value": "es"
+              },
+              {
+                "name": "Arabic",
+                "value": "ar"
+              },
+              {
+                "name": "French",
+                "value": "fr"
+              },
+              {
+                "name": "Chinese (Simplified)",
+                "value": "zh-CN"
+              },
+              {
+                "name": "Japanese",
+                "value": "ja"
+              },
+              {
+                "name": "Korean",
+                "value": "ko"
+              },
+              {
+                "name": "German",
+                "value": "de"
+              },
+              {
+                "name": "Portuguese",
+                "value": "pt"
+              },
+              {
+                "name": "Russian",
+                "value": "ru"
+              },
+              {
+                "name": "Italian",
+                "value": "it"
+              },
+              {
+                "name": "Bengali",
+                "value": "bn"
+              },
+              {
+                "name": "Urdu",
+                "value": "ur"
+              },
+              {
+                "name": "Punjabi",
+                "value": "pa"
+              },
+              {
+                "name": "Tamil",
+                "value": "ta"
+              },
+              {
+                "name": "Telugu",
+                "value": "te"
+              },
+              {
+                "name": "Marathi",
+                "value": "mr"
+              },
+              {
+                "name": "Gujarati",
+                "value": "gu"
+              },
+              {
+                "name": "Turkish",
+                "value": "tr"
+              },
+              {
+                "name": "Indonesian",
+                "value": "id"
+              },
+              {
+                "name": "Dutch",
+                "value": "nl"
+              },
+              {
+                "name": "Vietnamese",
+                "value": "vi"
+              },
+              {
+                "name": "Thai",
+                "value": "th"
+              },
+              {
+                "name": "Ukrainian",
+                "value": "uk"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "setting",
+        "description": "Choose your preferred language for mention-reply translation.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "search",
+    "description": "Look up anime, movies, apps or music.",
+    "options": [
+      {
+        "type": 1,
+        "name": "anime",
+        "description": "Find an anime by its name.",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Search term",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "movie",
+        "description": "Find a movie by its title.",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Search term",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "app",
+        "description": "Look up an app by name.",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Search term",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "song",
+        "description": "Find a song by its title.",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Search term",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "tempvc",
+    "description": "Make your temporary voice room your own.",
+    "options": [
+      {
+        "type": 1,
+        "name": "lock",
+        "description": "Lock the voice room you own.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "unlock",
+        "description": "Open your voice room to others again.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Let a member into your voice room.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "ticket",
+    "description": "Manage who can join this ticket or close it.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Invite a member into this support ticket.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "delete",
+        "description": "Close and delete this ticket after confirmation.",
+        "options": [
+          {
+            "type": 5,
+            "name": "confirm",
+            "description": "Confirm permanent Discord channel deletion",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "starboard",
+    "description": "Browse the server's highlighted messages you can see.",
+    "options": [],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "lookup",
+    "description": "Find weather, definitions, GitHub, Steam and timezones",
+    "options": [
+      {
+        "type": 1,
+        "name": "weather",
+        "description": "Look up weather",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Lookup query",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "dictionary",
+        "description": "Look up dictionary",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Lookup query",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "github",
+        "description": "Look up github",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Lookup query",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "steam",
+        "description": "Look up steam",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Lookup query",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "timezone",
+        "description": "Look up timezone",
+        "options": [
+          {
+            "type": 3,
+            "name": "query",
+            "description": "Lookup query",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "server",
+    "description": "Open Nexus server tools, member services, moderation actions and dashboard access",
+    "options": [
+      {
+        "type": 1,
+        "name": "status",
+        "description": "Check whether Nexus is ready and responding.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "setup",
+        "description": "Open the Nexus dashboard for this server.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "rescue-issue",
+        "description": "Create a one-time owner rescue key.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "rescue-use",
+        "description": "Redeem your rescue key in this channel.",
+        "options": [
+          {
+            "type": 3,
+            "name": "key",
+            "description": "One-time key",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "appeal",
+        "description": "Appeal a moderation case against you.",
+        "options": [
+          {
+            "type": 4,
+            "name": "case_id",
+            "description": "Which moderation case?",
+            "required": true,
+            "min_value": 1,
+            "max_value": 100000000
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Appeal reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "report",
+        "description": "Send a private report to the mod team.",
+        "options": [
+          {
+            "type": 6,
+            "name": "target",
+            "description": "Member to report",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "reason",
+            "description": "Report reason",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "tools",
+    "description": "Convert common units or generate Discord timestamps",
+    "options": [
+      {
+        "type": 1,
+        "name": "timestamp",
+        "description": "Convert unix seconds to Discord timestamp",
+        "options": [
+          {
+            "type": 4,
+            "name": "seconds",
+            "description": "How many seconds?",
+            "required": true,
+            "min_value": 0,
+            "max_value": 4102444800
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "convert",
+        "description": "Convert common units",
+        "options": [
+          {
+            "type": 4,
+            "name": "value",
+            "description": "Value.",
+            "required": true,
+            "min_value": 0,
+            "max_value": 1000000
+          },
+          {
+            "type": 3,
+            "name": "unit",
+            "description": "Choose unit",
+            "required": true,
+            "max_length": 2000,
+            "choices": [
+              {
+                "name": "km-mi",
+                "value": "km-mi"
+              },
+              {
+                "name": "mi-km",
+                "value": "mi-km"
+              },
+              {
+                "name": "kg-lb",
+                "value": "kg-lb"
+              },
+              {
+                "name": "lb-kg",
+                "value": "lb-kg"
+              },
+              {
+                "name": "c-f",
+                "value": "c-f"
+              },
+              {
+                "name": "f-c",
+                "value": "f-c"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "bookmark",
+    "description": "Keep your own private message bookmarks.",
+    "options": [
+      {
+        "type": 1,
+        "name": "save",
+        "description": "Save a message link for later.",
+        "options": [
+          {
+            "type": 3,
+            "name": "link",
+            "description": "Discord message link",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See the messages you've bookmarked.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove a bookmark you no longer need.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Bookmark ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "trigger",
+    "description": "Manage Discord-only keyword and mention triggers.",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Set up a response to a word, phrase or mention.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Unique trigger name",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "response",
+            "description": "Custom text or emoji response",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "word",
+            "description": "Keyword or phrase",
+            "required": false,
+            "max_length": 2000
+          },
+          {
+            "type": 9,
+            "name": "mention",
+            "description": "Member or role that must be mentioned",
+            "required": false
+          },
+          {
+            "type": 3,
+            "name": "match",
+            "description": "Match a whole word, substring or complete message",
+            "required": false,
+            "choices": [
+              {
+                "name": "word",
+                "value": "word"
+              },
+              {
+                "name": "contains",
+                "value": "contains"
+              },
+              {
+                "name": "exact",
+                "value": "exact"
+              }
+            ]
+          },
+          {
+            "type": 7,
+            "name": "channel",
+            "description": "Which channel?",
+            "required": false,
+            "channel_types": [
+              0,
+              5,
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "type": 4,
+            "name": "cooldown",
+            "description": "Cooldown.",
+            "required": false,
+            "min_value": 1,
+            "max_value": 3600
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "view",
+        "description": "See your server's triggers or inspect one.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Inspect a specific trigger",
+            "required": false,
+            "max_length": 2000
+          },
+          {
+            "type": 4,
+            "name": "page",
+            "description": "Page.",
+            "required": false,
+            "min_value": 1,
+            "max_value": 100000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Delete a trigger by its name.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Trigger name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "form",
+    "description": "Open an available application form",
+    "options": [
+      {
+        "type": 3,
+        "name": "choose",
+        "description": "Choose an available form",
+        "required": true,
+        "max_length": 100,
+        "autocomplete": true
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "poll",
+    "description": "Create a poll with 2 to 10 choices and an optional image",
+    "options": [
+      {
+        "type": 3,
+        "name": "question",
+        "description": "Poll question",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "type": 3,
+        "name": "option1",
+        "description": "First choice",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "type": 3,
+        "name": "option2",
+        "description": "Second choice",
+        "required": true,
+        "max_length": 2000
+      },
+      {
+        "type": 3,
+        "name": "option3",
+        "description": "Choice 3",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option4",
+        "description": "Choice 4",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option5",
+        "description": "Choice 5",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option6",
+        "description": "Choice 6",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option7",
+        "description": "Choice 7",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option8",
+        "description": "Choice 8",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option9",
+        "description": "Choice 9",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 3,
+        "name": "option10",
+        "description": "Choice 10",
+        "required": false,
+        "max_length": 80
+      },
+      {
+        "type": 11,
+        "name": "image",
+        "description": "Optional picture from your device",
+        "required": false
+      }
+    ],
+    "default_member_permissions": "8192",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "suggest",
+    "description": "Submit suggestions or view them as staff",
+    "options": [
+      {
+        "type": 1,
+        "name": "give",
+        "description": "Submit a community suggestion",
+        "options": [
+          {
+            "type": 3,
+            "name": "idea",
+            "description": "Your suggestion",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "view",
+        "description": "Staff: view submitted suggestions",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "backup",
+    "description": "Owner only: privately snapshot roles, channels and permission overwrites",
+    "options": [],
+    "default_member_permissions": "8",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "count",
+    "description": "Manage server counting progress",
+    "options": [
+      {
+        "type": 1,
+        "name": "status",
+        "description": "View counting progress",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "reset",
+        "description": "Reset counting progress",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "voice",
+    "description": "Manage voice channel capacity, access and member transfers",
+    "options": [
+      {
+        "type": 1,
+        "name": "limit",
+        "description": "Set member limit",
+        "options": [
+          {
+            "type": 4,
+            "name": "limit",
+            "description": "Member limit",
+            "required": true,
+            "min_value": 0,
+            "max_value": 99
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "lock",
+        "description": "Lock the room for new members temporarily",
+        "options": [
+          {
+            "type": 4,
+            "name": "period",
+            "description": "Minutes before unlock",
+            "required": false,
+            "min_value": 1,
+            "max_value": 1440
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "unlock",
+        "description": "Restore original voice access",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "transfer",
+        "description": "Move a member to another voice channel",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": true
+          },
+          {
+            "type": 7,
+            "name": "channel",
+            "description": "Destination voice channel",
+            "required": true,
+            "channel_types": [
+              2,
+              13
+            ]
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "role",
+    "description": "Assign or remove safe member roles",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Assign one or more roles to a member.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": true
+          },
+          {
+            "type": 8,
+            "name": "role",
+            "description": "Server role",
+            "required": true
+          },
+          {
+            "type": 8,
+            "name": "role2",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role3",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role4",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role5",
+            "description": "Server role",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove one or more roles from a member.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": true
+          },
+          {
+            "type": 8,
+            "name": "role",
+            "description": "Server role",
+            "required": true
+          },
+          {
+            "type": 8,
+            "name": "role2",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role3",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role4",
+            "description": "Server role",
+            "required": false
+          },
+          {
+            "type": 8,
+            "name": "role5",
+            "description": "Server role",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "temporary",
+        "description": "Manage time-limited role assignments.",
+        "options": [
+          {
+            "type": 1,
+            "name": "single",
+            "description": "Assign the configured temporary role",
+            "options": [
+              {
+                "type": 6,
+                "name": "user",
+                "description": "Who do you mean?",
+                "required": true
+              },
+              {
+                "type": 3,
+                "name": "reason",
+                "description": "Reason",
+                "required": true,
+                "max_length": 2000
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "mass",
+            "description": "Grant a temporary role to selected members",
+            "options": [
+              {
+                "type": 3,
+                "name": "members",
+                "description": "Space or comma-separated member IDs or mentions",
+                "required": true,
+                "max_length": 2000
+              },
+              {
+                "type": 8,
+                "name": "role",
+                "description": "Server role",
+                "required": true
+              },
+              {
+                "type": 4,
+                "name": "minutes",
+                "description": "Duration in minutes",
+                "required": true,
+                "min_value": 1,
+                "max_value": 43200
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "view",
+            "description": "View pending temporary roles",
+            "options": []
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "mass",
+        "description": "Manage roles for multiple members",
+        "options": [
+          {
+            "type": 1,
+            "name": "add",
+            "description": "Assign a role for selected or all members",
+            "options": [
+              {
+                "type": 8,
+                "name": "role",
+                "description": "Server role",
+                "required": true
+              },
+              {
+                "type": 3,
+                "name": "scope",
+                "description": "Select target scope",
+                "required": true,
+                "max_length": 2000,
+                "choices": [
+                  {
+                    "name": "selected",
+                    "value": "selected"
+                  },
+                  {
+                    "name": "all",
+                    "value": "all"
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "name": "members",
+                "description": "Member IDs or mentions for selected scope",
+                "required": false,
+                "max_length": 2000
+              },
+              {
+                "type": 5,
+                "name": "confirm",
+                "description": "Confirm mass role changes",
+                "required": false
+              }
+            ]
+          },
+          {
+            "type": 1,
+            "name": "remove",
+            "description": "Remove a role for selected or all members",
+            "options": [
+              {
+                "type": 8,
+                "name": "role",
+                "description": "Server role",
+                "required": true
+              },
+              {
+                "type": 3,
+                "name": "scope",
+                "description": "Select target scope",
+                "required": true,
+                "max_length": 2000,
+                "choices": [
+                  {
+                    "name": "selected",
+                    "value": "selected"
+                  },
+                  {
+                    "name": "all",
+                    "value": "all"
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "name": "members",
+                "description": "Member IDs or mentions for selected scope",
+                "required": false,
+                "max_length": 2000
+              },
+              {
+                "type": 5,
+                "name": "confirm",
+                "description": "Confirm mass role changes",
+                "required": false
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "268435456",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "setnick",
+    "description": "Change a member's nickname on this server.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "nickname",
+        "description": "New nickname",
+        "required": true,
+        "max_length": 2000
+      }
+    ],
+    "default_member_permissions": "134217728",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "ignore",
+    "description": "Choose who or where can use Nexus commands.",
+    "options": [
+      {
+        "type": 1,
+        "name": "list",
+        "description": "See who's restricted from using commands.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "role",
+        "description": "Toggle command access for a role.",
+        "options": [
+          {
+            "type": 8,
+            "name": "role",
+            "description": "Which role?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "channel",
+        "description": "Toggle command access in a channel.",
+        "options": [
+          {
+            "type": 7,
+            "name": "channel",
+            "description": "Which channel?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "user",
+        "description": "Toggle command access for a member.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": true
+          }
+        ]
+      }
+    ],
+    "default_member_permissions": "32",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "announce",
+    "description": "Post an announcement using a saved template or a new message",
+    "options": [
+      {
+        "type": 7,
+        "name": "channel",
+        "description": "Which channel?",
+        "required": true
+      },
+      {
+        "type": 3,
+        "name": "type",
+        "description": "Message format",
+        "required": true,
+        "max_length": 2000,
+        "choices": [
+          {
+            "name": "plain",
+            "value": "plain"
+          },
+          {
+            "name": "embed",
+            "value": "embed"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "source",
+        "description": "Message source",
+        "required": true,
+        "max_length": 2000,
+        "choices": [
+          {
+            "name": "template",
+            "value": "template"
+          },
+          {
+            "name": "new",
+            "value": "new"
+          }
+        ]
+      },
+      {
+        "type": 3,
+        "name": "template",
+        "description": "Choose an existing template",
+        "required": false,
+        "max_length": 100,
+        "autocomplete": true
+      }
+    ],
+    "default_member_permissions": "32",
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "stats",
+    "description": "See how active your server and members have been.",
+    "options": [
+      {
+        "type": 1,
+        "name": "server",
+        "description": "Explore recorded server activity and trends.",
+        "options": [
+          {
+            "type": 3,
+            "name": "type",
+            "description": "Activity type",
+            "required": false,
+            "choices": [
+              {
+                "name": "vc",
+                "value": "vc"
+              },
+              {
+                "name": "text",
+                "value": "text"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "member",
+        "description": "See a member's recorded activity and trends.",
+        "options": [
+          {
+            "type": 3,
+            "name": "type",
+            "description": "Activity type",
+            "required": false,
+            "choices": [
+              {
+                "name": "vc",
+                "value": "vc"
+              },
+              {
+                "name": "text",
+                "value": "text"
+              }
+            ]
+          },
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "info",
+    "description": "Get to know the server, a member, role, channel or Nexus.",
+    "options": [
+      {
+        "type": 1,
+        "name": "server",
+        "description": "Check this server's details and statistics.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "user",
+        "description": "Get details about a Discord member.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "role",
+        "description": "See what permissions a role has.",
+        "options": [
+          {
+            "type": 8,
+            "name": "role",
+            "description": "Which role?",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "channel",
+        "description": "Get details about a channel.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "nexus",
+        "description": "See how long Nexus has been running.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "server-tag",
+        "description": "Refresh your server tag role reward.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "avater",
+    "description": "Get a closer look at someone's avatar.",
+    "options": [
+      {
+        "type": 6,
+        "name": "user",
+        "description": "Who do you mean?",
+        "required": false
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "emoji",
+    "description": "Manage and inspect server emoji assets",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Upload a new emoji to this server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Asset name",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 11,
+            "name": "image",
+            "description": "Discord image attachment",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "image",
+        "description": "Get the full image of a custom emoji.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "rename",
+        "description": "Give a server emoji a new name.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "name",
+            "description": "New name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove a custom emoji from this server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "steal",
+        "description": "Import a custom emoji using its Discord markup.",
+        "options": [
+          {
+            "type": 3,
+            "name": "emoji",
+            "description": "Paste up to 30 custom emojis",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "sticker",
+    "description": "Manage and inspect server sticker assets",
+    "options": [
+      {
+        "type": 1,
+        "name": "add",
+        "description": "Upload a new sticker to this server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "name",
+            "description": "Asset name",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 11,
+            "name": "image",
+            "description": "Discord image attachment",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "image",
+        "description": "Get the image of a server sticker.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "rename",
+        "description": "Give a sticker a new name.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          },
+          {
+            "type": 3,
+            "name": "name",
+            "description": "New name",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "remove",
+        "description": "Remove a sticker from this server.",
+        "options": [
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Asset ID",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "steal",
+        "description": "Import stickers sent within the next two minutes",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "image",
+    "description": "Find art, space, food, tech, nature or anime images.",
+    "options": [
+      {
+        "type": 1,
+        "name": "art",
+        "description": "Find an interesting piece of art.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "space",
+        "description": "Explore a little bit of the universe.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "food",
+        "description": "Find a tasty-looking food picture.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "tech",
+        "description": "See some cool technology imagery.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "nature",
+        "description": "Take a look at the natural world.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "anime",
+        "description": "Discover an anime-themed image.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "animal",
+    "description": "Find your daily dose of cute animal pictures.",
+    "options": [
+      {
+        "type": 1,
+        "name": "cat",
+        "description": "Get a random kitty picture.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "dog",
+        "description": "Find a very good dog.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "panda",
+        "description": "Get a cute panda picture.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "bird",
+        "description": "Find a random feathered friend.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "fox",
+        "description": "Find an adorable little fox.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "aww",
+        "description": "Get a random cute animal picture to brighten your day.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "capybara",
+        "description": "Find a chill capybara picture.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "insect",
+        "description": "Discover a random insect picture.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "interect",
+    "description": "Share a social reaction with a friend who opted in.",
+    "options": [
+      {
+        "type": 1,
+        "name": "kiss",
+        "description": "Send a playful kiss reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "hug",
+        "description": "Give a friend a virtual hug.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "pat",
+        "description": "Share a playful pat reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "cuddle",
+        "description": "Share a playful cuddle reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "handholding",
+        "description": "Share a playful handholding reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "highfive",
+        "description": "Share a playful highfive reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "slap",
+        "description": "Send a playful fictional slap reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "punch",
+        "description": "Send a playful fictional punch reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "bite",
+        "description": "Share a playful bite reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "poke",
+        "description": "Share a playful poke reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "tickle",
+        "description": "Share a playful tickle reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "bang",
+        "description": "Share a fictional action reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "blush",
+        "description": "Show a blushing reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "cry",
+        "description": "Share a dramatic crying reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "smile",
+        "description": "Share a playful smile reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "smug",
+        "description": "Share a playful smug reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "pout",
+        "description": "Share a playful pout reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "stare",
+        "description": "Give a friend a dramatic stare.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "dance",
+        "description": "Bust out a virtual dance.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "dab",
+        "description": "Share a playful dab reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "baka",
+        "description": "Call a friend a baka, playfully.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "greet",
+        "description": "Say hello with a reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "wasted",
+        "description": "Share a dramatic wasted reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "insult",
+        "description": "Share a lighthearted insult reaction.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "wink",
+        "description": "Share a playful wink reaction",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Who do you mean?",
+            "required": false
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "social",
+    "description": "Private friend list, profile and letters",
+    "options": [
+      {
+        "type": 1,
+        "name": "view",
+        "description": "See your friends and best friend privately.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "profile",
+        "description": "View your private social profile",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "letter",
+        "description": "Send a private letter to a friend.",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": true
+          },
+          {
+            "type": 3,
+            "name": "message",
+            "description": "Letter",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "bff",
+        "description": "Choose a consenting best friend",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": true
+          }
+        ]
+      },
+      {
+        "type": 2,
+        "name": "frnd",
+        "description": "Manage your friends",
+        "options": [
+          {
+            "type": 1,
+            "name": "list",
+            "description": "List friends",
+            "options": []
+          },
+          {
+            "type": 1,
+            "name": "add",
+            "description": "Add a consenting friend",
+            "options": [
+              {
+                "type": 6,
+                "name": "user",
+                "description": "Server member",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "bond",
+    "description": "Private mutual relationship requests, stats and letters",
+    "options": [
+      {
+        "type": 1,
+        "name": "purpose",
+        "description": "Propose or respond to a private mutual bond request",
+        "options": [
+          {
+            "type": 6,
+            "name": "user",
+            "description": "Server member",
+            "required": false
+          },
+          {
+            "type": 3,
+            "name": "action",
+            "description": "Request action",
+            "required": false,
+            "max_length": 2000,
+            "choices": [
+              {
+                "name": "propose",
+                "value": "propose"
+              },
+              {
+                "name": "accept",
+                "value": "accept"
+              },
+              {
+                "name": "decline",
+                "value": "decline"
+              },
+              {
+                "name": "opt-in",
+                "value": "opt-in"
+              },
+              {
+                "name": "opt-out",
+                "value": "opt-out"
+              }
+            ]
+          },
+          {
+            "type": 3,
+            "name": "id",
+            "description": "Request ID for accept or decline",
+            "required": false,
+            "max_length": 2000
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "view",
+        "description": "View your bond",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "stats",
+        "description": "View bond duration",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "break",
+        "description": "End your bond",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "hug",
+        "description": "Send a private hug to your partner",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "letter",
+        "description": "Send your partner a private letter",
+        "options": [
+          {
+            "type": 3,
+            "name": "message",
+            "description": "Letter",
+            "required": true,
+            "max_length": 2000
+          }
+        ]
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "invite",
+    "description": "Inspect invite statistics, links and authorization history",
+    "options": [
+      {
+        "type": 1,
+        "name": "view",
+        "description": "Browse active server invites and their creators.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "lb",
+        "description": "Rank members by total invites",
+        "options": [
+          {
+            "type": 4,
+            "name": "page",
+            "description": "Page.",
+            "required": false,
+            "min_value": 1,
+            "max_value": 1000
+          },
+          {
+            "type": 3,
+            "name": "period",
+            "description": "Leaderboard time period",
+            "required": false,
+            "max_length": 2000,
+            "choices": [
+              {
+                "name": "All time",
+                "value": "all"
+              },
+              {
+                "name": "Last 24 hours",
+                "value": "1"
+              },
+              {
+                "name": "Last 7 days",
+                "value": "7"
+              },
+              {
+                "name": "Last 30 days",
+                "value": "30"
+              },
+              {
+                "name": "Last 90 days",
+                "value": "90"
+              },
+              {
+                "name": "Last year",
+                "value": "365"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": 1,
+        "name": "vanity",
+        "description": "Check usage of the server's vanity invite.",
+        "options": []
+      },
+      {
+        "type": 1,
+        "name": "oauth2",
+        "description": "View recent bot authorization audit events.",
+        "options": []
+      }
+    ],
+    "type": 1,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "NEXUS User Profile",
+    "type": 2,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  },
+  {
+    "name": "NEXUS Save Bookmark",
+    "type": 3,
+    "default_member_permissions": null,
+    "integration_types": [
+      0
+    ],
+    "contexts": [
+      0
+    ]
+  }
+]

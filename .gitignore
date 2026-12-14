@@ -1,0 +1,8 @@
+.env
+node_modules/
+dist/
+*.log
+
+/data/runtime/message-log-cache/
+
+/data/runtime/blocklist-cache/

@@ -1,0 +1,8 @@
+import {createHash,randomBytes,createCipheriv,createDecipheriv} from 'node:crypto';
+import {AppError} from '../global_addons/error_logger.js';
+const prefix='nxwh1:';
+const key=()=>{const secret=process.env.NEXUS_WEBHOOK_SECRET||process.env.DISCORD_TOKEN||process.env.DISCORD_BOT_TOKEN||process.env.BOT_TOKEN||process.env.TOKEN;if(!secret)throw new AppError('Webhook credential encryption is unavailable');return createHash('sha256').update('nexus-webhook:'+secret.trim()).digest();};
+export function parseWebhook(value){const m=/^https:\/\/discord\.com\/api\/(?:v\d+\/)?webhooks\/(\d{17,22})\/([\w-]{40,150})$/.exec(value??'');if(!m)throw new AppError('Enter a valid Discord HTTPS webhook URL');return {id:m[1],token:m[2]};}
+export function openWebhook(value,guild){if(typeof value!=='string'||!value.startsWith(prefix)){parseWebhook(value);return value;}try{const [iv,tag,data]=value.slice(prefix.length).split('.').map(x=>Buffer.from(x,'base64url'));const c=createDecipheriv('aes-256-gcm',key(),iv);c.setAAD(Buffer.from(String(guild)));c.setAuthTag(tag);const url=Buffer.concat([c.update(data),c.final()]).toString();parseWebhook(url);return url;}catch{throw new AppError('Saved webhook credential is invalid; enter its URL again');}}
+export function sealWebhook(value,guild){const url=openWebhook(value,guild);if(value.startsWith(prefix))return value;const iv=randomBytes(12),c=createCipheriv('aes-256-gcm',key(),iv);c.setAAD(Buffer.from(String(guild)));const data=Buffer.concat([c.update(url),c.final()]);return prefix+[iv,c.getAuthTag(),data].map(x=>x.toString('base64url')).join('.');}
+export function protectDelivery(d,guild){if(d.delivery==='custom_webhook')d.webhookUrl=sealWebhook(d.webhookUrl,guild);else if('webhookUrl' in d)d.webhookUrl='';return d;}

@@ -1,0 +1,21 @@
+.nx-security-general{display:grid;gap:16px;min-width:0}
+.nx-security-overview{overflow:hidden;min-width:0}
+.nx-security-summary{display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:24px;padding:18px 0}
+.nx-security-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nx-security-meta>div{background:rgba(130,150,190,.07);padding:12px;border:1px solid rgba(130,150,190,.12);border-radius:10px;min-width:0;display:flex;flex-direction:column;gap:5px}
+.nx-security-meta strong{overflow-wrap:anywhere;font-size:.9rem}
+.nx-security-meta small,.nx-security-score small,.nx-security-check small{display:block;opacity:.77}
+.nx-copy-id{align-self:flex-start;font-size:.72rem;padding:4px 8px}
+.nx-security-score{text-align:center;display:grid;gap:8px;justify-items:center}
+.nx-security-ring{background:conic-gradient(var(--score-color) var(--score),rgba(130,150,190,.15) 0);width:146px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.nx-security-ring>div{border-radius:50%;width:calc(100% - 16px);aspect-ratio:1;background:var(--panel,#182234);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.nx-security-ring strong{font-size:2rem;line-height:1.2}
+.nx-security-notes{border-top:1px solid rgba(130,150,190,.18);padding-top:12px}
+.nx-security-notes summary{cursor:pointer;font-weight:700}
+.nx-security-check{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(130,150,190,.1)}
+.nx-security-check strong{display:block}.nx-security-check small{overflow-wrap:anywhere}
+.nx-ok{color:#49ce9f}.nx-warn{color:#f1b75a}
+.nx-security-systems{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.nx-security-systems>div{display:flex;flex-direction:column;gap:5px;border-radius:10px;padding:12px;background:rgba(130,150,190,.08)}
+.nx-security-state{font-size:.8rem;font-weight:700}
+@media(max-width:560px){.nx-security-summary{grid-template-columns:1fr;gap:14px}.nx-security-score{grid-row:1}.nx-security-meta{gap:8px}.nx-security-meta>div{padding:9px}.nx-security-check{font-size:.85rem}.nx-security-overview .spread{flex-wrap:wrap}}

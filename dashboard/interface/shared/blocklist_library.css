@@ -1,0 +1,14 @@
+.nx-blocklist,.nx-block-owner{display:grid;gap:10px;min-width:0;max-width:100%}
+.nx-block-control{display:flex;align-items:center;gap:10px;min-width:0;border-top:1px solid var(--border,#333);padding-top:12px;margin-top:8px}
+.nx-block-control>div:first-child{flex:1;min-width:0}.nx-block-control small,.nx-block-row small{display:block;opacity:.75;font-size:12px;margin-top:4px}
+.nx-block-toolbar,.nx-block-add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px) auto;gap:8px;align-items:center}
+.nx-block-add h3,.nx-block-add .row{grid-column:1/-1}
+.nx-block-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border,#333);min-width:0}
+.nx-block-row>div,.nx-block-row>span{min-width:0;overflow-wrap:anywhere}.nx-block-row button{flex-shrink:0}
+.nx-block-scroll,.nx-block-exceptions{max-height:40vh;overflow:auto;overscroll-behavior:contain;min-width:0;padding-right:5px}
+.nx-block-pagination{display:flex;justify-content:space-between;gap:8px}
+.nx-block-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.nx-block-owner .nx-block-scroll{max-height:60vh}
+@media(max-width:600px){.nx-block-toolbar,.nx-block-add{grid-template-columns:minmax(0,1fr)}.nx-block-categories{grid-template-columns:minmax(0,1fr)}.nx-block-control{gap:7px}.nx-block-scroll{max-height:35vh}}
+
+.nx-block-owner .nx-auto-tabs{display:flex;flex-wrap:wrap;gap:8px}.nx-block-owner .nx-auto-tabs button[aria-current=page]{border-color:var(--accent,#378bff)}

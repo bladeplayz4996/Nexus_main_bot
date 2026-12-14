@@ -1,0 +1,21 @@
+import React,{useMemo,useState} from 'react';
+import EmojiPicker,{EmojiText,emojiToken} from './emoji_picker.jsx';
+import {emojiRegistry,logEmoji} from '../../../shared/emoji_registry.js';
+import {logSections,logSection} from '../../../shared/log_catalog.js';
+
+const label=k=>k.replaceAll('_',' ').replaceAll(':',' / ');
+const slotGroups={General:['info','success','error','warning','help','next','previous','settings'],Community:['message','member','role','channel','join','leave','ban','boost','role_reward','invite'],Entertainment:['game','fun','meme','joke','fact','trivia','roast','compliment','complaint'],Management:['moderation','log','message_edit','message_delete','role_update','channel_update','security','webhook','ticket','giveaway'],Economy:['economy','stats','voice','shop']};
+const fallbackKey=e=>e.key.startsWith('error:')?'error':e.key.startsWith('log:')?(/delete/.test(e.key)&&/message/.test(e.key)?'message_delete':/member_join/.test(e.key)?'join':/member_leave/.test(e.key)?'leave':/ban/.test(e.key)?'ban':'log'):/game/i.test(e.category)?'game':/fun|social/i.test(e.category)?'fun':'info';
+function EmojiRow({entry,value,emojis,onChange}){
+ const current=value[entry.key],custom=current&&current!=='default',fallback=entry.key.startsWith('log:')?logEmoji(entry.key.slice(4)):emojiRegistry[entry.fallback]?.fallback??'◈';
+ const actual=emojis.find(e=>e.id===current),visual=actual?emojiToken(actual):custom&&!/^\d+$/.test(current)?current:custom?'⚠️':fallback;
+ const [choosing,setChoosing]=useState(false);
+ const mode=custom||choosing;
+ return <article className="nx-emoji-slot-card"><div><b>{entry.label}</b><small>{entry.slot?'Shared presentation emoji':'Embed or event title (when present)'}</small></div><div className="nx-emoji-mode"><button type="button" className={'secondary '+(!mode?'active':'')} aria-pressed={!mode} onClick={()=>{setChoosing(false);onChange(entry.key,'default')}}>Default <EmojiText value={fallback}/></button><button className={'secondary '+(mode?'active':'')} aria-pressed={!!mode} onClick={()=>setChoosing(true)}>Custom</button>{mode&&<EmojiPicker trigger={<EmojiText value={visual}/>} onPick={token=>{const id=/^<a?:[\w]+:(\d+)>$/.exec(token)?.[1];onChange(entry.key,id??token);setChoosing(false)}}/>}</div>{custom&&!actual&&/^\d+$/.test(current)&&<small>Emoji unavailable; default will be used.</small>}</article>
+}
+export default function OwnerEmojiLibrary({catalog,value,emojis,onChange,error}){
+ const [category,setCategory]=useState(''),[search,setSearch]=useState(''),[page,setPage]=useState(0);
+ const groups=useMemo(()=>{const g={};for(const [cat,slots] of Object.entries(slotGroups))g['Shared · '+cat]=slots.filter(k=>Object.hasOwn(emojiRegistry,k)).map(k=>({key:k,label:label(k),fallback:k,slot:true}));for(const e of catalog.entries??[]){const group=e.key.startsWith('log:')?'Events · '+(logSections[logSection(e.key.slice(4))]?.title??'Other logs'):e.category;(g[group]??=[]).push({...e,fallback:fallbackKey(e)});}return g},[catalog]);
+ const rows=(groups[category]??[]).filter(e=>e.label.toLowerCase().includes(search.toLowerCase()));
+ return <><div className="spread"><h3>Emoji library</h3><small>{emojis.length} Nexus emojis</small></div>{error&&<p role="alert" className="error">{error}</p>}<p>Choose a shared icon, embed or event. Default restores its original artwork; Custom opens the visual Unicode and Nexus emoji browser.</p>{category?<><button className="secondary" onClick={()=>{setCategory('');setSearch('');setPage(0)}}>← All categories</button><h3>{category}</h3><input placeholder="Find an embed or event…" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}}/><div className="nx-emoji-slot-grid">{rows.slice(page*30,page*30+30).map(e=><EmojiRow key={e.key} entry={e} value={value} emojis={emojis} onChange={onChange}/>)}</div><div className="row"><button className="secondary" disabled={!page} onClick={()=>setPage(p=>p-1)}>Previous</button><small>{page+1}/{Math.max(1,Math.ceil(rows.length/30))}</small><button className="secondary" disabled={(page+1)*30>=rows.length} onClick={()=>setPage(p=>p+1)}>Next</button></div></>:<div className="nx-owner-card-grid">{Object.entries(groups).map(([k,v])=><button className="secondary nx-owner-category-card" key={k} onClick={()=>setCategory(k)}><b>{k}</b><small>{v.length} emoji placements</small></button>)}</div>}</>
+}

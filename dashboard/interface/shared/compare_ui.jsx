@@ -1,0 +1,15 @@
+// A bounded read-only comparison across the user's authorized guilds.
+import React,{useState,useEffect,useRef} from 'react';
+import {Card,PageHeader} from '../design/primitives.jsx';
+export default function CompareServers({guilds,loadOverview}){
+ const available=guilds.filter(g=>g.manageable),[selected,setSelected]=useState([]),[results,setResults]=useState({}),[onlyDifferent,setOnlyDifferent]=useState(false),[busy,setBusy]=useState(false);
+ const chosen=selected.filter(id=>available.some(g=>g.id===id));
+ const key=chosen.join(',');const generation=useRef(0);
+ const refresh=()=>{const run=++generation.current;setBusy(true);setResults({});Promise.all(chosen.map(async id=>{try{return [id,{data:await loadOverview(id)}]}catch(e){return [id,{error:e.message}]} })).then(rows=>{if(run===generation.current){setResults(Object.fromEntries(rows));setBusy(false)}});return()=>{generation.current++}};
+ useEffect(()=>{if(chosen.length>=2)return refresh();generation.current++;setResults({});setBusy(false)},[key]);
+ const features=[...new Set(Object.values(results).flatMap(r=>r.data?.features?.map(f=>f.title)??[]))].sort();
+ const fields=[['Members','members'],['Channels','channels'],['Roles','roles'],['Boosts','boosts'],['Saved modules','configured'],['Enabled saved modules','enabled']];
+ const rows=[...fields.map(([name,field])=>[name,chosen.map(id=>results[id]?.data?.[field]??'Unavailable')]),...features.map(name=>[name,chosen.map(id=>{const f=results[id]?.data?.features?.find(f=>f.title===name);return f?f.enabled===null?'Saved':f.enabled?'Enabled':'Disabled':'Not saved / no access'})])].filter(([,cells])=>!onlyDifferent||new Set(cells).size>1);
+ return <Card><PageHeader title="Compare servers" subtitle="Compare saved module status and live Discord counts across two to four accessible workspaces." action={<button className="secondary" disabled={busy||chosen.length<2} onClick={()=>refresh()}>Refresh</button>}/>
+ {available.length<2?<p>At least two manageable servers are required.</p>:<><div className="nx-compare-choice">{available.map(g=><label className="row" key={g.id}><input type="checkbox" checked={chosen.includes(g.id)} disabled={!chosen.includes(g.id)&&chosen.length>=4} onChange={e=>setSelected(old=>e.target.checked?[...old,g.id]:old.filter(id=>id!==g.id))}/>{g.name}</label>)}</div><label className="row"><input type="checkbox" checked={onlyDifferent} onChange={e=>setOnlyDifferent(e.target.checked)}/>Only differences</label>{busy?<p role="status">Loading authorized server data…</p>:chosen.length>=2?<><div className="nx-table-scroll"><table><thead><tr><th>Metric / module</th>{chosen.map(id=><th key={id}>{available.find(g=>g.id===id)?.name}</th>)}</tr></thead><tbody>{rows.map(([name,cells])=><tr key={name}><th>{name}</th>{cells.map((value,i)=><td key={chosen[i]}>{String(value)}</td>)}</tr>)}</tbody></table></div>{chosen.map(id=>results[id]?.error&&<p key={id} className="error">{available.find(g=>g.id===id)?.name}: {results[id].error}</p>)}</>:<p>Choose at least two servers to compare.</p>}</>}</Card>
+}

@@ -1,0 +1,50 @@
+@font-face{font-family:"Roboto";src:url(/fonts/card-fonts/roboto-Roboto_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/card-fonts/cormorant-garamond-CormorantGaramond_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(/fonts/card-fonts/manrope-Manrope_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/card-fonts/playfair-display-PlayfairDisplay_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/fonts/card-fonts/nunito-Nunito_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/card-fonts/fraunces-Fraunces_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/card-fonts/dm-sans-DMSans_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fonts/card-fonts/montserrat-Montserrat_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Jost";src:url(/fonts/card-fonts/jost-Jost_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Raleway";src:url(/fonts/card-fonts/raleway-Raleway_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(/fonts/card-fonts/bebas-neue-BebasNeue_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Raleway";src:url(/fonts/card-fonts/raleway-Raleway_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/card-fonts/ibm-plex-sans-IBMPlexSans_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Lato";src:url(/fonts/card-fonts/lato-Lato_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(/fonts/card-fonts/ibm-plex-sans-IBMPlexSans_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(/fonts/card-fonts/work-sans-WorkSans_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Caveat";src:url(/fonts/card-fonts/caveat-Caveat_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(/fonts/card-fonts/montserrat-Montserrat_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Roboto";src:url(/fonts/card-fonts/roboto-Roboto_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Caveat";src:url(/fonts/card-fonts/caveat-Caveat_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Oswald";src:url(/fonts/card-fonts/oswald-Oswald_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Carlito";src:url(/fonts/card-fonts/carlito-Carlito_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/fonts/card-fonts/space-grotesk-SpaceGrotesk_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Jost";src:url(/fonts/card-fonts/jost-Jost_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Lora";src:url(/fonts/card-fonts/lora-Lora_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Merriweather";src:url(/fonts/card-fonts/merriweather-Merriweather_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Lato";src:url(/fonts/card-fonts/lato-Lato_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Eczar";src:url(/fonts/card-fonts/eczar-Eczar_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/card-fonts/bodoni-moda-BodoniModa_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(/fonts/card-fonts/work-sans-WorkSans_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/card-fonts/poppins-Poppins_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito";src:url(/fonts/card-fonts/nunito-Nunito_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url(/fonts/card-fonts/poppins-Poppins_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(/fonts/card-fonts/barlow-condensed-BarlowCondensed_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url(/fonts/card-fonts/manrope-Manrope_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(/fonts/card-fonts/dm-sans-DMSans_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Eczar";src:url(/fonts/card-fonts/eczar-Eczar_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/fonts/card-fonts/fraunces-Fraunces_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Mono";src:url(/fonts/card-fonts/dm-mono-DMMono_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Lora";src:url(/fonts/card-fonts/lora-Lora_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(/fonts/card-fonts/bodoni-moda-BodoniModa_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Merriweather";src:url(/fonts/card-fonts/merriweather-Merriweather_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Carlito";src:url(/fonts/card-fonts/carlito-Carlito_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(/fonts/card-fonts/cormorant-garamond-CormorantGaramond_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/card-fonts/inter-Inter_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(/fonts/card-fonts/inter-Inter_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url(/fonts/card-fonts/playfair-display-PlayfairDisplay_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Oswald";src:url(/fonts/card-fonts/oswald-Oswald_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/fonts/card-fonts/space-grotesk-SpaceGrotesk_400Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(/fonts/card-fonts/barlow-condensed-BarlowCondensed_700Bold.ttf) format("truetype");font-weight:700;font-display:swap}
