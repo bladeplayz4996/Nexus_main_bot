@@ -1,18 +1,20 @@
 import React from 'react';
+import { publicDocs } from '../../../shared/public_docs.js';
 
 export function SiteLinks({ website = {}, compact = false }) {
   const entries = [
     ['Discord', website.supportUrl],
-    ['Terms of Service', website.termsUrl],
-    ['Privacy Policy', website.privacyUrl],
-    ['Security', website.securityUrl],
+    ['Documentation', publicDocs.documentationUrl],
+    ['Terms of Service', publicDocs.termsUrl],
+    ['Privacy Policy', publicDocs.privacyUrl],
+    ['Security', publicDocs.securityUrl],
   ];
   return (
     <footer className={'site-links ' + (compact ? 'compact' : '')}>
       <div className="site-link-list">
         {entries.map(([label, url]) =>
           url ? (
-            <a key={label} href={url} target="_blank" rel="noopener noreferrer">
+            <a key={label} href={url} target={url.startsWith('/docs/') ? undefined : "_blank"} rel={url.startsWith('/docs/') ? undefined : "noopener noreferrer"}>
               {label}
             </a>
           ) : (

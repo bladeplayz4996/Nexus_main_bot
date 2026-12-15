@@ -1,4 +1,5 @@
 import React,{useMemo,useState} from 'react';
+import { publicDocs } from '../../../shared/public_docs.js';
 import {visibleNavigation} from './navigation_v11.js';
 import {displayLabel} from './dashboard_labels.js';
 import {Card,PageHeader} from '../design/primitives.jsx';
@@ -59,7 +60,7 @@ export default function FeaturesDirectory({catalog,onCommands}){
  const found=groups.filter(([name])=>!category||name===category).map(([name,entries])=>[name,entries.filter(e=>[name,e.label,moduleGuidance[e.label]??'',...e.pages,...e.pages.map(p=>descriptions[p]??'')].join(' ').toLowerCase().includes(term))]).filter(([,entries])=>entries.length);
  const total=groups.reduce((n,[,entries])=>n+entries.length,0);
  return <>
-  <PageHeader title="Features" subtitle="Discover the real modules available in Nexus. Configure them within an authorized server workspace." action={catalog?.website?.featuresUrl&&<a className="button secondary" href={catalog.website.featuresUrl} target="_blank" rel="noopener noreferrer">Read full feature documentation ↗</a>}/>
+  <PageHeader title="Features" subtitle="Discover the real modules available in Nexus. Configure them within an authorized server workspace." action={<a className="button secondary" href={publicDocs.featuresUrl}>Read full feature documentation →</a>}/>
   <div className="nx-catalog-summary"><div className="metric"><strong>{groups.length}</strong><small>Categories</small></div><div className="metric"><strong>{total}</strong><small>Module workspaces</small></div><button type="button" className="secondary" onClick={onCommands}>Browse commands →</button></div>
   <Card padding="compact"><label className="field">Find a feature<input placeholder="Search modules, e.g. Logging" value={query} onChange={e=>setQuery(e.target.value)}/></label><div className="row nx-filter-chips" aria-label="Feature categories">{['',...groups.map(([name])=>name)].map(name=><button key={name} className={'secondary '+(category===name?'active':'')} aria-pressed={category===name} onClick={()=>setCategory(name)}>{name||'All'}</button>)}</div></Card>
   {found.map(([name,entries])=><section className="nx-feature-group" key={name}><div className="nx-section-header"><div><h2>{name}</h2><p>{guidance[name]}</p></div><span className="badge">{entries.length}</span></div><div className="nx-feature-grid">{entries.map(e=><Card padding="compact" key={e.label}><div className="nx-feature-title"><span className="nx-feature-icon"><NavIcon name={e.label}/></span><h3>{e.label}</h3></div><p>{moduleGuidance[e.label]??e.pages.map(p=>descriptions[p]).find(Boolean)??('Configure '+e.label.toLowerCase()+' using the existing dashboard settings.')}</p>{e.pages.length>1&&<ul>{e.pages.map(p=><li key={p}>{displayLabel(p)}</li>)}</ul>}</Card>)}</div></section>)}
