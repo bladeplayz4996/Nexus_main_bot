@@ -1,27 +1,56 @@
-# Nexus Terms of Service
+# Terms of Service
 
-**Release draft — 14 December 2026.** These terms describe the intended use of the Nexus software and hosted bot. The operator must review them, identify the legal operator and contact details, and publish the applicable terms before offering a public hosted service.
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
 
-## Use of Nexus
+These Terms of Service govern access to and use of Nexus, including its Discord application, web dashboard, commands, automation and related services. By using Nexus, you agree to these terms. If you do not agree, discontinue use of the service.
 
-Nexus is an independent community-management application for Discord; it is not affiliated with Discord or any social provider. Use is subject to Discord's applicable terms and community guidelines, and the terms of each connected service. Install and configure the bot only where authorized. You must meet Discord's applicable minimum age requirements.
+## 1. Eligibility and account access
 
-Do not use Nexus for harassment, fraud, unsolicited bulk messages, evasion of platform restrictions, exploitation, unlawful surveillance or unauthorized access. Administrators must configure reasonable moderation rules and exercise human judgment when reviewing actions. You remain responsible for your server and content.
+Nexus is an independent application for Discord and is not affiliated with or endorsed by Discord. You must be eligible to use Discord and comply with Discord's applicable terms, community guidelines and minimum age requirements.
 
-## Features and availability
+You may install Nexus, connect integrations or configure a server only when you have the necessary authorization. You are responsible for protecting your Discord account and reviewing the permissions you grant to the application.
 
-Nexus can process commands, automate moderation, route notifications, track invitations, render cards, and manage configuration. Features depend on permissions, hosting, internet connectivity and provider access. Automated classifications, invite attribution and translations may be incomplete or incorrect. LoveCalc is fictional entertainment, not an assessment of relationships. Social feeds are polling-based and may arrive late or miss updates. Backups and restoration have platform limitations; keep independent backups.
+## 2. Acceptable use
 
-## Content and access
+Use Nexus for legitimate community management and entertainment. You must not use it to:
 
-You retain rights to your content; you authorize processing needed for the selected features. Only configure content and integrations that you have permission to use. External links and media remain subject to third-party rights. Server owners control installation and may remove the bot.
+- Engage in harassment, threats, fraud, impersonation, spam or abusive conduct.
+- Bypass platform restrictions, gain unauthorized access or interfere with other users or systems.
+- Collect, expose or misuse personal information without appropriate authorization.
+- Distribute unlawful content, malicious links or material that violates intellectual property rights.
+- Abuse moderation, security, automated messaging or integration features to disrupt communities.
 
-## Changes and termination
+Server owners and administrators are responsible for their configuration choices and the actions taken within their servers. Review automated sanctions and security classifications where appropriate.
 
-The operator may change or suspend features for maintenance, security, legal requirements or platform changes. Access may be suspended for abuse. Removing the bot stops its access to future server events; previously stored data is handled under the privacy policy.
+## 3. Features and availability
 
-## Liability and contact
+Nexus provides features subject to module configuration, Discord permissions, hosting availability and third-party service access. Automation, invite attribution, translation, analytics and classification may not always be accurate or complete. Social notices can be delayed or unavailable. LoveCalc and similar entertainment features are fictional.
 
-To the extent permitted by applicable law, Nexus is provided as available without guarantees of uninterrupted service, accuracy or recovery. Nothing in these terms excludes rights which cannot lawfully be excluded. For disputes, account requests or reports, contact the operator through the configured support server. Operator identity, jurisdiction, complaint handling and any paid-service terms must be completed before public deployment.
+Security safeguards do not replace responsible moderation, platform controls or independent backups. Backup and restoration functionality cannot guarantee recovery of every external integration, record or identifier.
 
-See [Privacy Policy](PRIVACY.md) and [Security](SECURITY.md).
+Nexus may change, restrict, suspend or discontinue functionality when necessary for security, maintenance, abuse prevention, platform requirements or service availability.
+
+## 4. Content, permissions and third-party integrations
+
+You retain any rights you hold in content you submit. You authorize Nexus to process that content as needed to provide the features you use, as described in the [Privacy Policy](PRIVACY.md).
+
+Only upload messages, images, templates and other material you are entitled to use. Third-party services and media remain subject to their own terms, privacy policies and intellectual property rights. Nexus does not control third-party services or guarantee their continued availability.
+
+## 5. Suspension and termination
+
+Access may be limited or suspended to address abuse, unauthorized use, security incidents or violations of these terms. Server owners can remove Nexus from their servers and revoke permissions. Removal stops ongoing access to server events; retained information is handled in accordance with the Privacy Policy.
+
+## 6. Disclaimer and liability
+
+Nexus is provided on an as-available basis. To the extent allowed by applicable law, no guarantee is made of continuous availability, error-free operation, accurate automated decisions or complete data recovery.
+
+Nothing in these terms limits or excludes rights or liability that cannot lawfully be limited or excluded.
+
+## 7. Changes and contact
+
+These terms may be updated as features, service practices or applicable requirements change. The published version will be accessible through the Nexus dashboard.
+
+For questions about these terms, service access or misuse, contact [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com).
+
+Related documents: [Privacy Policy](PRIVACY.md) · [Security Policy](SECURITY.md) · [Documentation](README.md).

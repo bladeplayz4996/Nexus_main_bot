@@ -1,1 +1,97 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SECURITY · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Nexus Security</h1><div class="line"></div><h2>Reporting</h2><div class="line"></div><div class="line">Report vulnerabilities privately to the deployment operator through the configured support server or security link. Include affected version, reproducible steps, impact and redacted logs. Do not test against servers without authorization, disclose tokens, exploit real users or publish sensitive data. The operator should acknowledge, triage, remediate and communicate responsibly.</div><div class="line"></div><h2>Deployment hardening</h2><div class="line"></div><div class="line">- Use HTTPS and a trusted reverse proxy; configure `PUBLIC_URL`, OAuth callback and trusted proxy hops precisely.</div><div class="line">- Protect bot tokens, OAuth secrets, database credentials and webhook credentials using environment variables. Rotate immediately if exposed. Avoid sharing environment files, database exports or raw log archives.</div><div class="line">- Restrict MySQL/TiDB connectivity and privileges; use TLS as supported. Maintain encrypted, access-controlled backups and routinely verify recoverability in a separate authorized environment.</div><div class="line">- Keep Node.js and dependencies patched. Preserve lockfiles. Use an isolated test guild and nonproduction provider credentials for integration verification.</div><div class="line">- Restrict owner access to explicit Discord IDs; enforce Discord permissions, server scopes, role hierarchy and bot permissions. Only the server owner should grant security permits. Review permissions before enabling automation.</div><div class="line">- Use a dedicated quarantine role with appropriate channel denies. Main user/bot roles are granted after admission checks; avoid assigning powerful roles as a main or automatic role.</div><div class="line">- Reserve an ordinary text channel for Honeypot; never enable punishment in a normal conversation channel. Single-trap enforcement requires a current Nexus-owned pinned warning and correct permissions. Use a separate staff log and validate readiness after changing channel access.</div><div class="line">- Configure log/review channels restricted to trusted moderators. Never treat suspicious-account classification, verification, anti-raid or antinuke as infallible. Maintain a human review and recovery procedure.</div><div class="line">- Use narrow external provider allowlists and remove unused API credentials. Provider search and notifications do not accept arbitrary provider URLs. RSS has separate host allowlist rules.</div><div class="line"></div><h2>Operational response</h2><div class="line"></div><div class="line">If compromised, stop Nexus, revoke or rotate credentials, isolate affected integrations, inspect audit records and backups, correct permissions, then restart from a trusted copy. Lockdown and restoration can modify Discord roles/channels; review and scope each operation. Never test destructive actions in production.</div><div class="line"></div><div class="line">This document is an operator checklist, not a certification or guarantee of security.</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Vulnerability reporting and protective practices">
+ <meta name="theme-color" content="#0b1019">
+ <title>Security Policy | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html" aria-current="page">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html" aria-current="page">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Security Policy</span></div>
+   <header class="doc-heading"><h1>Security Policy</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#1-reporting-a-security-issue">1. Reporting a security issue</a></li><li><a href="#2-responsible-testing">2. Responsible testing</a></li><li><a href="#3-access-and-configuration-safeguards">3. Access and
+configuration safeguards</a></li><li><a href="#4-service-protection">4. Service protection</a></li><li><a href="#5-security-incidents-and-recovery">5. Security incidents and
+recovery</a></li></ul></details>
+   <article><p>Nexus is designed to support permission-aware community management,
+with server-specific configuration, administrative access controls and
+security automation. This policy describes how to report a vulnerability
+responsibly and how to use the service safely.</p>
+<h2 id="1-reporting-a-security-issue">1. Reporting a security issue</h2>
+<p>Send potential vulnerabilities privately to <a href="mailto:ntgyt4996@gmail.com"><span>ntgyt4996@gmail.com</span></a>
+with the subject <strong>Nexus Security Report</strong>. Include:</p>
+<ul>
+<li>The affected feature, version or dashboard page.</li>
+<li>A concise description of the issue and its potential impact.</li>
+<li>Steps to reproduce the issue in an authorized environment.</li>
+<li>Redacted evidence, such as screenshots or error messages.</li>
+</ul>
+<p>Do not send Discord tokens, database credentials, session cookies,
+private user data or other secrets. Reports are reviewed to understand
+the issue, validate the affected behavior and determine appropriate
+remediation. Avoid public disclosure while remediation is in
+progress.</p>
+<h2 id="2-responsible-testing">2. Responsible testing</h2>
+<p>Only test systems and Discord servers you own or are explicitly
+authorized to assess. Avoid actions that disrupt services, access other
+users' data, bypass authorization or apply real sanctions to members. Do
+not perform denial-of-service testing or extract information unrelated
+to demonstrating an issue.</p>
+<h2 id="3-access-and-configuration-safeguards">3. Access and
+configuration safeguards</h2>
+<ul>
+<li>Use Discord permissions and role hierarchy appropriate for each
+enabled feature.</li>
+<li>Restrict security permits, quarantine controls, backups and
+sensitive configuration to authorized people.</li>
+<li>Use limited main and automatic roles rather than roles with
+unnecessary elevated permissions.</li>
+<li>Keep moderation logs, review queues, backups and case evidence
+accessible only to trusted staff.</li>
+<li>Review automatic sanctions and restore actions before relying on
+them in production.</li>
+</ul>
+<p>The Honeypot single-trap feature requires a dedicated ordinary text
+channel, a current Nexus-owned pinned warning and valid channel
+permissions. Use a separate staff log and validate readiness after
+changing permissions. Do not configure a normal conversation channel as
+a trap.</p>
+<h2 id="4-service-protection">4. Service protection</h2>
+<p>Protect application credentials, OAuth secrets, webhook credentials
+and database access. Use trusted encrypted connections and appropriate
+data protection, maintain restricted backups, and keep the runtime and
+dependencies current. Rotate exposed credentials promptly.</p>
+<p>Nexus checks permissions and configuration before applying supported
+security actions. Join Gate, verification, raid detection and Anti-Nuke
+are protective tools, not guarantees against every incident or incorrect
+classification.</p>
+<h2 id="5-security-incidents-and-recovery">5. Security incidents and
+recovery</h2>
+<p>If an account or integration is compromised, restrict its access,
+revoke affected credentials and preserve necessary evidence. Review
+configuration changes, moderation records and backups before restoring
+service. Contact Nexus privately if the incident involves the
+application or dashboard.</p>
+<p>Nexus's safeguards complement Discord's native protections and
+responsible human moderation. This policy is not a certification or a
+guarantee of security.</p>
+<p>Related documents: <a href="/docs/PRIVACY.html">Privacy Policy</a> ·
+<a href="/docs/TERMS.html">Terms of Service</a> · <a href="/docs/README.html">Documentation</a>.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

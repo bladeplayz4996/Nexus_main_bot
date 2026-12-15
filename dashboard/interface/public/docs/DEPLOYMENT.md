@@ -1,6 +1,9 @@
-# Deployment and upgrade
+# Integration and service requirements
 
-Use the existing Discord application and database for an in-place upgrade. Back up both source and database before replacing files. Install Node.js 22+, configure the environment, install via `npm ci`, build with `npm run build`, and start with `npm start`. The Dockerfile and Compose/hosting configuration are included for deployments using containers. Do not use a public development server as production.
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
+Nexus operates as an independent Discord application with a web dashboard and a compatible MySQL/TiDB database. The service requires Node.js 22 or newer, a correctly configured Discord application, a secure hosting environment and database connectivity. Preserve the application identity and configuration when moving between supported hosting environments.
 
 ## Core settings
 
@@ -12,7 +15,8 @@ Use the existing Discord application and database for an in-place upgrade. Back 
 | MEMBERS_INTENT, MESSAGE_CONTENT_INTENT, PRESENCE_INTENT | Enable only the applicable gateway intents both in Discord Developer Portal and application |
 | BOT_OWNER_IDS | Trusted bot operator IDs |
 | NEXUS_WEBHOOK_SECRET | Secret for authenticated webhook integration where enabled |
-| BOT_INVITE_URL, SUPPORT_SERVER_URL, TERMS_URL, PRIVACY_URL, SECURITY_URL, FEATURES_URL | Public-facing navigation; HTTPS links |
+| BOT_INVITE_URL, SUPPORT_SERVER_URL | Optional public Discord invite and support links; HTTPS only |
+| Documentation links | Served by Nexus at /docs/; no external document URL configuration needed |
 | PUBLIC_SHOWCASE_JSON | Optional JSON array of operator-authorized server names, icon HTTPS URLs and member counts |
 
 See `.env.example`. Provider credentials are optional; the corresponding search/poll feature needs access.
@@ -33,10 +37,8 @@ Provider access, quotas, rate limits and catalog restrictions are administered b
 
 Official resources: [Discord developers](https://discord.com/developers/docs/intro), [YouTube Data API](https://developers.google.com/youtube/v3), [Reddit API](https://www.reddit.com/dev/api/), [Twitch](https://dev.twitch.tv/docs/api/), [Spotify](https://developer.spotify.com/documentation/web-api), [Apple iTunes Search](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/), [SoundCloud](https://developers.soundcloud.com/docs/api/guide), [Deezer](https://developers.deezer.com/api).
 
-## Upgrade and recovery
+## Service continuity and recovery
 
-1. Stop Nexus; preserve its production environment and a verified database snapshot.
-2. Extract the complete release into a fresh directory, copy the existing environment securely, install and build.
-3. Start with the existing database and verify migrations; existing YouTube/Twitch legacy configuration is migrated to panel records where applicable.
-4. Check permissions and provider configurations. Post a controlled test in an authorized test channel. Do not bulk re-register slash commands on every startup.
-5. If rollback is required, stop the new process, restore the prior source and compatible DB snapshot, then restart. A source-only downgrade may not be compatible with a migrated database.
+Preserve a verified, access-controlled backup of server configuration and database records before maintenance. Use one active Nexus instance for each application and database deployment. Discord permission changes and external-provider availability may affect behavior. Verify any recovery or migration in an authorized test environment before applying it to production.
+
+Nexus does not automatically replace the registered Discord application-command manifest. Service availability, rate limits and database connectivity depend on the configured hosting and integrations.

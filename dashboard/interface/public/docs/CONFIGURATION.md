@@ -1,5 +1,8 @@
 # Configuration guide
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 ## Section and subsection navigation
 
 | Section landing page | Open a card | Compact subsections |

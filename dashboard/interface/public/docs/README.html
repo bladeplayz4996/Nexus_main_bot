@@ -1,1 +1,137 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>README · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Nexus V17.1.0</h1><div class="line"></div><div class="line">Nexus is a configurable Discord community-management bot and responsive web dashboard. This release is a complete source project, including the bot, dashboard API and interface, MySQL/TiDB storage, migrations, assets, and tests. Nexus Music is a separate service and is not replaced by this archive.</div><div class="line"></div><h2>Dashboard navigation</h2><div class="line"></div><div class="line">- **Section:** a dedicated landing page of large feature cards. Open a card to view its configuration.</div><div class="line">- **Subsection:** compact navigation cards within the selected configuration page. Only the selected editor is rendered.</div><div class="line">- Invite Tracker, AutoMod and Leveling now use this distinction. Announcements retain five feature cards; Join has Welcome settings and DM message subsections. Security pages use compact navigation where needed.</div><div class="line">- Existing configuration keys, permissions and server isolation are retained. Save before leaving an independent editor; Invite Tracker retains its shared draft across local sections.</div><div class="line">- Honeypot checks actual deployment readiness; a missing or unpinned warning cannot arm the single trap.</div><div class="line"></div><div class="line">Read [configuration guidance](docs/CONFIGURATION.md) and [verification results](docs/TEST_REPORT.md) before deploying.</div><div class="line"></div><h2>Start here</h2><div class="line"></div><div class="line">1. Install Node.js 22 or newer and a compatible MySQL/TiDB database.</div><div class="line">2. Extract the archive to a new directory. Preserve the existing deployment and take a database backup before upgrading.</div><div class="line">3. Copy `.env.example` to `.env` and supply your existing deployment credentials. Never commit the populated file.</div><div class="line">4. Run:</div><div class="line"></div><div class="line">```sh</div><div class="line">npm ci</div><div class="line">npm run check</div><div class="line">npm run build</div><div class="line">npm start</div><div class="line">```</div><div class="line"></div><div class="line">The application runs the dashboard and Discord bot together. Keep the database and existing Discord application ID/token; startup applies supported schema migrations. Do not run two Nexus instances against the same application/database simultaneously. This release does not automatically register or replace Discord application commands. If the Discord-side command manifest is outdated, the operator must synchronize it separately through the existing authorized deployment process.</div><div class="line"></div><h2>Main areas</h2><div class="line"></div><div class="line">- Community: announcements, welcome and leave, roles, tickets, leveling, economy, suggestions, server statistics and games.</div><div class="line">- Moderation: permissions, warnings, reason presets, cases and one-day event logging.</div><div class="line">- Invite Tracker: join/leave message templates, invite counting and exclusions, growth analytics, leaderboard.</div><div class="line">- Security: overview, role wiring, owner-managed permits, join gate, verification, raid detection, antinuke, lockdown, backup.</div><div class="line">- Social: independently managed YouTube, Reddit, Twitch and artist-release panels.</div><div class="line">- Utilities: translation with personal preferred language and configurable LoveCalc.</div><div class="line">- Owner Studio: existing owner controls, templates and application configuration.</div><div class="line">- Public home: Nexus-branded preview, feature navigation, server management and support/legal links.</div><div class="line"></div><h2>Documentation</h2><div class="line"></div><div class="line">- [Deployment](docs/DEPLOYMENT.md)</div><div class="line">- [Configuration and features](docs/CONFIGURATION.md)</div><div class="line">- [Command reference](docs/COMMANDS.md)</div><div class="line">- [Message variables](docs/VARIABLES.md)</div><div class="line">- [Release notes](CHANGELOG.md)</div><div class="line">- [Terms of Service](TERMS.md)</div><div class="line">- [Privacy Policy](PRIVACY.md)</div><div class="line">- [Security](SECURITY.md)</div><div class="line">- [Test report](docs/TEST_REPORT.md)</div><div class="line"></div><div class="line">The historical `NEXUS_*_UPDATE.md` files record earlier changes; current behavior takes precedence. No production credentials or real user data are distributed.</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Overview of Nexus and its documentation">
+ <meta name="theme-color" content="#0b1019">
+ <title>Documentation | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html" aria-current="page">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html" aria-current="page">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Documentation</span></div>
+   <header class="doc-heading"><h1>Nexus documentation</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#explore-nexus">Explore Nexus</a></li><li><a href="#using-the-dashboard">Using the dashboard</a></li><li><a href="#documentation-library">Documentation library</a></li><li><a href="#legal-and-safety">Legal and safety</a></li><li><a href="#contact-and-support">Contact and support</a></li></ul></details>
+   <article><p>Nexus is an independent Discord community-management application that
+brings moderation, security, engagement, automation and customization
+together in one dashboard. Its modular design lets each authorized
+server configure the features it needs while keeping server settings and
+administrative access separate.</p>
+<h2 id="explore-nexus">Explore Nexus</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Capabilities</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Community &amp; messaging</td>
+<td>Welcome and farewell announcements, boost messages, templates,
+actions, tickets and forms</td>
+</tr>
+<tr class="even">
+<td>Engagement</td>
+<td>Message and voice experience, rank cards, rewards, leaderboards,
+games and community statistics</td>
+</tr>
+<tr class="odd">
+<td>Moderation</td>
+<td>Staff roles, sanctions, reason presets, warnings, cases and
+configurable event logging</td>
+</tr>
+<tr class="even">
+<td>Invite Tracker</td>
+<td>Source-aware join and leave messages, invite counting, exclusions,
+growth analytics and rankings</td>
+</tr>
+<tr class="odd">
+<td>Security</td>
+<td>Join Gate, verification, Honeypot, raid response, Anti-Nuke,
+lockdown and backups</td>
+</tr>
+<tr class="even">
+<td>Roles</td>
+<td>Automatic, temporary, persistent and self-assignable role
+panels</td>
+</tr>
+<tr class="odd">
+<td>Social notifications</td>
+<td>YouTube, Reddit, Twitch and artist-release subscriptions</td>
+</tr>
+<tr class="even">
+<td>Economy &amp; utilities</td>
+<td>Server currency, shops, rewards, translation, LoveCalc and other
+community tools</td>
+</tr>
+<tr class="odd">
+<td>Customization</td>
+<td>Message and embed editors, image libraries, profile appearance and
+server-specific preferences</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="using-the-dashboard">Using the dashboard</h2>
+<p>Sign in with Discord to view the servers you are authorized to
+manage. Select a server and open a feature from its navigation. A
+section opens a dedicated feature workspace; a subsection selects a
+smaller group of settings within that workspace. Changes are saved
+through the relevant editor.</p>
+<p>Keep Nexus's Discord permissions and role hierarchy appropriate for
+the modules you enable. Server owners control sensitive security
+settings and delegated access. Existing protection rules, roles,
+permissions and provider restrictions continue to apply.</p>
+<h2 id="documentation-library">Documentation library</h2>
+<ul>
+<li><a href="/docs/CONFIGURATION.html">Feature and configuration
+guide</a> — module behavior, dashboard organization and practical
+guidance.</li>
+<li><a href="/docs/COMMANDS.html">Discord command reference</a> —
+commands, options and available actions.</li>
+<li><a href="/docs/VARIABLES.html">Message variables</a> — supported
+template placeholders and their contexts.</li>
+<li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a> —
+advanced configuration fields and their purposes.</li>
+<li><a href="/docs/DEPLOYMENT.html">Integration and service
+requirements</a> — operating requirements, supported providers and
+service dependencies.</li>
+<li><a href="/docs/CHANGELOG.html">Release notes</a> — changes across
+releases.</li>
+<li><a href="/docs/TEST_REPORT.html">Verification report</a> —
+historical release checks and known limitations.</li>
+</ul>
+<h2 id="legal-and-safety">Legal and safety</h2>
+<ul>
+<li><a href="/docs/TERMS.html">Terms of Service</a></li>
+<li><a href="/docs/PRIVACY.html">Privacy Policy</a></li>
+<li><a href="/docs/SECURITY.html">Security Policy</a></li>
+</ul>
+<p>Nexus is not affiliated with Discord or its connected third-party
+services. Features may depend on Discord permissions, available
+integrations, hosting and provider access. Automated moderation and
+recovery tools should be used with appropriate oversight. Nexus Music is
+a separate application and is not covered by this product's feature
+reference.</p>
+<h2 id="contact-and-support">Contact and support</h2>
+<p>For service questions, feature assistance, policy inquiries, privacy
+requests or security reports, contact <a href="mailto:ntgyt4996@gmail.com"><span>ntgyt4996@gmail.com</span></a>.
+Include the relevant server or application details where appropriate,
+but never send credentials, tokens or sensitive private content.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

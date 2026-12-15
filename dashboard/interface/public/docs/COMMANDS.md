@@ -1,5 +1,8 @@
 # Discord command reference
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 Generated from the V17 command manifest. Availability depends on enabled modules, permissions, and the Discord-side registered command tree. Required options are marked with an asterisk.
 
 

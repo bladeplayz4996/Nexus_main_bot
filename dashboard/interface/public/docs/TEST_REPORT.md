@@ -1,5 +1,8 @@
 # V17.1.0 dashboard refinement verification
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 Tests were executed against an isolated local HTTP fixture and the locked dependencies (Node.js 24.24.0, Vite, headless Chromium). No live Discord guild, production data, database, command registration or destructive action was accessed.
 
 | Check | Result |
@@ -53,4 +56,4 @@ Public Koya dashboard/documentation (announcement cards, message builder, levels
 
 ## Deployment
 
-Retain your unmodified deployment and take a database backup. Extract the archive into a new folder, configure the existing environment, run npm ci, npm run check and npm run build. Verify the bot in a private test guild before replacing production. No automatic command registration was added.
+Preserve a verified database backup and the prior release. Validate the application in an authorized test guild before production use. No automatic command registration was added.

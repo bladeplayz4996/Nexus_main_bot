@@ -1,1 +1,1292 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SETTINGS_REFERENCE · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Configuration keys</h1><div class="line"></div><div class="line">Generated from the actual configuration registry. Defaults and field types are defined in bot/global_addons/config_registry.js.</div><div class="line"></div><h2>settings</h2><div class="line"></div><div class="line">- `commandCooldown` — Default command cooldown (seconds)</div><div class="line">- `slashEnabled` — Enable slash commands</div><div class="line">- `prefixEnabled` — Enable text commands (hybrid)</div><div class="line">- `prefix` — Text command prefix</div><div class="line">- `ignoredRoles` — Roles unable to use commands</div><div class="line">- `ignoredChannels` — Channels where commands are restricted</div><div class="line">- `ignoredUsers` — Restricted member IDs (comma separated)</div><div class="line"></div><h2>profile</h2><div class="line"></div><div class="line">- `nicknameMode` — Nickname action</div><div class="line">- `nickname` — Server nickname</div><div class="line">- `avatarMode` — Avatar action</div><div class="line">- `avatarId` — Avatar from image library</div><div class="line">- `bannerMode` — Banner action</div><div class="line">- `bannerId` — Banner from image library</div><div class="line">- `bioMode` — About Me action</div><div class="line">- `bio` — About Me</div><div class="line">- `nameStyleMode` — Display name style action</div><div class="line">- `nameStyleFont` — Display name font</div><div class="line">- `nameStyleEffect` — Display name effect</div><div class="line">- `nameStyleColor` — Display name primary HEX</div><div class="line">- `nameStyleColor2` — Display name secondary HEX</div><div class="line">- `nameStyleColor3` — Prism color 3 HEX</div><div class="line">- `nameStyleColor4` — Prism color 4 HEX</div><div class="line">- `nameStyleColor5` — Prism color 5 HEX</div><div class="line"></div><h2>join</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Destination channel</div><div class="line">- `message` — Message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line"></div><h2>role_reward</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Reward announcement channel</div><div class="line">- `message` — Message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `image` — Generate member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>welcome_image</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Separate image channel (blank = welcome channel)</div><div class="line">- `attachToWelcome` — Attach image to welcome message</div><div class="line">- `attachToDM` — Attach image to welcome DM</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>welcome_dm</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `shared` — Use the channel welcome message</div><div class="line">- `message` — Private welcome message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `imageMode` — Private image source</div><div class="line">- `image` — Generate private member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>leave</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Destination channel</div><div class="line">- `message` — Channel message</div><div class="line">- `dm` — Send private message</div><div class="line">- `shared` — Use channel message for DM</div><div class="line">- `dmMessage` — Private message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `image` — Generate member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>ban</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Destination channel</div><div class="line">- `message` — Channel message</div><div class="line">- `dm` — Send private message before bot ban</div><div class="line">- `shared` — Use channel message for DM</div><div class="line">- `dmMessage` — Private message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `image` — Generate member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>boost</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Destination channel</div><div class="line">- `message` — Message</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `image` — Generate member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>server_tag</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `role` — Server tag reward role</div><div class="line">- `sendAnnouncement` — Send tag reward announcement</div><div class="line">- `channel` — Announcement channel (optional)</div><div class="line">- `message` — Tag activation announcement</div><div class="line">- `image` — Generate member card</div><div class="line">- `imagePlacement` — Card delivery</div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Card title</div><div class="line">- `subtitle` — Subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line"></div><h2>command_triggers</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line"></div><h2>autoresponders</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `keyword` — Keyword</div><div class="line">- `match` — Match type</div><div class="line">- `caseSensitive` — Case sensitive</div><div class="line">- `channel` — Only in channel</div><div class="line">- `cooldown` — Per user cooldown (seconds)</div><div class="line">- `message` — Reply</div><div class="line"></div><h2>autothreads</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Source channel</div><div class="line">- `name` — Thread name</div><div class="line">- `minimum` — Minimum characters</div><div class="line"></div><h2>sticky</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Channel</div><div class="line">- `interval` — Minimum seconds between posts</div><div class="line">- `message` — Sticky message</div><div class="line"></div><h2>tickets</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `category` — Ticket category</div><div class="line">- `supportRole` — Support role</div><div class="line">- `maxOpen` — Maximum panel tickets per member</div><div class="line">- `inactiveHours` — Auto-close inactive panel tickets (0 off)</div><div class="line">- `blacklistRoles` — Ticket blacklist roles</div><div class="line">- `name` — Panel ticket name template</div><div class="line">- `message` — Opening message</div><div class="line"></div><h2>giveaways</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `requiredRole` — Required role</div><div class="line">- `minAccountAge` — Minimum account age in days</div><div class="line"></div><h2>calendar</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line"></div><h2>forms</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Private review channel</div><div class="line">- `reviewRole` — Reviewer role</div><div class="line"></div><h2>polls</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line"></div><h2>suggestions</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Suggestion channel</div><div class="line"></div><h2>actions</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `trigger` — Trigger</div><div class="line">- `channel` — Destination channel</div><div class="line">- `message` — Action message</div><div class="line"></div><h2>context_menu</h2><div class="line"></div><div class="line">- `enabled` — Enable context menus</div><div class="line">- `profile` — User Profile</div><div class="line">- `bookmark` — Save Bookmark</div><div class="line"></div><h2>rank_card</h2><div class="line"></div><div class="line">- `backgroundMode` — Background source</div><div class="line">- `customDesign` — Custom card layout</div><div class="line">- `cardLayout` — Layout</div><div class="line">- `overlayColor` — Overlay HEX</div><div class="line">- `titleColor` — Title HEX</div><div class="line">- `usernameColor` — Username HEX</div><div class="line">- `messageColor` — Message HEX</div><div class="line">- `avatarRingColor` — Avatar ring HEX</div><div class="line">- `cardMessage` — Image message</div><div class="line">- `backgroundPaint` — Background paint</div><div class="line">- `imageId` — Background from image library</div><div class="line">- `title` — Legacy title</div><div class="line">- `subtitle` — Legacy subtitle</div><div class="line">- `background` — Background HEX</div><div class="line">- `foreground` — Primary text HEX</div><div class="line">- `accent` — Accent HEX</div><div class="line">- `template` — Card artwork</div><div class="line">- `showAvatar` — Show member avatar</div><div class="line">- `avatarPosition` — Avatar placement</div><div class="line">- `avatarShape` — Avatar shape</div><div class="line">- `avatarSize` — Avatar size</div><div class="line">- `avatarX` — Avatar center X (0 = automatic)</div><div class="line">- `avatarY` — Avatar center Y</div><div class="line">- `textX` — Text X (0 = automatic)</div><div class="line">- `textY` — Title Y</div><div class="line">- `font` — Font family</div><div class="line">- `fontSize` — Title font size</div><div class="line">- `alignment` — Text alignment</div><div class="line">- `overlay` — Background overlay percent</div><div class="line">- `shadow` — Text shadow</div><div class="line">- `layoutMode` — Rank preset</div><div class="line">- `rankColor` — Rank HEX</div><div class="line">- `layout` — Rank card layout</div><div class="line">- `secondaryColor` — Secondary text HEX</div><div class="line">- `transparent` — Transparent background</div><div class="line">- `avatarBorderColor` — Avatar border HEX</div><div class="line">- `avatarBorderWidth` — Avatar border width</div><div class="line">- `trackColor` — Progress track HEX</div><div class="line">- `cornerRadius` — Card corner radius</div><div class="line">- `progressColor` — Progress bar HEX</div><div class="line">- `barX` — Legacy progress bar X</div><div class="line">- `barY` — Legacy progress bar Y</div><div class="line">- `barWidth` — Legacy progress bar width</div><div class="line">- `barHeight` — Progress bar height</div><div class="line"></div><h2>levels</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `min` — Minimum XP</div><div class="line">- `max` — Maximum XP</div><div class="line">- `cooldown` — XP cooldown seconds</div><div class="line">- `minimum` — Minimum message length</div><div class="line">- `announce` — Level-up channel</div><div class="line">- `rewardRole` — Reward role</div><div class="line">- `rewardLevel` — Reward level</div><div class="line">- `leaderboard` — Enable member XP rankings</div><div class="line">- `xpRate` — Message XP rate</div><div class="line">- `resetOnLeave` — Reset experience when a member leaves</div><div class="line"></div><h2>temporary_voice</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `hub` — Join-to-create hub</div><div class="line">- `category` — Category</div><div class="line">- `limit` — User limit</div><div class="line">- `name` — Room name</div><div class="line"></div><h2>analytics</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `retentionDays` — Activity history retention (days)</div><div class="line">- `recordMessages` — Record messages</div><div class="line">- `recordVoice` — Record voice time</div><div class="line">- `recordMembership` — Record joins and leaves</div><div class="line">- `excludeBots` — Exclude bots</div><div class="line">- `channelMode` — Channel coverage</div><div class="line">- `analyticsChannels` — Selected channels and categories</div><div class="line">- `roleMode` — Member coverage</div><div class="line">- `analyticsRoles` — Selected member roles</div><div class="line">- `timeZone` — Reporting time zone</div><div class="line">- `defaultPeriod` — Default bot command period</div><div class="line"></div><h2>statistics_channels</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Counter channel</div><div class="line">- `template` — Channel name</div><div class="line"></div><h2>starboard</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `source` — Source channel</div><div class="line">- `channel` — Destination channel</div><div class="line">- `emoji` — Unicode emoji</div><div class="line">- `customEmoji` — Custom server emoji</div><div class="line">- `threshold` — Required stars</div><div class="line"></div><h2>birthdays</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Birthday announcement channel</div><div class="line">- `role` — Birthday role</div><div class="line">- `announcementHour` — Announcement time</div><div class="line">- `allowYear` — Allow birth year</div><div class="line">- `requireYear` — Require birth year</div><div class="line">- `cleanupAnnouncements` — Remove previous birthday announcements</div><div class="line">- `privateUpcoming` — Show upcoming birthdays privately</div><div class="line">- `message` — Birthday announcement</div><div class="line">- `messageWithAge` — Birthday announcement with age</div><div class="line">- `setupChannel` — Setup message channel</div><div class="line">- `setupMessage` — Birthday setup message</div><div class="line"></div><h2>voice_text</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `voice` — Linked voice channel</div><div class="line">- `category` — Text channel category</div><div class="line"></div><h2>temporary_roles</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `role` — Temporary role</div><div class="line">- `duration` — Duration in minutes</div><div class="line"></div><h2>factions</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `guildCooldown` — Guild cooldown</div><div class="line"></div><h2>auto_roles</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `role` — Join role</div><div class="line">- `skipBots` — Ignore bots</div><div class="line">- `extraRoles` — Additional human roles</div><div class="line">- `botRole` — Bot-only role</div><div class="line">- `waitForScreening` — Wait for membership screening</div><div class="line">- `delay` — Role assignment delay (seconds)</div><div class="line"></div><h2>role_trigger_auto</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `triggerRole` — When member receives this role</div><div class="line">- `roles` — Assign these roles</div><div class="line"></div><h2>reaction_roles</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `messageId` — Message ID</div><div class="line">- `channel` — Channel</div><div class="line">- `emoji` — Unicode reaction emoji</div><div class="line">- `customEmoji` — Custom server emoji</div><div class="line">- `role` — Role</div><div class="line"></div><h2>persistent_roles</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `role` — Role to restore</div><div class="line"></div><h2>auto_nicks</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `format` — Nickname template</div><div class="line"></div><h2>security_general</h2><div class="line"></div><div class="line">- `quarantineRole` — Quarantine role</div><div class="line">- `mainUserRole` — Main user role</div><div class="line">- `mainBotRole` — Main bot role</div><div class="line">- `moderatorRoles` — Moderator roles</div><div class="line">- `joinRolesEnabled` — Assign additional roles on admission</div><div class="line">- `joinRoles` — Additional user roles</div><div class="line">- `botJoinRoles` — Additional bot roles</div><div class="line">- `joinDelay` — Role assignment delay</div><div class="line">- `reviewChannel` — Private security review channel</div><div class="line"></div><h2>security_permits</h2><div class="line"></div><div class="line">- `trustedUsers` — Trusted member IDs (comma separated)</div><div class="line"></div><h2>join_gate</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `dmPunished` — DM members when punished</div><div class="line">- `botAdditionEnabled` — Enable bot additions</div><div class="line">- `botAdditionAction` — Trigger action</div><div class="line">- `botAdditionTimeout` — Timeout duration</div><div class="line">- `unverifiedBotEnabled` — Enable unverified bot additions</div><div class="line">- `unverifiedBotAction` — Trigger action</div><div class="line">- `unverifiedBotTimeout` — Timeout duration</div><div class="line">- `noAvatarEnabled` — Enable no avatar</div><div class="line">- `noAvatarAction` — Trigger action</div><div class="line">- `noAvatarTimeout` — Timeout duration</div><div class="line">- `suspiciousEnabled` — Enable suspicious account</div><div class="line">- `suspiciousAction` — Trigger action</div><div class="line">- `suspiciousTimeout` — Timeout duration</div><div class="line">- `advertisingEnabled` — Enable advertising name</div><div class="line">- `advertisingAction` — Trigger action</div><div class="line">- `advertisingTimeout` — Timeout duration</div><div class="line">- `accountAgeEnabled` — Enable account age</div><div class="line">- `accountAgeAction` — Trigger action</div><div class="line">- `accountAgeTimeout` — Timeout duration</div><div class="line">- `usernameEnabled` — Enable username</div><div class="line">- `usernameAction` — Trigger action</div><div class="line">- `usernameTimeout` — Timeout duration</div><div class="line">- `minimumAge` — Minimum account age</div><div class="line">- `showMinimumAge` — Include minimum age in member DM</div><div class="line">- `usernamePostJoin` — Also check username changes after joining</div><div class="line">- `strictWords` — Strict words</div><div class="line">- `wildcardWords` — Wildcard words</div><div class="line"></div><h2>anti_nuke</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `responsePolicy` — Nexus response policy</div><div class="line">- `detectPrunes` — Detect member prunes</div><div class="line">- `guardVanity` — Protect server vanity URL</div><div class="line">- `autoQuarantine` — Auto quarantine</div><div class="line">- `strictMode` — Strict mode</div><div class="line">- `strictMemberRole` — Strict member role addition</div><div class="line">- `monitorPublicRoles` — Monitor public roles</div><div class="line">- `monitorChannelPermissions` — Monitor channel permissions</div><div class="line">- `kickBanEnabled` — Monitor kicks &amp; bans</div><div class="line">- `kickBanMinute` — Minute limit</div><div class="line">- `kickBanHour` — Hour limit</div><div class="line">- `kickBanHeat` — Heat per action (%)</div><div class="line">- `roleCreateEnabled` — Monitor role creations</div><div class="line">- `roleCreateMinute` — Minute limit</div><div class="line">- `roleCreateHour` — Hour limit</div><div class="line">- `roleCreateHeat` — Heat per action (%)</div><div class="line">- `roleDeleteEnabled` — Monitor role deletions</div><div class="line">- `roleDeleteMinute` — Minute limit</div><div class="line">- `roleDeleteHour` — Hour limit</div><div class="line">- `roleDeleteHeat` — Heat per action (%)</div><div class="line">- `channelCreateEnabled` — Monitor channel creations</div><div class="line">- `channelCreateMinute` — Minute limit</div><div class="line">- `channelCreateHour` — Hour limit</div><div class="line">- `channelCreateHeat` — Heat per action (%)</div><div class="line">- `channelDeleteEnabled` — Monitor channel deletions</div><div class="line">- `channelDeleteMinute` — Minute limit</div><div class="line">- `channelDeleteHour` — Hour limit</div><div class="line">- `channelDeleteHeat` — Heat per action (%)</div><div class="line">- `webhookCreateEnabled` — Monitor webhook creations</div><div class="line">- `webhookCreateMinute` — Minute limit</div><div class="line">- `webhookCreateHour` — Hour limit</div><div class="line">- `webhookCreateHeat` — Heat per action (%)</div><div class="line">- `webhookDeleteEnabled` — Monitor webhook deletions</div><div class="line">- `webhookDeleteMinute` — Minute limit</div><div class="line">- `webhookDeleteHour` — Hour limit</div><div class="line">- `webhookDeleteHeat` — Heat per action (%)</div><div class="line">- `channel` — Security alert channel (legacy)</div><div class="line">- `threshold` — Sensitive audit actions per detection window</div><div class="line">- `windowSeconds` — Detection window (seconds)</div><div class="line">- `trustedRoles` — Additional trusted roles</div><div class="line">- `trustedUsers` — Quarantine whitelist</div><div class="line">- `action` — Threshold response</div><div class="line">- `quarantineRole` — Quarantine role</div><div class="line">- `trustedRole` — Exempt trusted role</div><div class="line"></div><h2>emergency</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channels` — Text / announcement channels to lock</div><div class="line">- `autoRaid` — Lock selected channels on join wave</div><div class="line"></div><h2>counting</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Counting channel</div><div class="line">- `start` — Starting number</div><div class="line">- `alternate` — Require different consecutive users</div><div class="line">- `resetOnError` — Reset on wrong number</div><div class="line"></div><h2>anti_raid</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `gateSplit` — Join Gate split migration</div><div class="line">- `responsePolicy` — Nexus response policy</div><div class="line">- `joinsPerMinute` — Joins per minute</div><div class="line">- `youngAgeDays` — Young account age (days)</div><div class="line">- `youngRatio` — Young account ratio (%)</div><div class="line">- `responseMinutes` — Response duration (minutes)</div><div class="line">- `respondAutomatically` — Respond automatically</div><div class="line">- `pauseInvites` — Pause invites</div><div class="line">- `forceVerification` — Force verification</div><div class="line">- `kickYoung` — Kick young accounts</div><div class="line">- `pauseCrediting` — Pause invite crediting</div><div class="line">- `minAge` — Minimum account age in days</div><div class="line">- `defaultAvatar` — Check default avatars</div><div class="line">- `waveThreshold` — Join wave count (0 off)</div><div class="line">- `waveWindow` — Join wave window seconds</div><div class="line">- `waveAction` — Join wave response</div><div class="line">- `waveHold` — Keep raid response active seconds</div><div class="line">- `timeout` — Raid timeout seconds</div><div class="line">- `quarantineRole` — Raid quarantine role</div><div class="line">- `exemptRoles` — Trusted roles</div><div class="line">- `action` — Action</div><div class="line">- `channel` — Alert channel</div><div class="line"></div><h2>verification</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `quarantineOnJoin` — Assign quarantine role while verifying</div><div class="line">- `replaceRoles` — Set admission roles instead of adding them</div><div class="line">- `targets` — Verification targets</div><div class="line">- `failAction` — Fail action</div><div class="line">- `mode` — Verification mode</div><div class="line">- `helpfulNotes` — Display helpful notes alongside CAPTCHA</div><div class="line">- `duration` — Verification duration</div><div class="line">- `channel` — Private verification status channel</div><div class="line">- `captchaHeight` — CAPTCHA height</div><div class="line">- `captchaWidth` — CAPTCHA width</div><div class="line">- `fontSize` — CAPTCHA font size</div><div class="line">- `fontColor` — Font HEX</div><div class="line">- `answerLength` — CAPTCHA answer length</div><div class="line">- `alphabet` — CAPTCHA characters</div><div class="line">- `traceDecoy` — Colored trace across the characters</div><div class="line">- `characterDecoy` — Mixed decoy characters below each answer</div><div class="line">- `scatterDecoy` — Small scattered decoy characters</div><div class="line">- `decoyColor` — Decoy HEX</div><div class="line">- `role` — Verified role (legacy)</div><div class="line">- `pendingRole` — Optional unverified role</div><div class="line">- `minAge` — Minimum account age in days (0 off)</div><div class="line">- `challengeMinutes` — Challenge expiry / retry lock minutes</div><div class="line">- `maxAttempts` — Maximum attempts per challenge</div><div class="line">- `challenge` — Require short arithmetic challenge</div><div class="line">- `message` — Challenge instructions</div><div class="line"></div><h2>automod</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `blacklist` — Blocked words (comma separated)</div><div class="line">- `maxMentions` — Maximum mentions</div><div class="line">- `maxLength` — Maximum characters</div><div class="line">- `blockInvites` — Block invite links</div><div class="line">- `action` — Action</div><div class="line">- `timeout` — Timeout seconds</div><div class="line">- `channel` — Log channel</div><div class="line"></div><h2>automod_next</h2><div class="line"></div><div class="line">- `configured` — Use new AutoMod</div><div class="line">- `enabled` — Use the AutoMod module</div><div class="line">- `antiSpam` — Use anti-spam</div><div class="line">- `webhookMonitor` — Monitor unwhitelisted webhooks</div><div class="line">- `autoTimeout` — Use automatic timeouts</div><div class="line">- `regularDuration` — Action duration (0 uses default)</div><div class="line">- `capDuration` — CAP strike duration</div><div class="line">- `multiply` — Multiply timeouts</div><div class="line">- `multiplier` — Timeout multiplier</div><div class="line">- `threshold` — Max heat</div><div class="line">- `decay` — Heat degradation per second</div><div class="line">- `reset` — Reset heat after punishment</div><div class="line">- `incidentChannel` — Incident log channel</div><div class="line">- `regularEnabled` — Status</div><div class="line">- `regularHeat` — Heat added (%)</div><div class="line">- `regularAction` — Trigger action</div><div class="line">- `similarEnabled` — Status</div><div class="line">- `similarHeat` — Heat added (%)</div><div class="line">- `similarRatio` — Similarity ratio</div><div class="line">- `similarAction` — Trigger action</div><div class="line">- `similarDuration` — Action duration (0 uses default)</div><div class="line">- `emojiEnabled` — Status</div><div class="line">- `emojiHeat` — Heat added (%)</div><div class="line">- `emojiAction` — Trigger action</div><div class="line">- `emojiDuration` — Action duration (0 uses default)</div><div class="line">- `newlineEnabled` — Status</div><div class="line">- `newlineHeat` — Heat added (%)</div><div class="line">- `newlineAction` — Trigger action</div><div class="line">- `newlineDuration` — Action duration (0 uses default)</div><div class="line">- `zalgoEnabled` — Status</div><div class="line">- `zalgoHeat` — Heat added (%)</div><div class="line">- `zalgoAction` — Trigger action</div><div class="line">- `zalgoDuration` — Action duration (0 uses default)</div><div class="line">- `charactersEnabled` — Status</div><div class="line">- `charactersHeat` — Heat added (lowercase %)</div><div class="line">- `charactersUpperHeat` — Heat added (uppercase %)</div><div class="line">- `charactersAction` — Trigger action</div><div class="line">- `charactersDuration` — Action duration (0 uses default)</div><div class="line">- `suspicionEnabled` — Status</div><div class="line">- `suspicionHeat` — Heat added (%)</div><div class="line">- `suspicionAction` — Trigger action</div><div class="line">- `suspicionDuration` — Action duration (0 uses default)</div><div class="line">- `inactiveEnabled` — Status</div><div class="line">- `inactiveHeat` — Heat added (%)</div><div class="line">- `inactiveWindow` — Inactivity threshold</div><div class="line">- `inactiveAction` — Trigger action</div><div class="line">- `inactiveDuration` — Action duration (0 uses default)</div><div class="line">- `userMentionEnabled` — Status</div><div class="line">- `userMentionHeat` — Heat added (%)</div><div class="line">- `roleMentionEnabled` — Status</div><div class="line">- `roleMentionHeat` — Heat added (%)</div><div class="line">- `everyoneEnabled` — Status</div><div class="line">- `everyoneHeat` — Heat added (%)</div><div class="line">- `embedEnabled` — Status</div><div class="line">- `embedHeat` — Heat added (%)</div><div class="line">- `imageEnabled` — Status</div><div class="line">- `imageHeat` — Heat added (%)</div><div class="line">- `fileEnabled` — Status</div><div class="line">- `fileHeat` — Heat added (%)</div><div class="line">- `linkEnabled` — Status</div><div class="line">- `linkHeat` — Heat added (%)</div><div class="line">- `stickerEnabled` — Status</div><div class="line">- `stickerHeat` — Heat added (%)</div><div class="line">- `inviteEnabled` — Status</div><div class="line">- `inviteHeat` — Heat added (%)</div><div class="line">- `inviteAction` — Trigger action</div><div class="line">- `inviteDuration` — Action duration (0 uses default)</div><div class="line">- `maliciousEnabled` — Status</div><div class="line">- `maliciousHeat` — Heat added (%)</div><div class="line">- `maliciousScam` — Detect Nitro/Steam scam links</div><div class="line">- `maliciousAction` — Trigger action</div><div class="line">- `maliciousDuration` — Action duration (0 uses default)</div><div class="line">- `nsfwEnabled` — Status</div><div class="line">- `nsfwHeat` — Heat added (%)</div><div class="line">- `nsfwShortener` — Inspect supported shortened links</div><div class="line">- `nsfwAction` — Trigger action</div><div class="line">- `nsfwDuration` — Action duration (0 uses default)</div><div class="line">- `domainEnabled` — Status</div><div class="line">- `domainHeat` — Heat added (%)</div><div class="line">- `domainList` — Links</div><div class="line">- `domainAction` — Trigger action</div><div class="line">- `domainDuration` — Action duration (0 uses default)</div><div class="line">- `wordEnabled` — Status</div><div class="line">- `wordHeat` — Heat added (%)</div><div class="line">- `wordProfane` — Use Nexus profanity list</div><div class="line">- `wordVulgar` — Use Nexus vulgar word list</div><div class="line">- `wordRacist` — Use Nexus discriminatory slur list</div><div class="line">- `wordAction` — Trigger action</div><div class="line">- `wordDuration` — Action duration (0 uses default)</div><div class="line">- `wordLibraryEnabled` — Use Nexus built-in lib</div><div class="line">- `domainLibraryEnabled` — Use Nexus built-in lib</div><div class="line">- `wordLibraryCategories` — blocklist_categories</div><div class="line">- `domainLibraryCategories` — blocklist_categories</div><div class="line">- `wordLibraryExcluded` — blocklist_exclusions</div><div class="line">- `domainLibraryExcluded` — blocklist_exclusions</div><div class="line">- `mentionEnabled` — Status</div><div class="line">- `mentionAction` — Trigger action</div><div class="line">- `mentionDuration` — Action duration (0 uses default)</div><div class="line">- `mentionCap` — Hour cap</div><div class="line">- `attachmentEnabled` — Status</div><div class="line">- `attachmentAction` — Trigger action</div><div class="line">- `attachmentDuration` — Action duration (0 uses default)</div><div class="line">- `strictWords` — Add word</div><div class="line">- `wildcardWords` — Add wildcard word</div><div class="line">- `allowspamMembers` — Members</div><div class="line">- `allowspamRoles` — Roles</div><div class="line">- `allowspamChannels` — Channels</div><div class="line">- `allowspamCategories` — Categories</div><div class="line">- `allowspamWebhooks` — Webhooks</div><div class="line">- `allowinviteMembers` — Members</div><div class="line">- `allowinviteRoles` — Roles</div><div class="line">- `allowinviteChannels` — Channels</div><div class="line">- `allowinviteCategories` — Categories</div><div class="line">- `allowinviteWebhooks` — Webhooks</div><div class="line">- `allowmentionsMembers` — Members</div><div class="line">- `allowmentionsRoles` — Roles</div><div class="line">- `allowmentionsChannels` — Channels</div><div class="line">- `allowmentionsCategories` — Categories</div><div class="line">- `allowmentionsWebhooks` — Webhooks</div><div class="line">- `alloweveryoneMembers` — Members</div><div class="line">- `alloweveryoneRoles` — Roles</div><div class="line">- `alloweveryoneChannels` — Channels</div><div class="line">- `alloweveryoneCategories` — Categories</div><div class="line">- `alloweveryoneWebhooks` — Webhooks</div><div class="line"></div><h2>heat_system</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `threshold` — Heat percentage required for one warning</div><div class="line">- `decay` — Heat percentage cooled per minute (0 means no cooling)</div><div class="line">- `points` — Warning points per threshold crossing</div><div class="line">- `deleteMessage` — Delete offending messages even below threshold</div><div class="line">- `exemptRoles` — Heat exempt roles</div><div class="line">- `exemptChannels` — Heat exempt channels</div><div class="line">- `channel` — Heat incident log channel</div><div class="line">- `lengthHeat` — Excess length heat %</div><div class="line">- `mentionsHeat` — Mass mentions heat %</div><div class="line">- `inviteHeat` — Invite advertisement heat %</div><div class="line">- `blacklistHeat` — Blocked word heat %</div><div class="line">- `linkHeat` — Blocked link / domain heat %</div><div class="line">- `floodHeat` — Message flood heat %</div><div class="line">- `duplicateHeat` — Duplicate message heat %</div><div class="line">- `capsHeat` — Excessive capitals heat %</div><div class="line">- `emojiHeat` — Emoji spam heat %</div><div class="line">- `customHeat` — Custom rule match heat %</div><div class="line"></div><h2>invite_tracker</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Legacy join / leave channel</div><div class="line">- `joinEnabled` — Join messages</div><div class="line">- `leaveEnabled` — Leave messages</div><div class="line">- `joinChannel` — Join message channel</div><div class="line">- `leaveChannel` — Leave message channel</div><div class="line">- `joinEmoji` — Join reaction emoji</div><div class="line">- `joinMessages` — Join templates</div><div class="line">- `leaveMessages` — Leave templates</div><div class="line">- `joinLabels` — Join label messages</div><div class="line">- `leaveLabels` — Leave label messages</div><div class="line">- `fakeAge` — Fake delay</div><div class="line">- `excludeRejoins` — Don&#x27;t count rejoins</div><div class="line">- `roleBlacklist` — Role blacklist</div><div class="line">- `inviteBlacklist` — Invite blacklist</div><div class="line">- `hiddenLeaderboard` — Hidden from leaderboard</div><div class="line">- `inviteLogChannel` — Invite log channel</div><div class="line">- `logInviteCreate` — Invite created</div><div class="line">- `logInviteDelete` — Invite deleted</div><div class="line">- `retentionDays` — Legacy history retention</div><div class="line"></div><h2>permits</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `reportEnabled` — Member reports</div><div class="line">- `appealEnabled` — Case appeals</div><div class="line">- `channel` — Private staff notification channel</div><div class="line"></div><h2>honeypot</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Trap channel</div><div class="line">- `singleTrap` — Single trap configuration</div><div class="line">- `warningMessage` — Trap warning</div><div class="line">- `action` — Action</div><div class="line">- `timeout` — Timeout duration</div><div class="line">- `warnDM` — Warn member by DM</div><div class="line">- `dmMessage` — Direct message</div><div class="line">- `ignoreBots` — Ignore bots</div><div class="line">- `exemptRoles` — Exempt roles</div><div class="line">- `log` — Log channel</div><div class="line"></div><h2>logs</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `routing` — Category and event routing</div><div class="line">- `channel` — Default global log channel</div><div class="line">- `deliveryMode` — Send through</div><div class="line">- `customWebhooks` — Custom webhook destinations</div><div class="line">- `specificChannels` — Specific channels</div><div class="line">- `ignoredRoles` — Ignored roles</div><div class="line">- `showFormerRoles` — Show former roles</div><div class="line">- `showIds` — Show IDs</div><div class="line">- `moderationLogChannel` — Moderation log channel</div><div class="line">- `moderationLogActions` — Moderation actions</div><div class="line">- `economy` — Economy and shop transactions</div><div class="line">- `joins` — Member joins</div><div class="line">- `leaves` — Member leaves</div><div class="line">- `messages` — Message edits/deletes</div><div class="line">- `messageContent` — Show actual message contents in private log channels</div><div class="line">- `retainMessageSnapshots` — Keep message evidence for one day (private moderation logs)</div><div class="line">- `commandResponseLogs` — Log messages sent using commands</div><div class="line">- `customDefault` — Customize default log messages</div><div class="line">- `defaultMessage` — Default log template</div><div class="line">- `roles` — Role changes</div><div class="line">- `channels` — Channel changes</div><div class="line">- `voice` — Voice changes</div><div class="line">- `nicknames` — Nickname changes</div><div class="line">- `server` — Server settings changes</div><div class="line">- `emoji` — Emoji changes</div><div class="line">- `stickers` — Sticker changes</div><div class="line">- `permissions` — Permission updates</div><div class="line">- `exemptChannels` — Exclude channels</div><div class="line">- `retentionDays` — Store event metadata days</div><div class="line">- `joinsChannel` — Joins log channel override</div><div class="line">- `leavesChannel` — Leaves log channel override</div><div class="line">- `messagesChannel` — Messages log channel override</div><div class="line">- `rolesChannel` — Roles log channel override</div><div class="line">- `channelsChannel` — Channels log channel override</div><div class="line">- `voiceChannel` — Voice log channel override</div><div class="line">- `nicknamesChannel` — Nicknames log channel override</div><div class="line">- `serverChannel` — Server log channel override</div><div class="line">- `emojiChannel` — Emoji log channel override</div><div class="line">- `stickersChannel` — Stickers log channel override</div><div class="line">- `permissionsChannel` — Permissions log channel override</div><div class="line"></div><h2>auto_delete</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Target channel</div><div class="line">- `seconds` — Delete after seconds</div><div class="line"></div><h2>slowmode</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Channel</div><div class="line">- `seconds` — Slowmode seconds</div><div class="line"></div><h2>subscriptions</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line"></div><h2>youtube</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `creator` — YouTube channel ID</div><div class="line">- `channel` — Notification channel</div><div class="line">- `message` — Notification</div><div class="line"></div><h2>twitch</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `creator` — Twitch login</div><div class="line">- `channel` — Notification channel</div><div class="line">- `message` — Notification</div><div class="line"></div><h2>custom_guard</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Security log channel</div><div class="line"></div><h2>advanced_guard</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `channel` — Security log</div><div class="line">- `exemptRoles` — Trusted roles</div><div class="line">- `exemptChannels` — Exempt channels</div><div class="line">- `window` — Flood window seconds</div><div class="line">- `flood` — Messages within window (0 off)</div><div class="line">- `duplicates` — Identical messages (0 off)</div><div class="line">- `caps` — Uppercase percentage (0 off)</div><div class="line">- `emoji` — Maximum emoji (0 off)</div><div class="line">- `blockLinks` — Block all web links</div><div class="line">- `blockedDomains` — Blocked domains, comma separated</div><div class="line">- `action` — Response</div><div class="line">- `timeout` — Timeout seconds</div><div class="line"></div><h2>moderation_plus</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `configured` — Moderation configuration active</div><div class="line">- `deleteCommand` — Delete moderator command message</div><div class="line">- `respondReason` — Respond with the reason</div><div class="line">- `sendBeforeBan` — Send reason before ban</div><div class="line">- `dmBan` — Ban DM</div><div class="line">- `dmKick` — Kick DM</div><div class="line">- `dmMute` — Mute DM</div><div class="line">- `dmTimeout` — Timeout DM</div><div class="line">- `dmWarn` — Warn DM</div><div class="line">- `dmSoftban` — Softban DM</div><div class="line">- `administratorRoles` — Administrators</div><div class="line">- `ignoredRoles` — Ignored roles</div><div class="line">- `mutedRole` — Muted role</div><div class="line">- `moderatorRoles` — Moderator roles</div><div class="line">- `immuneRoles` — Immune roles</div><div class="line">- `immuneUsers` — Immune user IDs (comma-separated)</div><div class="line">- `ignoredChannels` — Ignored channels</div><div class="line">- `imageOnly` — Image-only channels</div><div class="line">- `appeal` — Appeal instructions</div><div class="line"></div><h2>warning_points</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `defaultPoints` — Default points</div><div class="line">- `expireDays` — Warning expiry days (0 never)</div><div class="line">- `dm` — DM warning details</div><div class="line">- `message` — Warning message</div><div class="line"></div><h2>mod_policy</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `evidenceDays` — Evidence retention days (0 off)</div><div class="line">- `dm` — Notify users privately</div><div class="line">- `notice` — Punishment notification</div><div class="line">- `log` — Case log channel</div><div class="line">- `threshold` — Warnings before escalation (0 off)</div><div class="line">- `timeout` — Escalation timeout seconds</div><div class="line"></div><h2>engagement_plus</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `roleMode` — Role eligibility</div><div class="line">- `channelMode` — Channel eligibility</div><div class="line">- `excludedRoles` — XP roles</div><div class="line">- `excludedChannels` — XP channels</div><div class="line">- `bonusRoles` — Bonus XP roles</div><div class="line">- `bonusChannels` — Bonus XP channels</div><div class="line">- `multiplier` — Bonus XP percent</div><div class="line">- `voiceXP` — Legacy XP per minute (0 disables)</div><div class="line">- `voiceEnabled` — Earn voice XP</div><div class="line">- `voiceMode` — Voice progression mode</div><div class="line">- `voiceMin` — Minimum voice XP per minute (-1 uses legacy amount)</div><div class="line">- `voiceMax` — Maximum voice XP per minute (-1 uses legacy amount)</div><div class="line">- `voiceSkipMuted` — Ignore muted members</div><div class="line">- `voiceSkipDeaf` — Ignore deafened members</div><div class="line">- `voiceSkipAfk` — Ignore AFK channel</div><div class="line">- `voiceMinimum` — Minimum active participants</div><div class="line">- `periodRankings` — Track weekly and monthly XP rankings</div><div class="line">- `rewardRules` — Enable additional level reward rules</div><div class="line">- `stackRewards` — Stack reward roles</div><div class="line">- `removeRewardsOnLevelDown` — Remove reward roles on level down</div><div class="line">- `prestigeLevel` — Prestige eligibility level (0 off)</div><div class="line">- `announcement` — Level-up announcement</div><div class="line"></div><h2>social</h2><div class="line"></div><div class="line">- `enabled` — Enabled</div><div class="line">- `channels` — Allowed text channels (empty means all)</div><div class="line">- `cooldown` — Social cooldown seconds</div><div class="line">- `gameMinutes` — Puzzle timeout minutes</div><div class="line">- `reputation` — Allow reputation</div><div class="line">- `requireOptIn` — Require opt-in to friendly actions</div><div class="line">- `relationships` — Enable consent-based community bonds</div><div class="line"></div><h2>social_gifs</h2><div class="line"></div><div class="line">- `interactions` — Interaction GIFs</div><div class="line"></div><h2>colours</h2><div class="line"></div><div class="line">- `enabled` — Enable color roles</div><div class="line">- `anchor` — Place color roles below</div><div class="line">- `palette` — Color palette</div><div class="line">- `allowedRoles` — Allowed roles</div><div class="line">- `minLevel` — Minimum level</div><div class="line"></div><h2>games</h2><div class="line"></div><div class="line">- `enabled` — Enable games</div><div class="line">- `chance` — Enable free chance simulations</div><div class="line">- `channelMode` — Game channel access</div><div class="line">- `gameChannels` — Allowed game channels</div><div class="line">- `disabledGames` — Disabled games</div><div class="line">- `animeSeries` — Anime series</div><div class="line"></div><h2>utility_plus</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `timezone` — Time zone clock</div><div class="line">- `weather` — Open-Meteo weather</div><div class="line">- `dictionary` — English dictionary</div><div class="line">- `github` — GitHub public repository lookup</div><div class="line">- `steam` — Steam public app lookup</div><div class="line">- `translate` — Translation (sends requested or replied text to the configured external provider)</div><div class="line"></div><h2>love</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div><div class="line">- `scoreChange` — Score change</div><div class="line">- `buttons` — Buttons under result</div><div class="line">- `theme` — Background theme</div><div class="line">- `background` — Background image</div><div class="line"></div><h2>economy</h2><div class="line"></div><div class="line">- `wagersEnabled` — Enable fictional Nexus Coin stakes</div><div class="line">- `maxWager` — Maximum stake per game</div><div class="line">- `enabled` — Enable feature</div><div class="line">- `currency` — Currency name</div><div class="line">- `currencySymbol` — Currency symbol</div><div class="line">- `commandCoinsEnabled` — Reward successful member commands</div><div class="line">- `commandCoins` — Nexus Coins per successful command</div><div class="line">- `commandCoinCooldown` — Command reward cooldown (seconds)</div><div class="line">- `commandDailyCap` — Daily command reward cap</div><div class="line">- `startingWallet` — Starting wallet</div><div class="line">- `startingBank` — Starting bank</div><div class="line">- `cap` — Bank capacity</div><div class="line">- `walletCap` — Wallet capacity</div><div class="line">- `chatCoinsEnabled` — Reward eligible chat messages</div><div class="line">- `chatCoins` — Nexus Coins per eligible message</div><div class="line">- `chatCoinCooldown` — Chat coin cooldown (seconds)</div><div class="line">- `chatDailyCap` — Daily chat coin cap</div><div class="line">- `chatExcludedChannels` — Excluded chat channels</div><div class="line">- `chatExcludedRoles` — Excluded chat roles</div><div class="line">- `voiceDailyCap` — Daily voice coin cap</div><div class="line">- `voiceCoinInterval` — Voice reward interval seconds</div><div class="line">- `voiceExcludedChannels` — Excluded voice channels</div><div class="line">- `voiceExcludedRoles` — Excluded voice roles</div><div class="line">- `chatCoinMinimum` — Minimum message length</div><div class="line">- `voiceCoinsEnabled` — Reward active voice participation</div><div class="line">- `voiceCoins` — Nexus Coins per eligible voice interval</div><div class="line">- `voiceCoinMinimum` — Minimum human participants</div><div class="line">- `transfers` — Enable transfers</div><div class="line">- `leaderboard` — Enable wealth rankings</div><div class="line">- `robEnabled` — Enable fictional vault game</div><div class="line">- `robMax` — Vault maximum reward (Nexus Coins)</div><div class="line">- `robMin` — Vault minimum reward</div><div class="line">- `robSuccess` — Vault success chance (%)</div><div class="line">- `robFine` — Vault failure fine</div><div class="line">- `robCooldown` — Vault cooldown seconds</div><div class="line"></div><h2>earning</h2><div class="line"></div><div class="line">- `workSuccess` — Work success chance (%)</div><div class="line">- `workFine` — Work failure fine</div><div class="line">- `crimeEnabled` — Enable fictional crime rewards</div><div class="line">- `crimeCooldown` — Fictional crime cooldown (seconds)</div><div class="line">- `crimeSuccess` — Crime success chance (%)</div><div class="line">- `crimeMin` — Crime minimum reward</div><div class="line">- `crimeMax` — Crime maximum reward</div><div class="line">- `crimeFineMin` — Crime minimum fine</div><div class="line">- `crimeFineMax` — Crime maximum fine</div><div class="line">- `begEnabled` — Enable begging rewards</div><div class="line">- `begCooldown` — Beg reward cooldown (seconds)</div><div class="line">- `digEnabled` — Enable digging rewards</div><div class="line">- `digCooldown` — Dig reward cooldown (seconds)</div><div class="line">- `streakMilestone` — Streak milestone days</div><div class="line">- `streakBonus` — Streak milestone Nexus Coins</div><div class="line">- `streakBoxes` — Award rare loot box on milestone</div><div class="line">- `dailyAmount` — Daily reward amount</div><div class="line">- `weeklyAmount` — Weekly reward amount</div><div class="line">- `monthlyAmount` — Monthly reward amount</div><div class="line">- `workEnabled` — Enable work</div><div class="line">- `workMin` — work minimum reward</div><div class="line">- `workMax` — work maximum reward</div><div class="line">- `workCooldown` — work cooldown seconds</div><div class="line">- `dailyEnabled` — Enable daily</div><div class="line">- `dailyMin` — daily minimum reward</div><div class="line">- `dailyMax` — daily maximum reward</div><div class="line">- `dailyCooldown` — daily cooldown seconds</div><div class="line">- `weeklyEnabled` — Enable weekly</div><div class="line">- `weeklyMin` — weekly minimum reward</div><div class="line">- `weeklyMax` — weekly maximum reward</div><div class="line">- `weeklyCooldown` — weekly cooldown seconds</div><div class="line">- `monthlyEnabled` — Enable monthly</div><div class="line">- `monthlyMin` — monthly minimum reward</div><div class="line">- `monthlyMax` — monthly maximum reward</div><div class="line">- `monthlyCooldown` — monthly cooldown seconds</div><div class="line"></div><h2>shop</h2><div class="line"></div><div class="line">- `enabled` — Enable feature</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Detailed Nexus configuration field reference">
+ <meta name="theme-color" content="#0b1019">
+ <title>Settings reference | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html" aria-current="page">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html" aria-current="page">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Settings reference</span></div>
+   <header class="doc-heading"><h1>Configuration keys</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#settings">settings</a></li><li><a href="#profile">profile</a></li><li><a href="#join">join</a></li><li><a href="#role_reward">role_reward</a></li><li><a href="#welcome_image">welcome_image</a></li><li><a href="#welcome_dm">welcome_dm</a></li><li><a href="#leave">leave</a></li><li><a href="#ban">ban</a></li><li><a href="#boost">boost</a></li><li><a href="#server_tag">server_tag</a></li><li><a href="#command_triggers">command_triggers</a></li><li><a href="#autoresponders">autoresponders</a></li><li><a href="#autothreads">autothreads</a></li><li><a href="#sticky">sticky</a></li><li><a href="#tickets">tickets</a></li><li><a href="#giveaways">giveaways</a></li><li><a href="#calendar">calendar</a></li><li><a href="#forms">forms</a></li><li><a href="#polls">polls</a></li><li><a href="#suggestions">suggestions</a></li><li><a href="#actions">actions</a></li><li><a href="#context_menu">context_menu</a></li><li><a href="#rank_card">rank_card</a></li><li><a href="#levels">levels</a></li><li><a href="#temporary_voice">temporary_voice</a></li><li><a href="#analytics">analytics</a></li><li><a href="#statistics_channels">statistics_channels</a></li><li><a href="#starboard">starboard</a></li><li><a href="#birthdays">birthdays</a></li><li><a href="#voice_text">voice_text</a></li><li><a href="#temporary_roles">temporary_roles</a></li><li><a href="#factions">factions</a></li><li><a href="#auto_roles">auto_roles</a></li><li><a href="#role_trigger_auto">role_trigger_auto</a></li><li><a href="#reaction_roles">reaction_roles</a></li><li><a href="#persistent_roles">persistent_roles</a></li><li><a href="#auto_nicks">auto_nicks</a></li><li><a href="#security_general">security_general</a></li><li><a href="#security_permits">security_permits</a></li><li><a href="#join_gate">join_gate</a></li><li><a href="#anti_nuke">anti_nuke</a></li><li><a href="#emergency">emergency</a></li><li><a href="#counting">counting</a></li><li><a href="#anti_raid">anti_raid</a></li><li><a href="#verification">verification</a></li><li><a href="#automod">automod</a></li><li><a href="#automod_next">automod_next</a></li><li><a href="#heat_system">heat_system</a></li><li><a href="#invite_tracker">invite_tracker</a></li><li><a href="#permits">permits</a></li><li><a href="#honeypot">honeypot</a></li><li><a href="#logs">logs</a></li><li><a href="#auto_delete">auto_delete</a></li><li><a href="#slowmode">slowmode</a></li><li><a href="#subscriptions">subscriptions</a></li><li><a href="#youtube">youtube</a></li><li><a href="#twitch">twitch</a></li><li><a href="#custom_guard">custom_guard</a></li><li><a href="#advanced_guard">advanced_guard</a></li><li><a href="#moderation_plus">moderation_plus</a></li><li><a href="#warning_points">warning_points</a></li><li><a href="#mod_policy">mod_policy</a></li><li><a href="#engagement_plus">engagement_plus</a></li><li><a href="#social">social</a></li><li><a href="#social_gifs">social_gifs</a></li><li><a href="#colours">colours</a></li><li><a href="#games">games</a></li><li><a href="#utility_plus">utility_plus</a></li><li><a href="#love">love</a></li><li><a href="#economy">economy</a></li><li><a href="#earning">earning</a></li><li><a href="#shop">shop</a></li></ul></details>
+   <article><p>Generated from the actual configuration registry. Defaults and field
+types are defined in bot/global_addons/config_registry.js.</p>
+<h2 id="settings">settings</h2>
+<ul>
+<li><code>commandCooldown</code> — Default command cooldown
+(seconds)</li>
+<li><code>slashEnabled</code> — Enable slash commands</li>
+<li><code>prefixEnabled</code> — Enable text commands (hybrid)</li>
+<li><code>prefix</code> — Text command prefix</li>
+<li><code>ignoredRoles</code> — Roles unable to use commands</li>
+<li><code>ignoredChannels</code> — Channels where commands are
+restricted</li>
+<li><code>ignoredUsers</code> — Restricted member IDs (comma
+separated)</li>
+</ul>
+<h2 id="profile">profile</h2>
+<ul>
+<li><code>nicknameMode</code> — Nickname action</li>
+<li><code>nickname</code> — Server nickname</li>
+<li><code>avatarMode</code> — Avatar action</li>
+<li><code>avatarId</code> — Avatar from image library</li>
+<li><code>bannerMode</code> — Banner action</li>
+<li><code>bannerId</code> — Banner from image library</li>
+<li><code>bioMode</code> — About Me action</li>
+<li><code>bio</code> — About Me</li>
+<li><code>nameStyleMode</code> — Display name style action</li>
+<li><code>nameStyleFont</code> — Display name font</li>
+<li><code>nameStyleEffect</code> — Display name effect</li>
+<li><code>nameStyleColor</code> — Display name primary HEX</li>
+<li><code>nameStyleColor2</code> — Display name secondary HEX</li>
+<li><code>nameStyleColor3</code> — Prism color 3 HEX</li>
+<li><code>nameStyleColor4</code> — Prism color 4 HEX</li>
+<li><code>nameStyleColor5</code> — Prism color 5 HEX</li>
+</ul>
+<h2 id="join">join</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>message</code> — Message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+</ul>
+<h2 id="role_reward">role_reward</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Reward announcement channel</li>
+<li><code>message</code> — Message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>image</code> — Generate member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="welcome_image">welcome_image</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Separate image channel (blank = welcome
+channel)</li>
+<li><code>attachToWelcome</code> — Attach image to welcome message</li>
+<li><code>attachToDM</code> — Attach image to welcome DM</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="welcome_dm">welcome_dm</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>shared</code> — Use the channel welcome message</li>
+<li><code>message</code> — Private welcome message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>imageMode</code> — Private image source</li>
+<li><code>image</code> — Generate private member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="leave">leave</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>message</code> — Channel message</li>
+<li><code>dm</code> — Send private message</li>
+<li><code>shared</code> — Use channel message for DM</li>
+<li><code>dmMessage</code> — Private message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>image</code> — Generate member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="ban">ban</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>message</code> — Channel message</li>
+<li><code>dm</code> — Send private message before bot ban</li>
+<li><code>shared</code> — Use channel message for DM</li>
+<li><code>dmMessage</code> — Private message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>image</code> — Generate member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="boost">boost</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>message</code> — Message</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>image</code> — Generate member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="server_tag">server_tag</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>role</code> — Server tag reward role</li>
+<li><code>sendAnnouncement</code> — Send tag reward announcement</li>
+<li><code>channel</code> — Announcement channel (optional)</li>
+<li><code>message</code> — Tag activation announcement</li>
+<li><code>image</code> — Generate member card</li>
+<li><code>imagePlacement</code> — Card delivery</li>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Card title</li>
+<li><code>subtitle</code> — Subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+</ul>
+<h2 id="command_triggers">command_triggers</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+</ul>
+<h2 id="autoresponders">autoresponders</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>keyword</code> — Keyword</li>
+<li><code>match</code> — Match type</li>
+<li><code>caseSensitive</code> — Case sensitive</li>
+<li><code>channel</code> — Only in channel</li>
+<li><code>cooldown</code> — Per user cooldown (seconds)</li>
+<li><code>message</code> — Reply</li>
+</ul>
+<h2 id="autothreads">autothreads</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Source channel</li>
+<li><code>name</code> — Thread name</li>
+<li><code>minimum</code> — Minimum characters</li>
+</ul>
+<h2 id="sticky">sticky</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Channel</li>
+<li><code>interval</code> — Minimum seconds between posts</li>
+<li><code>message</code> — Sticky message</li>
+</ul>
+<h2 id="tickets">tickets</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>category</code> — Ticket category</li>
+<li><code>supportRole</code> — Support role</li>
+<li><code>maxOpen</code> — Maximum panel tickets per member</li>
+<li><code>inactiveHours</code> — Auto-close inactive panel tickets (0
+off)</li>
+<li><code>blacklistRoles</code> — Ticket blacklist roles</li>
+<li><code>name</code> — Panel ticket name template</li>
+<li><code>message</code> — Opening message</li>
+</ul>
+<h2 id="giveaways">giveaways</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>requiredRole</code> — Required role</li>
+<li><code>minAccountAge</code> — Minimum account age in days</li>
+</ul>
+<h2 id="calendar">calendar</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+</ul>
+<h2 id="forms">forms</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Private review channel</li>
+<li><code>reviewRole</code> — Reviewer role</li>
+</ul>
+<h2 id="polls">polls</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+</ul>
+<h2 id="suggestions">suggestions</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Suggestion channel</li>
+</ul>
+<h2 id="actions">actions</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>trigger</code> — Trigger</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>message</code> — Action message</li>
+</ul>
+<h2 id="context_menu">context_menu</h2>
+<ul>
+<li><code>enabled</code> — Enable context menus</li>
+<li><code>profile</code> — User Profile</li>
+<li><code>bookmark</code> — Save Bookmark</li>
+</ul>
+<h2 id="rank_card">rank_card</h2>
+<ul>
+<li><code>backgroundMode</code> — Background source</li>
+<li><code>customDesign</code> — Custom card layout</li>
+<li><code>cardLayout</code> — Layout</li>
+<li><code>overlayColor</code> — Overlay HEX</li>
+<li><code>titleColor</code> — Title HEX</li>
+<li><code>usernameColor</code> — Username HEX</li>
+<li><code>messageColor</code> — Message HEX</li>
+<li><code>avatarRingColor</code> — Avatar ring HEX</li>
+<li><code>cardMessage</code> — Image message</li>
+<li><code>backgroundPaint</code> — Background paint</li>
+<li><code>imageId</code> — Background from image library</li>
+<li><code>title</code> — Legacy title</li>
+<li><code>subtitle</code> — Legacy subtitle</li>
+<li><code>background</code> — Background HEX</li>
+<li><code>foreground</code> — Primary text HEX</li>
+<li><code>accent</code> — Accent HEX</li>
+<li><code>template</code> — Card artwork</li>
+<li><code>showAvatar</code> — Show member avatar</li>
+<li><code>avatarPosition</code> — Avatar placement</li>
+<li><code>avatarShape</code> — Avatar shape</li>
+<li><code>avatarSize</code> — Avatar size</li>
+<li><code>avatarX</code> — Avatar center X (0 = automatic)</li>
+<li><code>avatarY</code> — Avatar center Y</li>
+<li><code>textX</code> — Text X (0 = automatic)</li>
+<li><code>textY</code> — Title Y</li>
+<li><code>font</code> — Font family</li>
+<li><code>fontSize</code> — Title font size</li>
+<li><code>alignment</code> — Text alignment</li>
+<li><code>overlay</code> — Background overlay percent</li>
+<li><code>shadow</code> — Text shadow</li>
+<li><code>layoutMode</code> — Rank preset</li>
+<li><code>rankColor</code> — Rank HEX</li>
+<li><code>layout</code> — Rank card layout</li>
+<li><code>secondaryColor</code> — Secondary text HEX</li>
+<li><code>transparent</code> — Transparent background</li>
+<li><code>avatarBorderColor</code> — Avatar border HEX</li>
+<li><code>avatarBorderWidth</code> — Avatar border width</li>
+<li><code>trackColor</code> — Progress track HEX</li>
+<li><code>cornerRadius</code> — Card corner radius</li>
+<li><code>progressColor</code> — Progress bar HEX</li>
+<li><code>barX</code> — Legacy progress bar X</li>
+<li><code>barY</code> — Legacy progress bar Y</li>
+<li><code>barWidth</code> — Legacy progress bar width</li>
+<li><code>barHeight</code> — Progress bar height</li>
+</ul>
+<h2 id="levels">levels</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>min</code> — Minimum XP</li>
+<li><code>max</code> — Maximum XP</li>
+<li><code>cooldown</code> — XP cooldown seconds</li>
+<li><code>minimum</code> — Minimum message length</li>
+<li><code>announce</code> — Level-up channel</li>
+<li><code>rewardRole</code> — Reward role</li>
+<li><code>rewardLevel</code> — Reward level</li>
+<li><code>leaderboard</code> — Enable member XP rankings</li>
+<li><code>xpRate</code> — Message XP rate</li>
+<li><code>resetOnLeave</code> — Reset experience when a member
+leaves</li>
+</ul>
+<h2 id="temporary_voice">temporary_voice</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>hub</code> — Join-to-create hub</li>
+<li><code>category</code> — Category</li>
+<li><code>limit</code> — User limit</li>
+<li><code>name</code> — Room name</li>
+</ul>
+<h2 id="analytics">analytics</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>retentionDays</code> — Activity history retention (days)</li>
+<li><code>recordMessages</code> — Record messages</li>
+<li><code>recordVoice</code> — Record voice time</li>
+<li><code>recordMembership</code> — Record joins and leaves</li>
+<li><code>excludeBots</code> — Exclude bots</li>
+<li><code>channelMode</code> — Channel coverage</li>
+<li><code>analyticsChannels</code> — Selected channels and
+categories</li>
+<li><code>roleMode</code> — Member coverage</li>
+<li><code>analyticsRoles</code> — Selected member roles</li>
+<li><code>timeZone</code> — Reporting time zone</li>
+<li><code>defaultPeriod</code> — Default bot command period</li>
+</ul>
+<h2 id="statistics_channels">statistics_channels</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Counter channel</li>
+<li><code>template</code> — Channel name</li>
+</ul>
+<h2 id="starboard">starboard</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>source</code> — Source channel</li>
+<li><code>channel</code> — Destination channel</li>
+<li><code>emoji</code> — Unicode emoji</li>
+<li><code>customEmoji</code> — Custom server emoji</li>
+<li><code>threshold</code> — Required stars</li>
+</ul>
+<h2 id="birthdays">birthdays</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Birthday announcement channel</li>
+<li><code>role</code> — Birthday role</li>
+<li><code>announcementHour</code> — Announcement time</li>
+<li><code>allowYear</code> — Allow birth year</li>
+<li><code>requireYear</code> — Require birth year</li>
+<li><code>cleanupAnnouncements</code> — Remove previous birthday
+announcements</li>
+<li><code>privateUpcoming</code> — Show upcoming birthdays
+privately</li>
+<li><code>message</code> — Birthday announcement</li>
+<li><code>messageWithAge</code> — Birthday announcement with age</li>
+<li><code>setupChannel</code> — Setup message channel</li>
+<li><code>setupMessage</code> — Birthday setup message</li>
+</ul>
+<h2 id="voice_text">voice_text</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>voice</code> — Linked voice channel</li>
+<li><code>category</code> — Text channel category</li>
+</ul>
+<h2 id="temporary_roles">temporary_roles</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>role</code> — Temporary role</li>
+<li><code>duration</code> — Duration in minutes</li>
+</ul>
+<h2 id="factions">factions</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>guildCooldown</code> — Guild cooldown</li>
+</ul>
+<h2 id="auto_roles">auto_roles</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>role</code> — Join role</li>
+<li><code>skipBots</code> — Ignore bots</li>
+<li><code>extraRoles</code> — Additional human roles</li>
+<li><code>botRole</code> — Bot-only role</li>
+<li><code>waitForScreening</code> — Wait for membership screening</li>
+<li><code>delay</code> — Role assignment delay (seconds)</li>
+</ul>
+<h2 id="role_trigger_auto">role_trigger_auto</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>triggerRole</code> — When member receives this role</li>
+<li><code>roles</code> — Assign these roles</li>
+</ul>
+<h2 id="reaction_roles">reaction_roles</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>messageId</code> — Message ID</li>
+<li><code>channel</code> — Channel</li>
+<li><code>emoji</code> — Unicode reaction emoji</li>
+<li><code>customEmoji</code> — Custom server emoji</li>
+<li><code>role</code> — Role</li>
+</ul>
+<h2 id="persistent_roles">persistent_roles</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>role</code> — Role to restore</li>
+</ul>
+<h2 id="auto_nicks">auto_nicks</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>format</code> — Nickname template</li>
+</ul>
+<h2 id="security_general">security_general</h2>
+<ul>
+<li><code>quarantineRole</code> — Quarantine role</li>
+<li><code>mainUserRole</code> — Main user role</li>
+<li><code>mainBotRole</code> — Main bot role</li>
+<li><code>moderatorRoles</code> — Moderator roles</li>
+<li><code>joinRolesEnabled</code> — Assign additional roles on
+admission</li>
+<li><code>joinRoles</code> — Additional user roles</li>
+<li><code>botJoinRoles</code> — Additional bot roles</li>
+<li><code>joinDelay</code> — Role assignment delay</li>
+<li><code>reviewChannel</code> — Private security review channel</li>
+</ul>
+<h2 id="security_permits">security_permits</h2>
+<ul>
+<li><code>trustedUsers</code> — Trusted member IDs (comma
+separated)</li>
+</ul>
+<h2 id="join_gate">join_gate</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>dmPunished</code> — DM members when punished</li>
+<li><code>botAdditionEnabled</code> — Enable bot additions</li>
+<li><code>botAdditionAction</code> — Trigger action</li>
+<li><code>botAdditionTimeout</code> — Timeout duration</li>
+<li><code>unverifiedBotEnabled</code> — Enable unverified bot
+additions</li>
+<li><code>unverifiedBotAction</code> — Trigger action</li>
+<li><code>unverifiedBotTimeout</code> — Timeout duration</li>
+<li><code>noAvatarEnabled</code> — Enable no avatar</li>
+<li><code>noAvatarAction</code> — Trigger action</li>
+<li><code>noAvatarTimeout</code> — Timeout duration</li>
+<li><code>suspiciousEnabled</code> — Enable suspicious account</li>
+<li><code>suspiciousAction</code> — Trigger action</li>
+<li><code>suspiciousTimeout</code> — Timeout duration</li>
+<li><code>advertisingEnabled</code> — Enable advertising name</li>
+<li><code>advertisingAction</code> — Trigger action</li>
+<li><code>advertisingTimeout</code> — Timeout duration</li>
+<li><code>accountAgeEnabled</code> — Enable account age</li>
+<li><code>accountAgeAction</code> — Trigger action</li>
+<li><code>accountAgeTimeout</code> — Timeout duration</li>
+<li><code>usernameEnabled</code> — Enable username</li>
+<li><code>usernameAction</code> — Trigger action</li>
+<li><code>usernameTimeout</code> — Timeout duration</li>
+<li><code>minimumAge</code> — Minimum account age</li>
+<li><code>showMinimumAge</code> — Include minimum age in member DM</li>
+<li><code>usernamePostJoin</code> — Also check username changes after
+joining</li>
+<li><code>strictWords</code> — Strict words</li>
+<li><code>wildcardWords</code> — Wildcard words</li>
+</ul>
+<h2 id="anti_nuke">anti_nuke</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>responsePolicy</code> — Nexus response policy</li>
+<li><code>detectPrunes</code> — Detect member prunes</li>
+<li><code>guardVanity</code> — Protect server vanity URL</li>
+<li><code>autoQuarantine</code> — Auto quarantine</li>
+<li><code>strictMode</code> — Strict mode</li>
+<li><code>strictMemberRole</code> — Strict member role addition</li>
+<li><code>monitorPublicRoles</code> — Monitor public roles</li>
+<li><code>monitorChannelPermissions</code> — Monitor channel
+permissions</li>
+<li><code>kickBanEnabled</code> — Monitor kicks &amp; bans</li>
+<li><code>kickBanMinute</code> — Minute limit</li>
+<li><code>kickBanHour</code> — Hour limit</li>
+<li><code>kickBanHeat</code> — Heat per action (%)</li>
+<li><code>roleCreateEnabled</code> — Monitor role creations</li>
+<li><code>roleCreateMinute</code> — Minute limit</li>
+<li><code>roleCreateHour</code> — Hour limit</li>
+<li><code>roleCreateHeat</code> — Heat per action (%)</li>
+<li><code>roleDeleteEnabled</code> — Monitor role deletions</li>
+<li><code>roleDeleteMinute</code> — Minute limit</li>
+<li><code>roleDeleteHour</code> — Hour limit</li>
+<li><code>roleDeleteHeat</code> — Heat per action (%)</li>
+<li><code>channelCreateEnabled</code> — Monitor channel creations</li>
+<li><code>channelCreateMinute</code> — Minute limit</li>
+<li><code>channelCreateHour</code> — Hour limit</li>
+<li><code>channelCreateHeat</code> — Heat per action (%)</li>
+<li><code>channelDeleteEnabled</code> — Monitor channel deletions</li>
+<li><code>channelDeleteMinute</code> — Minute limit</li>
+<li><code>channelDeleteHour</code> — Hour limit</li>
+<li><code>channelDeleteHeat</code> — Heat per action (%)</li>
+<li><code>webhookCreateEnabled</code> — Monitor webhook creations</li>
+<li><code>webhookCreateMinute</code> — Minute limit</li>
+<li><code>webhookCreateHour</code> — Hour limit</li>
+<li><code>webhookCreateHeat</code> — Heat per action (%)</li>
+<li><code>webhookDeleteEnabled</code> — Monitor webhook deletions</li>
+<li><code>webhookDeleteMinute</code> — Minute limit</li>
+<li><code>webhookDeleteHour</code> — Hour limit</li>
+<li><code>webhookDeleteHeat</code> — Heat per action (%)</li>
+<li><code>channel</code> — Security alert channel (legacy)</li>
+<li><code>threshold</code> — Sensitive audit actions per detection
+window</li>
+<li><code>windowSeconds</code> — Detection window (seconds)</li>
+<li><code>trustedRoles</code> — Additional trusted roles</li>
+<li><code>trustedUsers</code> — Quarantine whitelist</li>
+<li><code>action</code> — Threshold response</li>
+<li><code>quarantineRole</code> — Quarantine role</li>
+<li><code>trustedRole</code> — Exempt trusted role</li>
+</ul>
+<h2 id="emergency">emergency</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channels</code> — Text / announcement channels to lock</li>
+<li><code>autoRaid</code> — Lock selected channels on join wave</li>
+</ul>
+<h2 id="counting">counting</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Counting channel</li>
+<li><code>start</code> — Starting number</li>
+<li><code>alternate</code> — Require different consecutive users</li>
+<li><code>resetOnError</code> — Reset on wrong number</li>
+</ul>
+<h2 id="anti_raid">anti_raid</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>gateSplit</code> — Join Gate split migration</li>
+<li><code>responsePolicy</code> — Nexus response policy</li>
+<li><code>joinsPerMinute</code> — Joins per minute</li>
+<li><code>youngAgeDays</code> — Young account age (days)</li>
+<li><code>youngRatio</code> — Young account ratio (%)</li>
+<li><code>responseMinutes</code> — Response duration (minutes)</li>
+<li><code>respondAutomatically</code> — Respond automatically</li>
+<li><code>pauseInvites</code> — Pause invites</li>
+<li><code>forceVerification</code> — Force verification</li>
+<li><code>kickYoung</code> — Kick young accounts</li>
+<li><code>pauseCrediting</code> — Pause invite crediting</li>
+<li><code>minAge</code> — Minimum account age in days</li>
+<li><code>defaultAvatar</code> — Check default avatars</li>
+<li><code>waveThreshold</code> — Join wave count (0 off)</li>
+<li><code>waveWindow</code> — Join wave window seconds</li>
+<li><code>waveAction</code> — Join wave response</li>
+<li><code>waveHold</code> — Keep raid response active seconds</li>
+<li><code>timeout</code> — Raid timeout seconds</li>
+<li><code>quarantineRole</code> — Raid quarantine role</li>
+<li><code>exemptRoles</code> — Trusted roles</li>
+<li><code>action</code> — Action</li>
+<li><code>channel</code> — Alert channel</li>
+</ul>
+<h2 id="verification">verification</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>quarantineOnJoin</code> — Assign quarantine role while
+verifying</li>
+<li><code>replaceRoles</code> — Set admission roles instead of adding
+them</li>
+<li><code>targets</code> — Verification targets</li>
+<li><code>failAction</code> — Fail action</li>
+<li><code>mode</code> — Verification mode</li>
+<li><code>helpfulNotes</code> — Display helpful notes alongside
+CAPTCHA</li>
+<li><code>duration</code> — Verification duration</li>
+<li><code>channel</code> — Private verification status channel</li>
+<li><code>captchaHeight</code> — CAPTCHA height</li>
+<li><code>captchaWidth</code> — CAPTCHA width</li>
+<li><code>fontSize</code> — CAPTCHA font size</li>
+<li><code>fontColor</code> — Font HEX</li>
+<li><code>answerLength</code> — CAPTCHA answer length</li>
+<li><code>alphabet</code> — CAPTCHA characters</li>
+<li><code>traceDecoy</code> — Colored trace across the characters</li>
+<li><code>characterDecoy</code> — Mixed decoy characters below each
+answer</li>
+<li><code>scatterDecoy</code> — Small scattered decoy characters</li>
+<li><code>decoyColor</code> — Decoy HEX</li>
+<li><code>role</code> — Verified role (legacy)</li>
+<li><code>pendingRole</code> — Optional unverified role</li>
+<li><code>minAge</code> — Minimum account age in days (0 off)</li>
+<li><code>challengeMinutes</code> — Challenge expiry / retry lock
+minutes</li>
+<li><code>maxAttempts</code> — Maximum attempts per challenge</li>
+<li><code>challenge</code> — Require short arithmetic challenge</li>
+<li><code>message</code> — Challenge instructions</li>
+</ul>
+<h2 id="automod">automod</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>blacklist</code> — Blocked words (comma separated)</li>
+<li><code>maxMentions</code> — Maximum mentions</li>
+<li><code>maxLength</code> — Maximum characters</li>
+<li><code>blockInvites</code> — Block invite links</li>
+<li><code>action</code> — Action</li>
+<li><code>timeout</code> — Timeout seconds</li>
+<li><code>channel</code> — Log channel</li>
+</ul>
+<h2 id="automod_next">automod_next</h2>
+<ul>
+<li><code>configured</code> — Use new AutoMod</li>
+<li><code>enabled</code> — Use the AutoMod module</li>
+<li><code>antiSpam</code> — Use anti-spam</li>
+<li><code>webhookMonitor</code> — Monitor unwhitelisted webhooks</li>
+<li><code>autoTimeout</code> — Use automatic timeouts</li>
+<li><code>regularDuration</code> — Action duration (0 uses default)</li>
+<li><code>capDuration</code> — CAP strike duration</li>
+<li><code>multiply</code> — Multiply timeouts</li>
+<li><code>multiplier</code> — Timeout multiplier</li>
+<li><code>threshold</code> — Max heat</li>
+<li><code>decay</code> — Heat degradation per second</li>
+<li><code>reset</code> — Reset heat after punishment</li>
+<li><code>incidentChannel</code> — Incident log channel</li>
+<li><code>regularEnabled</code> — Status</li>
+<li><code>regularHeat</code> — Heat added (%)</li>
+<li><code>regularAction</code> — Trigger action</li>
+<li><code>similarEnabled</code> — Status</li>
+<li><code>similarHeat</code> — Heat added (%)</li>
+<li><code>similarRatio</code> — Similarity ratio</li>
+<li><code>similarAction</code> — Trigger action</li>
+<li><code>similarDuration</code> — Action duration (0 uses default)</li>
+<li><code>emojiEnabled</code> — Status</li>
+<li><code>emojiHeat</code> — Heat added (%)</li>
+<li><code>emojiAction</code> — Trigger action</li>
+<li><code>emojiDuration</code> — Action duration (0 uses default)</li>
+<li><code>newlineEnabled</code> — Status</li>
+<li><code>newlineHeat</code> — Heat added (%)</li>
+<li><code>newlineAction</code> — Trigger action</li>
+<li><code>newlineDuration</code> — Action duration (0 uses default)</li>
+<li><code>zalgoEnabled</code> — Status</li>
+<li><code>zalgoHeat</code> — Heat added (%)</li>
+<li><code>zalgoAction</code> — Trigger action</li>
+<li><code>zalgoDuration</code> — Action duration (0 uses default)</li>
+<li><code>charactersEnabled</code> — Status</li>
+<li><code>charactersHeat</code> — Heat added (lowercase %)</li>
+<li><code>charactersUpperHeat</code> — Heat added (uppercase %)</li>
+<li><code>charactersAction</code> — Trigger action</li>
+<li><code>charactersDuration</code> — Action duration (0 uses
+default)</li>
+<li><code>suspicionEnabled</code> — Status</li>
+<li><code>suspicionHeat</code> — Heat added (%)</li>
+<li><code>suspicionAction</code> — Trigger action</li>
+<li><code>suspicionDuration</code> — Action duration (0 uses
+default)</li>
+<li><code>inactiveEnabled</code> — Status</li>
+<li><code>inactiveHeat</code> — Heat added (%)</li>
+<li><code>inactiveWindow</code> — Inactivity threshold</li>
+<li><code>inactiveAction</code> — Trigger action</li>
+<li><code>inactiveDuration</code> — Action duration (0 uses
+default)</li>
+<li><code>userMentionEnabled</code> — Status</li>
+<li><code>userMentionHeat</code> — Heat added (%)</li>
+<li><code>roleMentionEnabled</code> — Status</li>
+<li><code>roleMentionHeat</code> — Heat added (%)</li>
+<li><code>everyoneEnabled</code> — Status</li>
+<li><code>everyoneHeat</code> — Heat added (%)</li>
+<li><code>embedEnabled</code> — Status</li>
+<li><code>embedHeat</code> — Heat added (%)</li>
+<li><code>imageEnabled</code> — Status</li>
+<li><code>imageHeat</code> — Heat added (%)</li>
+<li><code>fileEnabled</code> — Status</li>
+<li><code>fileHeat</code> — Heat added (%)</li>
+<li><code>linkEnabled</code> — Status</li>
+<li><code>linkHeat</code> — Heat added (%)</li>
+<li><code>stickerEnabled</code> — Status</li>
+<li><code>stickerHeat</code> — Heat added (%)</li>
+<li><code>inviteEnabled</code> — Status</li>
+<li><code>inviteHeat</code> — Heat added (%)</li>
+<li><code>inviteAction</code> — Trigger action</li>
+<li><code>inviteDuration</code> — Action duration (0 uses default)</li>
+<li><code>maliciousEnabled</code> — Status</li>
+<li><code>maliciousHeat</code> — Heat added (%)</li>
+<li><code>maliciousScam</code> — Detect Nitro/Steam scam links</li>
+<li><code>maliciousAction</code> — Trigger action</li>
+<li><code>maliciousDuration</code> — Action duration (0 uses
+default)</li>
+<li><code>nsfwEnabled</code> — Status</li>
+<li><code>nsfwHeat</code> — Heat added (%)</li>
+<li><code>nsfwShortener</code> — Inspect supported shortened links</li>
+<li><code>nsfwAction</code> — Trigger action</li>
+<li><code>nsfwDuration</code> — Action duration (0 uses default)</li>
+<li><code>domainEnabled</code> — Status</li>
+<li><code>domainHeat</code> — Heat added (%)</li>
+<li><code>domainList</code> — Links</li>
+<li><code>domainAction</code> — Trigger action</li>
+<li><code>domainDuration</code> — Action duration (0 uses default)</li>
+<li><code>wordEnabled</code> — Status</li>
+<li><code>wordHeat</code> — Heat added (%)</li>
+<li><code>wordProfane</code> — Use Nexus profanity list</li>
+<li><code>wordVulgar</code> — Use Nexus vulgar word list</li>
+<li><code>wordRacist</code> — Use Nexus discriminatory slur list</li>
+<li><code>wordAction</code> — Trigger action</li>
+<li><code>wordDuration</code> — Action duration (0 uses default)</li>
+<li><code>wordLibraryEnabled</code> — Use Nexus built-in lib</li>
+<li><code>domainLibraryEnabled</code> — Use Nexus built-in lib</li>
+<li><code>wordLibraryCategories</code> — blocklist_categories</li>
+<li><code>domainLibraryCategories</code> — blocklist_categories</li>
+<li><code>wordLibraryExcluded</code> — blocklist_exclusions</li>
+<li><code>domainLibraryExcluded</code> — blocklist_exclusions</li>
+<li><code>mentionEnabled</code> — Status</li>
+<li><code>mentionAction</code> — Trigger action</li>
+<li><code>mentionDuration</code> — Action duration (0 uses default)</li>
+<li><code>mentionCap</code> — Hour cap</li>
+<li><code>attachmentEnabled</code> — Status</li>
+<li><code>attachmentAction</code> — Trigger action</li>
+<li><code>attachmentDuration</code> — Action duration (0 uses
+default)</li>
+<li><code>strictWords</code> — Add word</li>
+<li><code>wildcardWords</code> — Add wildcard word</li>
+<li><code>allowspamMembers</code> — Members</li>
+<li><code>allowspamRoles</code> — Roles</li>
+<li><code>allowspamChannels</code> — Channels</li>
+<li><code>allowspamCategories</code> — Categories</li>
+<li><code>allowspamWebhooks</code> — Webhooks</li>
+<li><code>allowinviteMembers</code> — Members</li>
+<li><code>allowinviteRoles</code> — Roles</li>
+<li><code>allowinviteChannels</code> — Channels</li>
+<li><code>allowinviteCategories</code> — Categories</li>
+<li><code>allowinviteWebhooks</code> — Webhooks</li>
+<li><code>allowmentionsMembers</code> — Members</li>
+<li><code>allowmentionsRoles</code> — Roles</li>
+<li><code>allowmentionsChannels</code> — Channels</li>
+<li><code>allowmentionsCategories</code> — Categories</li>
+<li><code>allowmentionsWebhooks</code> — Webhooks</li>
+<li><code>alloweveryoneMembers</code> — Members</li>
+<li><code>alloweveryoneRoles</code> — Roles</li>
+<li><code>alloweveryoneChannels</code> — Channels</li>
+<li><code>alloweveryoneCategories</code> — Categories</li>
+<li><code>alloweveryoneWebhooks</code> — Webhooks</li>
+</ul>
+<h2 id="heat_system">heat_system</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>threshold</code> — Heat percentage required for one
+warning</li>
+<li><code>decay</code> — Heat percentage cooled per minute (0 means no
+cooling)</li>
+<li><code>points</code> — Warning points per threshold crossing</li>
+<li><code>deleteMessage</code> — Delete offending messages even below
+threshold</li>
+<li><code>exemptRoles</code> — Heat exempt roles</li>
+<li><code>exemptChannels</code> — Heat exempt channels</li>
+<li><code>channel</code> — Heat incident log channel</li>
+<li><code>lengthHeat</code> — Excess length heat %</li>
+<li><code>mentionsHeat</code> — Mass mentions heat %</li>
+<li><code>inviteHeat</code> — Invite advertisement heat %</li>
+<li><code>blacklistHeat</code> — Blocked word heat %</li>
+<li><code>linkHeat</code> — Blocked link / domain heat %</li>
+<li><code>floodHeat</code> — Message flood heat %</li>
+<li><code>duplicateHeat</code> — Duplicate message heat %</li>
+<li><code>capsHeat</code> — Excessive capitals heat %</li>
+<li><code>emojiHeat</code> — Emoji spam heat %</li>
+<li><code>customHeat</code> — Custom rule match heat %</li>
+</ul>
+<h2 id="invite_tracker">invite_tracker</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Legacy join / leave channel</li>
+<li><code>joinEnabled</code> — Join messages</li>
+<li><code>leaveEnabled</code> — Leave messages</li>
+<li><code>joinChannel</code> — Join message channel</li>
+<li><code>leaveChannel</code> — Leave message channel</li>
+<li><code>joinEmoji</code> — Join reaction emoji</li>
+<li><code>joinMessages</code> — Join templates</li>
+<li><code>leaveMessages</code> — Leave templates</li>
+<li><code>joinLabels</code> — Join label messages</li>
+<li><code>leaveLabels</code> — Leave label messages</li>
+<li><code>fakeAge</code> — Fake delay</li>
+<li><code>excludeRejoins</code> — Don't count rejoins</li>
+<li><code>roleBlacklist</code> — Role blacklist</li>
+<li><code>inviteBlacklist</code> — Invite blacklist</li>
+<li><code>hiddenLeaderboard</code> — Hidden from leaderboard</li>
+<li><code>inviteLogChannel</code> — Invite log channel</li>
+<li><code>logInviteCreate</code> — Invite created</li>
+<li><code>logInviteDelete</code> — Invite deleted</li>
+<li><code>retentionDays</code> — Legacy history retention</li>
+</ul>
+<h2 id="permits">permits</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>reportEnabled</code> — Member reports</li>
+<li><code>appealEnabled</code> — Case appeals</li>
+<li><code>channel</code> — Private staff notification channel</li>
+</ul>
+<h2 id="honeypot">honeypot</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Trap channel</li>
+<li><code>singleTrap</code> — Single trap configuration</li>
+<li><code>warningMessage</code> — Trap warning</li>
+<li><code>action</code> — Action</li>
+<li><code>timeout</code> — Timeout duration</li>
+<li><code>warnDM</code> — Warn member by DM</li>
+<li><code>dmMessage</code> — Direct message</li>
+<li><code>ignoreBots</code> — Ignore bots</li>
+<li><code>exemptRoles</code> — Exempt roles</li>
+<li><code>log</code> — Log channel</li>
+</ul>
+<h2 id="logs">logs</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>routing</code> — Category and event routing</li>
+<li><code>channel</code> — Default global log channel</li>
+<li><code>deliveryMode</code> — Send through</li>
+<li><code>customWebhooks</code> — Custom webhook destinations</li>
+<li><code>specificChannels</code> — Specific channels</li>
+<li><code>ignoredRoles</code> — Ignored roles</li>
+<li><code>showFormerRoles</code> — Show former roles</li>
+<li><code>showIds</code> — Show IDs</li>
+<li><code>moderationLogChannel</code> — Moderation log channel</li>
+<li><code>moderationLogActions</code> — Moderation actions</li>
+<li><code>economy</code> — Economy and shop transactions</li>
+<li><code>joins</code> — Member joins</li>
+<li><code>leaves</code> — Member leaves</li>
+<li><code>messages</code> — Message edits/deletes</li>
+<li><code>messageContent</code> — Show actual message contents in
+private log channels</li>
+<li><code>retainMessageSnapshots</code> — Keep message evidence for one
+day (private moderation logs)</li>
+<li><code>commandResponseLogs</code> — Log messages sent using
+commands</li>
+<li><code>customDefault</code> — Customize default log messages</li>
+<li><code>defaultMessage</code> — Default log template</li>
+<li><code>roles</code> — Role changes</li>
+<li><code>channels</code> — Channel changes</li>
+<li><code>voice</code> — Voice changes</li>
+<li><code>nicknames</code> — Nickname changes</li>
+<li><code>server</code> — Server settings changes</li>
+<li><code>emoji</code> — Emoji changes</li>
+<li><code>stickers</code> — Sticker changes</li>
+<li><code>permissions</code> — Permission updates</li>
+<li><code>exemptChannels</code> — Exclude channels</li>
+<li><code>retentionDays</code> — Store event metadata days</li>
+<li><code>joinsChannel</code> — Joins log channel override</li>
+<li><code>leavesChannel</code> — Leaves log channel override</li>
+<li><code>messagesChannel</code> — Messages log channel override</li>
+<li><code>rolesChannel</code> — Roles log channel override</li>
+<li><code>channelsChannel</code> — Channels log channel override</li>
+<li><code>voiceChannel</code> — Voice log channel override</li>
+<li><code>nicknamesChannel</code> — Nicknames log channel override</li>
+<li><code>serverChannel</code> — Server log channel override</li>
+<li><code>emojiChannel</code> — Emoji log channel override</li>
+<li><code>stickersChannel</code> — Stickers log channel override</li>
+<li><code>permissionsChannel</code> — Permissions log channel
+override</li>
+</ul>
+<h2 id="auto_delete">auto_delete</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Target channel</li>
+<li><code>seconds</code> — Delete after seconds</li>
+</ul>
+<h2 id="slowmode">slowmode</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Channel</li>
+<li><code>seconds</code> — Slowmode seconds</li>
+</ul>
+<h2 id="subscriptions">subscriptions</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+</ul>
+<h2 id="youtube">youtube</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>creator</code> — YouTube channel ID</li>
+<li><code>channel</code> — Notification channel</li>
+<li><code>message</code> — Notification</li>
+</ul>
+<h2 id="twitch">twitch</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>creator</code> — Twitch login</li>
+<li><code>channel</code> — Notification channel</li>
+<li><code>message</code> — Notification</li>
+</ul>
+<h2 id="custom_guard">custom_guard</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Security log channel</li>
+</ul>
+<h2 id="advanced_guard">advanced_guard</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>channel</code> — Security log</li>
+<li><code>exemptRoles</code> — Trusted roles</li>
+<li><code>exemptChannels</code> — Exempt channels</li>
+<li><code>window</code> — Flood window seconds</li>
+<li><code>flood</code> — Messages within window (0 off)</li>
+<li><code>duplicates</code> — Identical messages (0 off)</li>
+<li><code>caps</code> — Uppercase percentage (0 off)</li>
+<li><code>emoji</code> — Maximum emoji (0 off)</li>
+<li><code>blockLinks</code> — Block all web links</li>
+<li><code>blockedDomains</code> — Blocked domains, comma separated</li>
+<li><code>action</code> — Response</li>
+<li><code>timeout</code> — Timeout seconds</li>
+</ul>
+<h2 id="moderation_plus">moderation_plus</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>configured</code> — Moderation configuration active</li>
+<li><code>deleteCommand</code> — Delete moderator command message</li>
+<li><code>respondReason</code> — Respond with the reason</li>
+<li><code>sendBeforeBan</code> — Send reason before ban</li>
+<li><code>dmBan</code> — Ban DM</li>
+<li><code>dmKick</code> — Kick DM</li>
+<li><code>dmMute</code> — Mute DM</li>
+<li><code>dmTimeout</code> — Timeout DM</li>
+<li><code>dmWarn</code> — Warn DM</li>
+<li><code>dmSoftban</code> — Softban DM</li>
+<li><code>administratorRoles</code> — Administrators</li>
+<li><code>ignoredRoles</code> — Ignored roles</li>
+<li><code>mutedRole</code> — Muted role</li>
+<li><code>moderatorRoles</code> — Moderator roles</li>
+<li><code>immuneRoles</code> — Immune roles</li>
+<li><code>immuneUsers</code> — Immune user IDs (comma-separated)</li>
+<li><code>ignoredChannels</code> — Ignored channels</li>
+<li><code>imageOnly</code> — Image-only channels</li>
+<li><code>appeal</code> — Appeal instructions</li>
+</ul>
+<h2 id="warning_points">warning_points</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>defaultPoints</code> — Default points</li>
+<li><code>expireDays</code> — Warning expiry days (0 never)</li>
+<li><code>dm</code> — DM warning details</li>
+<li><code>message</code> — Warning message</li>
+</ul>
+<h2 id="mod_policy">mod_policy</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>evidenceDays</code> — Evidence retention days (0 off)</li>
+<li><code>dm</code> — Notify users privately</li>
+<li><code>notice</code> — Punishment notification</li>
+<li><code>log</code> — Case log channel</li>
+<li><code>threshold</code> — Warnings before escalation (0 off)</li>
+<li><code>timeout</code> — Escalation timeout seconds</li>
+</ul>
+<h2 id="engagement_plus">engagement_plus</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>roleMode</code> — Role eligibility</li>
+<li><code>channelMode</code> — Channel eligibility</li>
+<li><code>excludedRoles</code> — XP roles</li>
+<li><code>excludedChannels</code> — XP channels</li>
+<li><code>bonusRoles</code> — Bonus XP roles</li>
+<li><code>bonusChannels</code> — Bonus XP channels</li>
+<li><code>multiplier</code> — Bonus XP percent</li>
+<li><code>voiceXP</code> — Legacy XP per minute (0 disables)</li>
+<li><code>voiceEnabled</code> — Earn voice XP</li>
+<li><code>voiceMode</code> — Voice progression mode</li>
+<li><code>voiceMin</code> — Minimum voice XP per minute (-1 uses legacy
+amount)</li>
+<li><code>voiceMax</code> — Maximum voice XP per minute (-1 uses legacy
+amount)</li>
+<li><code>voiceSkipMuted</code> — Ignore muted members</li>
+<li><code>voiceSkipDeaf</code> — Ignore deafened members</li>
+<li><code>voiceSkipAfk</code> — Ignore AFK channel</li>
+<li><code>voiceMinimum</code> — Minimum active participants</li>
+<li><code>periodRankings</code> — Track weekly and monthly XP
+rankings</li>
+<li><code>rewardRules</code> — Enable additional level reward rules</li>
+<li><code>stackRewards</code> — Stack reward roles</li>
+<li><code>removeRewardsOnLevelDown</code> — Remove reward roles on level
+down</li>
+<li><code>prestigeLevel</code> — Prestige eligibility level (0 off)</li>
+<li><code>announcement</code> — Level-up announcement</li>
+</ul>
+<h2 id="social">social</h2>
+<ul>
+<li><code>enabled</code> — Enabled</li>
+<li><code>channels</code> — Allowed text channels (empty means all)</li>
+<li><code>cooldown</code> — Social cooldown seconds</li>
+<li><code>gameMinutes</code> — Puzzle timeout minutes</li>
+<li><code>reputation</code> — Allow reputation</li>
+<li><code>requireOptIn</code> — Require opt-in to friendly actions</li>
+<li><code>relationships</code> — Enable consent-based community
+bonds</li>
+</ul>
+<h2 id="social_gifs">social_gifs</h2>
+<ul>
+<li><code>interactions</code> — Interaction GIFs</li>
+</ul>
+<h2 id="colours">colours</h2>
+<ul>
+<li><code>enabled</code> — Enable color roles</li>
+<li><code>anchor</code> — Place color roles below</li>
+<li><code>palette</code> — Color palette</li>
+<li><code>allowedRoles</code> — Allowed roles</li>
+<li><code>minLevel</code> — Minimum level</li>
+</ul>
+<h2 id="games">games</h2>
+<ul>
+<li><code>enabled</code> — Enable games</li>
+<li><code>chance</code> — Enable free chance simulations</li>
+<li><code>channelMode</code> — Game channel access</li>
+<li><code>gameChannels</code> — Allowed game channels</li>
+<li><code>disabledGames</code> — Disabled games</li>
+<li><code>animeSeries</code> — Anime series</li>
+</ul>
+<h2 id="utility_plus">utility_plus</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>timezone</code> — Time zone clock</li>
+<li><code>weather</code> — Open-Meteo weather</li>
+<li><code>dictionary</code> — English dictionary</li>
+<li><code>github</code> — GitHub public repository lookup</li>
+<li><code>steam</code> — Steam public app lookup</li>
+<li><code>translate</code> — Translation (sends requested or replied
+text to the configured external provider)</li>
+</ul>
+<h2 id="love">love</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>scoreChange</code> — Score change</li>
+<li><code>buttons</code> — Buttons under result</li>
+<li><code>theme</code> — Background theme</li>
+<li><code>background</code> — Background image</li>
+</ul>
+<h2 id="economy">economy</h2>
+<ul>
+<li><code>wagersEnabled</code> — Enable fictional Nexus Coin stakes</li>
+<li><code>maxWager</code> — Maximum stake per game</li>
+<li><code>enabled</code> — Enable feature</li>
+<li><code>currency</code> — Currency name</li>
+<li><code>currencySymbol</code> — Currency symbol</li>
+<li><code>commandCoinsEnabled</code> — Reward successful member
+commands</li>
+<li><code>commandCoins</code> — Nexus Coins per successful command</li>
+<li><code>commandCoinCooldown</code> — Command reward cooldown
+(seconds)</li>
+<li><code>commandDailyCap</code> — Daily command reward cap</li>
+<li><code>startingWallet</code> — Starting wallet</li>
+<li><code>startingBank</code> — Starting bank</li>
+<li><code>cap</code> — Bank capacity</li>
+<li><code>walletCap</code> — Wallet capacity</li>
+<li><code>chatCoinsEnabled</code> — Reward eligible chat messages</li>
+<li><code>chatCoins</code> — Nexus Coins per eligible message</li>
+<li><code>chatCoinCooldown</code> — Chat coin cooldown (seconds)</li>
+<li><code>chatDailyCap</code> — Daily chat coin cap</li>
+<li><code>chatExcludedChannels</code> — Excluded chat channels</li>
+<li><code>chatExcludedRoles</code> — Excluded chat roles</li>
+<li><code>voiceDailyCap</code> — Daily voice coin cap</li>
+<li><code>voiceCoinInterval</code> — Voice reward interval seconds</li>
+<li><code>voiceExcludedChannels</code> — Excluded voice channels</li>
+<li><code>voiceExcludedRoles</code> — Excluded voice roles</li>
+<li><code>chatCoinMinimum</code> — Minimum message length</li>
+<li><code>voiceCoinsEnabled</code> — Reward active voice
+participation</li>
+<li><code>voiceCoins</code> — Nexus Coins per eligible voice
+interval</li>
+<li><code>voiceCoinMinimum</code> — Minimum human participants</li>
+<li><code>transfers</code> — Enable transfers</li>
+<li><code>leaderboard</code> — Enable wealth rankings</li>
+<li><code>robEnabled</code> — Enable fictional vault game</li>
+<li><code>robMax</code> — Vault maximum reward (Nexus Coins)</li>
+<li><code>robMin</code> — Vault minimum reward</li>
+<li><code>robSuccess</code> — Vault success chance (%)</li>
+<li><code>robFine</code> — Vault failure fine</li>
+<li><code>robCooldown</code> — Vault cooldown seconds</li>
+</ul>
+<h2 id="earning">earning</h2>
+<ul>
+<li><code>workSuccess</code> — Work success chance (%)</li>
+<li><code>workFine</code> — Work failure fine</li>
+<li><code>crimeEnabled</code> — Enable fictional crime rewards</li>
+<li><code>crimeCooldown</code> — Fictional crime cooldown (seconds)</li>
+<li><code>crimeSuccess</code> — Crime success chance (%)</li>
+<li><code>crimeMin</code> — Crime minimum reward</li>
+<li><code>crimeMax</code> — Crime maximum reward</li>
+<li><code>crimeFineMin</code> — Crime minimum fine</li>
+<li><code>crimeFineMax</code> — Crime maximum fine</li>
+<li><code>begEnabled</code> — Enable begging rewards</li>
+<li><code>begCooldown</code> — Beg reward cooldown (seconds)</li>
+<li><code>digEnabled</code> — Enable digging rewards</li>
+<li><code>digCooldown</code> — Dig reward cooldown (seconds)</li>
+<li><code>streakMilestone</code> — Streak milestone days</li>
+<li><code>streakBonus</code> — Streak milestone Nexus Coins</li>
+<li><code>streakBoxes</code> — Award rare loot box on milestone</li>
+<li><code>dailyAmount</code> — Daily reward amount</li>
+<li><code>weeklyAmount</code> — Weekly reward amount</li>
+<li><code>monthlyAmount</code> — Monthly reward amount</li>
+<li><code>workEnabled</code> — Enable work</li>
+<li><code>workMin</code> — work minimum reward</li>
+<li><code>workMax</code> — work maximum reward</li>
+<li><code>workCooldown</code> — work cooldown seconds</li>
+<li><code>dailyEnabled</code> — Enable daily</li>
+<li><code>dailyMin</code> — daily minimum reward</li>
+<li><code>dailyMax</code> — daily maximum reward</li>
+<li><code>dailyCooldown</code> — daily cooldown seconds</li>
+<li><code>weeklyEnabled</code> — Enable weekly</li>
+<li><code>weeklyMin</code> — weekly minimum reward</li>
+<li><code>weeklyMax</code> — weekly maximum reward</li>
+<li><code>weeklyCooldown</code> — weekly cooldown seconds</li>
+<li><code>monthlyEnabled</code> — Enable monthly</li>
+<li><code>monthlyMin</code> — monthly minimum reward</li>
+<li><code>monthlyMax</code> — monthly maximum reward</li>
+<li><code>monthlyCooldown</code> — monthly cooldown seconds</li>
+</ul>
+<h2 id="shop">shop</h2>
+<ul>
+<li><code>enabled</code> — Enable feature</li>
+</ul>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

@@ -1,1 +1,189 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CONFIGURATION · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Configuration guide</h1><div class="line"></div><h2>Section and subsection navigation</h2><div class="line"></div><div class="line">| Section landing page | Open a card | Compact subsections |</div><div class="line">|---|---|---|</div><div class="line">| Announcements | Join, Leave, Ban, Boost, Role reward | Welcome settings / DM message (Join) |</div><div class="line">| Invite Tracker | Messages, Invite tracking, Analytics, Leaderboard | Join / Leave messages (Messages) |</div><div class="line">| AutoMod | General, Filters, Discord AutoMod, Whitelist | Filter and whitelist groups |</div><div class="line">| Leveling | Level settings, Reward roles, Rank card | Settings within each workspace |</div><div class="line">| Anti-Nuke | Direct settings workspace | General / Filters |</div><div class="line">| Lockdown | Direct settings workspace | Manage / Settings |</div><div class="line">| Honeypot | Direct settings workspace | Trap setup / Response / Activity |</div><div class="line"></div><div class="line">The sidebar opens the family directory or first authorized workspace. Section cards open dedicated settings views; compact subsection cards only change the selected editor. Local navigation supports browser back/reload. Settings, Dashboard Access and Economy editors load independently. Save before leaving a separate editor. Invite Tracker keeps its draft across local sections.</div><div class="line"></div><div class="line"></div><h2>Social panels</h2><div class="line"></div><div class="line">Open Social → a provider. Create a panel, search/select the source, choose the destination channel and configure options. Save opens the panel list; existing panels can be opened, enabled/disabled or deleted. Each panel has independent settings. Disabling a panel stops future delivery; deleting a panel does not remove old Discord notifications.</div><div class="line"></div><div class="line">| Feed | Slow | Fast | Options |</div><div class="line">|---|---|---|---|</div><div class="line">| YouTube | 8 hours | 15 minutes | Videos, Shorts, live; notification editor, roles |</div><div class="line">| Reddit | 60 minutes | 2 minutes | Keywords, minimum score and age, NSFW/spoiler filters, message editor, roles |</div><div class="line">| Twitch | 60 minutes | 2 minutes | Message/embeds, roles, refresh, stream-end action, crosspost, requirements |</div><div class="line">| Artist | 60 minutes | 10 minutes | Spotify, Apple Music, SoundCloud or Deezer; channel, roles, local timing |</div><div class="line"></div><div class="line">New feeds establish a baseline to avoid posting old catalog entries. Check frequencies are targets; outages, rate limiting and restarts may delay delivery. Reddit positive score waits at least 15 minutes; minimum age accepts minutes up to 7 days. NSFW posts can only go to age-restricted Discord channels. Twitch can update an existing live notification every five minutes when enabled; end action can leave, mark ended or delete it. At most ten requirements are supported. Release timing uses an IANA zone (such as Asia/Kolkata) and local 24-hour time; the source&#x27;s published date must be available.</div><div class="line"></div><h2>LoveCalc</h2><div class="line"></div><div class="line">Results can be stable forever or change daily, weekly or monthly (UTC). Enable optional Random, Change User and Propose controls. Proposal is a consent-based existing Nexus relationship request, not an automatic relationship. Pick a gallery theme or a supported background image/library reference, and use the preview. Stats count completed calculations, include average score and latest time. Scores are fictional.</div><div class="line"></div><h2>Moderation and logging</h2><div class="line"></div><div class="line">Use moderation settings for authorized staff, sanctions, reasons and warning thresholds. Logging routes categories and individual events to channels, with a remove control to switch off an event. Configure available bot/webhook delivery, exceptions and moderation logging. Event records expire after one day. Existing Discord log messages and separate moderation cases are not erased by that expiry.</div><div class="line"></div><h2>Invite Tracker</h2><div class="line"></div><div class="line">Configure independent join/leave messages and their source-specific types, counting rules and exclusions, invite create/delete log routing, growth analytics and leaderboard. Normal joins mention the joining member and use the inviter name; normal leaves use the departing username and mention the inviter. Attribution is not always possible, especially when invites are unavailable or multiple invites change at once. Fake and left totals depend on configured counting rules.</div><div class="line"></div><h2>Honeypot</h2><div class="line"></div><div class="line">Reserve an ordinary text channel for this feature; never choose a normal chat. Ensure members can see and post there, and Nexus can view, send, read history, and pin its warning. Use a different staff log channel. Edit the warning, select an action and exemptions, publish, then confirm the live readiness checklist. Select alert-only for initial review. No single-trap punishment is attempted when the deployment is stale, the warning cannot be fetched or is no longer pinned, or the channel fails readiness checks. A retry repairs/redeploys the saved warning. Activity shows recorded accounts, last catch and recent incidents. Discord permissions and role hierarchy still apply.</div><div class="line"></div><h2>Security</h2><div class="line"></div><div class="line">General contains the shared quarantine/main human/main bot/moderator roles and owner-managed security permits. Join Gate applies configured filters and actions; review-required users should not get main roles until approved and verification, if required, is complete. Verification uses Nexus DM flow where possible. Raid protection watches joins and young-account ratio and may activate configured responses. Antinuke limits destructive bursts and protects configured roles when permitted. Lockdown changes roles/channel overwrites and join actions; review saved states before restoring. Backups require suitable Discord permissions and cannot recreate every original ID or external integration.</div><div class="line"></div><div class="line">The server dashboard uses existing Nexus permissions and authorization checks. Keep configuration scopes narrow. Nexus is not a substitute for platform-native safeguards or human moderation.</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="How Nexus modules work and how to configure them">
+ <meta name="theme-color" content="#0b1019">
+ <title>Feature &amp; configuration guide | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html" aria-current="page">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html" aria-current="page">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Feature &amp; configuration guide</span></div>
+   <header class="doc-heading"><h1>Configuration guide</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#section-and-subsection-navigation">Section and subsection
+navigation</a></li><li><a href="#social-panels">Social panels</a></li><li><a href="#lovecalc">LoveCalc</a></li><li><a href="#moderation-and-logging">Moderation and logging</a></li><li><a href="#invite-tracker">Invite Tracker</a></li><li><a href="#honeypot">Honeypot</a></li><li><a href="#security">Security</a></li></ul></details>
+   <article><h2 id="section-and-subsection-navigation">Section and subsection
+navigation</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Section landing page</th>
+<th>Open a card</th>
+<th>Compact subsections</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Announcements</td>
+<td>Join, Leave, Ban, Boost, Role reward</td>
+<td>Welcome settings / DM message (Join)</td>
+</tr>
+<tr class="even">
+<td>Invite Tracker</td>
+<td>Messages, Invite tracking, Analytics, Leaderboard</td>
+<td>Join / Leave messages (Messages)</td>
+</tr>
+<tr class="odd">
+<td>AutoMod</td>
+<td>General, Filters, Discord AutoMod, Whitelist</td>
+<td>Filter and whitelist groups</td>
+</tr>
+<tr class="even">
+<td>Leveling</td>
+<td>Level settings, Reward roles, Rank card</td>
+<td>Settings within each workspace</td>
+</tr>
+<tr class="odd">
+<td>Anti-Nuke</td>
+<td>Direct settings workspace</td>
+<td>General / Filters</td>
+</tr>
+<tr class="even">
+<td>Lockdown</td>
+<td>Direct settings workspace</td>
+<td>Manage / Settings</td>
+</tr>
+<tr class="odd">
+<td>Honeypot</td>
+<td>Direct settings workspace</td>
+<td>Trap setup / Response / Activity</td>
+</tr>
+</tbody>
+</table>
+</div><p>The sidebar opens the family directory or first authorized workspace.
+Section cards open dedicated settings views; compact subsection cards
+only change the selected editor. Local navigation supports browser
+back/reload. Settings, Dashboard Access and Economy editors load
+independently. Save before leaving a separate editor. Invite Tracker
+keeps its draft across local sections.</p>
+<h2 id="social-panels">Social panels</h2>
+<p>Open Social → a provider. Create a panel, search/select the source,
+choose the destination channel and configure options. Save opens the
+panel list; existing panels can be opened, enabled/disabled or deleted.
+Each panel has independent settings. Disabling a panel stops future
+delivery; deleting a panel does not remove old Discord
+notifications.</p>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Feed</th>
+<th>Slow</th>
+<th>Fast</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>YouTube</td>
+<td>8 hours</td>
+<td>15 minutes</td>
+<td>Videos, Shorts, live; notification editor, roles</td>
+</tr>
+<tr class="even">
+<td>Reddit</td>
+<td>60 minutes</td>
+<td>2 minutes</td>
+<td>Keywords, minimum score and age, NSFW/spoiler filters, message
+editor, roles</td>
+</tr>
+<tr class="odd">
+<td>Twitch</td>
+<td>60 minutes</td>
+<td>2 minutes</td>
+<td>Message/embeds, roles, refresh, stream-end action, crosspost,
+requirements</td>
+</tr>
+<tr class="even">
+<td>Artist</td>
+<td>60 minutes</td>
+<td>10 minutes</td>
+<td>Spotify, Apple Music, SoundCloud or Deezer; channel, roles, local
+timing</td>
+</tr>
+</tbody>
+</table>
+</div><p>New feeds establish a baseline to avoid posting old catalog entries.
+Check frequencies are targets; outages, rate limiting and restarts may
+delay delivery. Reddit positive score waits at least 15 minutes; minimum
+age accepts minutes up to 7 days. NSFW posts can only go to
+age-restricted Discord channels. Twitch can update an existing live
+notification every five minutes when enabled; end action can leave, mark
+ended or delete it. At most ten requirements are supported. Release
+timing uses an IANA zone (such as Asia/Kolkata) and local 24-hour time;
+the source's published date must be available.</p>
+<h2 id="lovecalc">LoveCalc</h2>
+<p>Results can be stable forever or change daily, weekly or monthly
+(UTC). Enable optional Random, Change User and Propose controls.
+Proposal is a consent-based existing Nexus relationship request, not an
+automatic relationship. Pick a gallery theme or a supported background
+image/library reference, and use the preview. Stats count completed
+calculations, include average score and latest time. Scores are
+fictional.</p>
+<h2 id="moderation-and-logging">Moderation and logging</h2>
+<p>Use moderation settings for authorized staff, sanctions, reasons and
+warning thresholds. Logging routes categories and individual events to
+channels, with a remove control to switch off an event. Configure
+available bot/webhook delivery, exceptions and moderation logging. Event
+records expire after one day. Existing Discord log messages and separate
+moderation cases are not erased by that expiry.</p>
+<h2 id="invite-tracker">Invite Tracker</h2>
+<p>Configure independent join/leave messages and their source-specific
+types, counting rules and exclusions, invite create/delete log routing,
+growth analytics and leaderboard. Normal joins mention the joining
+member and use the inviter name; normal leaves use the departing
+username and mention the inviter. Attribution is not always possible,
+especially when invites are unavailable or multiple invites change at
+once. Fake and left totals depend on configured counting rules.</p>
+<h2 id="honeypot">Honeypot</h2>
+<p>Reserve an ordinary text channel for this feature; never choose a
+normal chat. Ensure members can see and post there, and Nexus can view,
+send, read history, and pin its warning. Use a different staff log
+channel. Edit the warning, select an action and exemptions, publish,
+then confirm the live readiness checklist. Select alert-only for initial
+review. No single-trap punishment is attempted when the deployment is
+stale, the warning cannot be fetched or is no longer pinned, or the
+channel fails readiness checks. A retry repairs/redeploys the saved
+warning. Activity shows recorded accounts, last catch and recent
+incidents. Discord permissions and role hierarchy still apply.</p>
+<h2 id="security">Security</h2>
+<p>General contains the shared quarantine/main human/main bot/moderator
+roles and owner-managed security permits. Join Gate applies configured
+filters and actions; review-required users should not get main roles
+until approved and verification, if required, is complete. Verification
+uses Nexus DM flow where possible. Raid protection watches joins and
+young-account ratio and may activate configured responses. Antinuke
+limits destructive bursts and protects configured roles when permitted.
+Lockdown changes roles/channel overwrites and join actions; review saved
+states before restoring. Backups require suitable Discord permissions
+and cannot recreate every original ID or external integration.</p>
+<p>The server dashboard uses existing Nexus permissions and
+authorization checks. Keep configuration scopes narrow. Nexus is not a
+substitute for platform-native safeguards or human moderation.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

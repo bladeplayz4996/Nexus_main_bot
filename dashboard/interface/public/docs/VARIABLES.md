@@ -1,5 +1,8 @@
 # Message variables
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 Use curly-brace tokens in supported Nexus message editors. Values depend on the event and template context; unavailable tokens may be empty. Role pings for social feeds require selected roles and the ping.roles token.
 
 ## Standard variables

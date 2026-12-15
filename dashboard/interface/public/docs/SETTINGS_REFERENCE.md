@@ -1,5 +1,8 @@
 # Configuration keys
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 Generated from the actual configuration registry. Defaults and field types are defined in bot/global_addons/config_registry.js.
 
 ## settings

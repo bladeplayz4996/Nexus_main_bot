@@ -1,1 +1,184 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PRIVACY · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Nexus Privacy Policy</h1><div class="line"></div><div class="line">**Release draft — 14 December 2026.** The hosting operator is responsible for identifying itself, providing a privacy contact, and reviewing this policy against its actual deployment and applicable law before publication.</div><div class="line"></div><h2>Information processed</h2><div class="line"></div><div class="line">When authorized through Discord, Nexus may process server, channel, role and account identifiers; names, avatars and guild permissions; dashboard OAuth state/session data; configuration; messages and metadata required by enabled functions; moderation and security cases; invite events and counts; leveling, economy, tickets and community activity; templates and uploaded images. LoveCalc stores aggregate calculation count, total score and latest calculation time per server; its interactive controls use short-lived process memory.</div><div class="line"></div><div class="line">Access to messages depends on Discord gateway intents, channel permissions, feature configuration and availability. Do not use Nexus to collect data beyond what your server needs. Users should avoid supplying sensitive information in commands and forms.</div><div class="line"></div><h2>Purposes and sharing</h2><div class="line"></div><div class="line">Nexus processes data to provide requested server functions, protect communities, authenticate dashboard users, deliver notifications, and diagnose operational failures. The database and hosting provider store information under the operator&#x27;s control. Discord and selected social providers receive requests necessary for their integrations; translation text may be sent to the configured translation provider. Provider terms and privacy policies apply separately. API credentials belong on the server, never in the dashboard.</div><div class="line"></div><h2>Retention</h2><div class="line"></div><div class="line">- General event logging and the local message-log cache use a fixed one-day expiry; cleanup jobs may run after expiry. Discord messages already delivered to configured log channels are separate Discord records and are not automatically deleted by database expiry.</div><div class="line">- Invite analytics, moderation cases, configuration, economy and leveling are separate feature data and are retained according to their own storage logic; they are not erased by the general logging expiry.</div><div class="line">- Security incident history, expiring sessions, and dashboard audit records use their respective cleanup policies. Dashboard audit retention is separate from event-log retention.</div><div class="line">- Backups and exports may contain data that was retained when they were created. The operator must manage their retention and access separately.</div><div class="line"></div><h2>Choices and requests</h2><div class="line"></div><div class="line">Manage the bot&#x27;s permissions, disable modules, configure exclusions, and remove the bot to stop ongoing access. Where available, built-in data export/deletion controls can assist requests. Contact the configured support server to request access, correction or deletion; the operator must verify identity and handle requests in accordance with applicable requirements. Deletion may be limited by legitimate security, legal, or backup obligations.</div><div class="line"></div><h2>Security and children</h2><div class="line"></div><div class="line">The operator should protect credentials, restrict database and dashboard access, encrypt transport, and rotate compromised secrets. Nexus is intended for eligible Discord users and does not intentionally target children below Discord&#x27;s minimum age. Contact the operator if you believe data was collected improperly.</div><div class="line"></div><div class="line">See [Security](SECURITY.md) and [Terms](TERMS.md).</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="How Nexus processes and retains information">
+ <meta name="theme-color" content="#0b1019">
+ <title>Privacy Policy | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html" aria-current="page">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html" aria-current="page">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Privacy Policy</span></div>
+   <header class="doc-heading"><h1>Privacy Policy</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#1-information-we-process">1. Information we process</a></li><li><a href="#2-how-information-is-used">2. How information is used</a></li><li><a href="#3-sharing-and-connected-services">3. Sharing and connected
+services</a></li><li><a href="#4-retention">4. Retention</a></li><li><a href="#5-your-choices-and-data-requests">5. Your choices and data
+requests</a></li><li><a href="#6-dashboard-cookies-and-security">6. Dashboard cookies and
+security</a></li><li><a href="#7-eligibility-and-changes">7. Eligibility and changes</a></li></ul></details>
+   <article><p>This policy explains the information Nexus may process when you
+interact with its Discord application, sign in to its dashboard or
+participate in a server that has enabled Nexus features.</p>
+<h2 id="1-information-we-process">1. Information we process</h2>
+<p>The categories below depend on the modules a server enables, the
+permissions granted to Nexus and the information made available by
+Discord.</p>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Examples and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Discord account and server information</td>
+<td>User, server, channel and role identifiers; usernames, avatars and
+permissions used to identify accounts, manage settings and enforce
+access controls</td>
+</tr>
+<tr class="even">
+<td>Dashboard session information</td>
+<td>Discord OAuth authorization, server membership, session identifiers
+and security tokens required to sign in and protect dashboard
+requests</td>
+</tr>
+<tr class="odd">
+<td>Server configuration</td>
+<td>Module settings, permission rules, message templates, images, role
+panels and integration configuration</td>
+</tr>
+<tr class="even">
+<td>Community and moderation activity</td>
+<td>Commands, message content or metadata needed by enabled features,
+moderation records, security events, invitations, tickets and engagement
+statistics</td>
+</tr>
+<tr class="odd">
+<td>Feature records</td>
+<td>Level and economy records, reminders, notification subscriptions and
+other state required for the selected features</td>
+</tr>
+<tr class="even">
+<td>Operational records</td>
+<td>Request and error information used to maintain service reliability,
+account security and troubleshoot problems</td>
+</tr>
+</tbody>
+</table>
+</div><p>LoveCalc records aggregate calculation statistics per server and uses
+short-lived interaction state for its controls. Its generated scores are
+entertainment, not factual relationship assessments.</p>
+<h2 id="2-how-information-is-used">2. How information is used</h2>
+<p>Nexus uses information to authenticate dashboard users, apply server
+configuration, deliver commands and notifications, operate community
+features, protect servers, maintain moderation records and resolve
+technical issues.</p>
+<p>Message access depends on Discord intents, channel permissions and
+feature settings. Server administrators should enable only features and
+permissions necessary for their community. Avoid submitting passwords,
+financial details or other sensitive information in commands, messages
+or forms.</p>
+<h2 id="3-sharing-and-connected-services">3. Sharing and connected
+services</h2>
+<p>Information may be processed by the hosting and database services
+that support Nexus. Discord receives requests needed to perform
+commands, notifications and authorized actions. If a server enables
+social notifications or other third-party integrations, Nexus sends the
+requests required to retrieve and deliver that service's information.
+Translation text may be processed by the configured translation
+provider.</p>
+<p>User-directed features may post information in the Discord channels
+selected by a server administrator. Channel visibility and Discord's own
+retention practices apply to those messages. Disclosures may also be
+required by applicable law. Connected services have their own privacy
+policies.</p>
+<h2 id="4-retention">4. Retention</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Information</th>
+<th>Retention</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>General event-log data and local message-log snapshots</td>
+<td>Fixed one-day expiry. Cleanup may complete after the expiry
+interval.</td>
+</tr>
+<tr class="even">
+<td>Discord messages already sent to log channels</td>
+<td>Separate Discord records; not automatically removed by Nexus's
+internal log expiry.</td>
+</tr>
+<tr class="odd">
+<td>Configuration, moderation cases, invite analytics, economy and
+leveling</td>
+<td>Retained under their respective feature storage logic while needed
+for the feature, subject to applicable deletion requirements.</td>
+</tr>
+<tr class="even">
+<td>Sessions, security incident history and dashboard audit records</td>
+<td>Managed through their applicable expiration and cleanup
+policies.</td>
+</tr>
+<tr class="odd">
+<td>Backups and exports</td>
+<td>May contain existing records; managed separately from routine log
+expiry.</td>
+</tr>
+</tbody>
+</table>
+</div><p>The one-day expiry is not a guarantee that all Nexus-related
+information disappears after 24 hours.</p>
+<h2 id="5-your-choices-and-data-requests">5. Your choices and data
+requests</h2>
+<p>You can manage your Discord authorization, remove Nexus from a server
+if authorized or ask server administrators to change their
+configuration. Removing Nexus prevents future access to that server but
+does not immediately erase every existing record.</p>
+<p>To request access, correction or deletion of information associated
+with your Discord account, email <a href="mailto:ntgyt4996@gmail.com"><span>ntgyt4996@gmail.com</span></a>.
+Include your Discord user ID, the request type and any relevant server
+ID. Do not include passwords, tokens or private messages. Identity and
+request scope may need to be verified.</p>
+<p>Requests are handled in accordance with applicable requirements and
+Discord's developer terms. Data no longer needed for permitted
+functionality is subject to deletion; information required by applicable
+law may need to be retained. Records previously delivered into Discord
+may also require action by the relevant server administrator or
+Discord.</p>
+<h2 id="6-dashboard-cookies-and-security">6. Dashboard cookies and
+security</h2>
+<p>The dashboard uses authorization-flow and session cookies to support
+Discord sign-in and maintain authenticated access. Nexus applies access
+controls and permission checks to its dashboard and server actions. No
+service can guarantee absolute security; report suspected unauthorized
+access to the privacy contact.</p>
+<h2 id="7-eligibility-and-changes">7. Eligibility and changes</h2>
+<p>Nexus is intended for people eligible to use Discord and is not
+designed to collect information from children below the applicable
+minimum age. Contact the privacy address if you believe information has
+been collected improperly.</p>
+<p>The policy may be updated to reflect changes in functionality,
+service practices or applicable requirements. The current policy is
+available directly from the Nexus dashboard.</p>
+<p>Related documents: <a href="/docs/TERMS.html">Terms of Service</a> ·
+<a href="/docs/SECURITY.html">Security Policy</a> · <a href="/docs/README.html">Documentation</a>.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

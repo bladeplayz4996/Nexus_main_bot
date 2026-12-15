@@ -1,5 +1,8 @@
 # Changelog
 
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
+
 ## V17.1.0 — 14 December 2026
 
 - Corrected the distinction between section directories and compact settings subsections, with direct links and back navigation.

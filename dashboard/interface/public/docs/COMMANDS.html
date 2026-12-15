@@ -1,1 +1,1638 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>COMMANDS · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Discord command reference</h1><div class="line"></div><div class="line">Generated from the V17 command manifest. Availability depends on enabled modules, permissions, and the Discord-side registered command tree. Required options are marked with an asterisk.</div><div class="line"></div><div class="line"></div><h2>Moderation</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/softban` | Clean up a member&#x27;s recent messages with a ban and immediate unban. | `user*`, `reason*` |</div><div class="line">| `/kick` | Kick a member and log the reason. | `user*`, `reason*` |</div><div class="line">| `/unban` | Give a banned member another chance using their user ID. | `user_id*`, `reason*` |</div><div class="line">| `/case` | Look up a moderation case by number. | `case_id*` |</div><div class="line">| `/slowmode` | Give this chat a little breathing room. | `seconds*` |</div><div class="line">| `/unlock` | Reopen a channel locked by Nexus. | `reason*` |</div><div class="line">| `/ban add` | Ban a member and log why. | `user*`, `reason*` |</div><div class="line">| `/ban list` | See who&#x27;s banned from this server. |  |</div><div class="line">| `/ban check` | Look up a ban, its reason and who issued it. | `user_id*` |</div><div class="line">| `/warn add` | Give a member a warning. | `user*`, `reason*`, `points`, `preset` |</div><div class="line">| `/warn list` | Check a member&#x27;s active warnings. | `user*` |</div><div class="line">| `/warn clear` | Clear all active warnings for a member. | `user*`, `reason*` |</div><div class="line">| `/warn remove` | Remove one warning by case number. | `case_id*` |</div><div class="line">| `/lock channel` | Stop members from chatting in this channel. | `reason*` |</div><div class="line">| `/lock list` | See the channels Nexus has locked. |  |</div><div class="line">| `/purne type` | Delete recent bot or human messages. | `type*`, `count`, `reason` |</div><div class="line">| `/purne user` | Clear recent messages from a member or this channel. | `count`, `user`, `reason` |</div><div class="line">| `/note add` | Leave a private note for the mod team. | `user*`, `reason*` |</div><div class="line">| `/note list` | Read a member&#x27;s private staff notes. | `user*` |</div><div class="line">| `/note remove` | Remove a staff note by case number. | `case_id*` |</div><div class="line">| `/reason` | Update a case reason and optionally attach private image evidence | `case_id*`, `reason*`, `evidence` |</div><div class="line">| `/timeout add` | Give a member a temporary time-out. | `user*`, `seconds*`, `reason*` |</div><div class="line">| `/timeout mute` | Temporarily stop a member from interacting. | `user*`, `seconds*`, `reason*` |</div><div class="line">| `/timeout unmute` | Let a timed-out member chat again. | `user*`, `reason*` |</div><div class="line">| `/timeout untimeout` | End a member&#x27;s timeout early. | `user*`, `reason*` |</div><div class="line">| `/manage amend` | Append a case amendment | `case*`, `note*` |</div><div class="line">| `/manage evidence` | Attach private case evidence | `case*`, `file*` |</div><div class="line">| `/manage materials` | List case material references | `case*` |</div><div class="line">| `/manage lockdown` | Owner: lock selected emergency channels |  |</div><div class="line">| `/manage unlockdown` | Owner: restore emergency channels |  |</div><div class="line">| `/manage tempban` | Ban a member for a defined time | `user*`, `minutes*`, `reason*` |</div><div class="line">| `/manage note` | Record a confidential staff note | `user*`, `reason*` |</div><div class="line">| `/manage history` | Read a member case history | `user*` |</div><div class="line">| `/manage nickname` | Set a member nickname | `user*`, `name*` |</div><div class="line">| `/manage purge` | Purge by filter | `count*`, `filter*`, `user` |</div><div class="line"></div><h2>Economy</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/balance` | Check how many coins you or someone else has. | `user` |</div><div class="line">| `/work` | Clock in, do some work and earn coins. |  |</div><div class="line">| `/daily` | Grab your daily coins. Come back tomorrow for more! |  |</div><div class="line">| `/weekly` | It&#x27;s payday! Collect your weekly coins. |  |</div><div class="line">| `/monthly` | Collect your big monthly payday. |  |</div><div class="line">| `/give` | Send some coins to a friend. | `user*`, `amount*` |</div><div class="line">| `/shop` | Go shopping for items, perks and roles. | `item` |</div><div class="line">| `/inventory` | See all the stuff you&#x27;ve collected. |  |</div><div class="line">| `/crime` | Try a fictional heist. Success pays; failure can cost you. |  |</div><div class="line">| `/steal` | Try your luck stealing coins from the imaginary vault. |  |</div><div class="line">| `/beg` | Ask a fictional stranger for spare change. |  |</div><div class="line">| `/dig` | Grab a shovel and see what you dig up. |  |</div><div class="line">| `/streak` | See how long you&#x27;ve kept your reward streak going. |  |</div><div class="line">| `/bet dice` | Roll the dice and see if your coin wager pays off. | `stake*` |</div><div class="line">| `/bet slots` | Spin the slots with virtual coins. | `stake*` |</div><div class="line">| `/bet free-slots` | Spin for fun without risking any coins. |  |</div><div class="line">| `/blackjack` | Try to beat the dealer without going over 21. | `stake*` |</div><div class="line">| `/snakeeyes` | Bet virtual coins on rolling a pair of ones. | `stake*` |</div><div class="line">| `/cups` | Find the prize hiding under a cup. | `stake*`, `cup*` |</div><div class="line">| `/item buy` | Pick up something from the server shop. | `item*`, `amount` |</div><div class="line">| `/item refund` | See what you can get back for an eligible item. | `item*`, `amount` |</div><div class="line">| `/item use` | Use something from your inventory. | `item*` |</div><div class="line">| `/item info` | Take a closer look at a shop item. | `item*` |</div><div class="line">| `/bank deposit` | Stash your wallet coins in the bank. | `amount*` |</div><div class="line">| `/bank withdraw` | Take some savings out of your bank. | `amount*` |</div><div class="line">| `/bank richlist` | See who&#x27;s sitting on the biggest fortune. |  |</div><div class="line">| `/coin credit` | Add Nexus Coins to a member balance | `user*`, `amount*` |</div><div class="line">| `/coin debit` | Remove Nexus Coins from a member balance | `user*`, `amount*` |</div><div class="line"></div><h2>Leveling</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/rank` | Check out your rank card or someone else&#x27;s. | `user` |</div><div class="line">| `/leaderboard` | View overall, weekly or monthly server XP rankings | `period` |</div><div class="line">| `/add` | Owner only: add or remove experience or levels | `user*`, `type*`, `adjust*`, `amount*` |</div><div class="line"></div><h2>Games</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/8ball` | Ask the magic ball a question. It might know the answer. | `question*` |</div><div class="line">| `/td` | Truth or dare? Pick your challenge. |  |</div><div class="line">| `/trivia` | Think you know your stuff? Take a trivia question. | `answer` |</div><div class="line">| `/wordguess` | Use the clue to figure out the hidden word. | `guess` |</div><div class="line">| `/riddle` | Put your brain to work on a riddle. |  |</div><div class="line">| `/hangman` | Guess the word before you run out of chances. |  |</div><div class="line">| `/arcade` | Take a break and play an arcade game. | `game*` |</div><div class="line">| `/game tictactoe` | Challenge a friend to three in a row. | `user*` |</div><div class="line">| `/game rps` | Rock, paper or scissors? Make your move. | `choice`, `user` |</div><div class="line">| `/game connect4` | Challenge a friend to connect four. | `user*` |</div><div class="line">| `/game puzzle` | Give your brain a solo puzzle to solve. | `game*` |</div><div class="line">| `/game guess` | Identify an anime character from a blurred image. | `user` |</div><div class="line">| `/game album` | Identify an album from its title clue or cover when available. | `user` |</div><div class="line">| `/game wordle` | Find the daily five-letter character name. |  |</div><div class="line">| `/game onepiece-quiz` | Test your knowledge of the series. | `user` |</div><div class="line">| `/game bombparty` | Find a valid word containing the displayed syllable. | `user` |</div><div class="line">| `/game spellrace` | Type the displayed word before your opponent. | `user` |</div><div class="line">| `/game hangman` | Reveal a hidden word before running out of attempts. | `user` |</div><div class="line">| `/game minesweeper` | Reveal safe tiles and avoid hidden mines. |  |</div><div class="line">| `/game bingo` | Complete a line on a randomly generated number board. | `user` |</div><div class="line">| `/game elimination` | A fictional random elimination round with no weapons or stakes. | `user*` |</div><div class="line">| `/game score` | View game scores and rankings | `game*` |</div><div class="line"></div><h2>Fun</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/joke` | Need a laugh? Get a joke or pick a topic. | `category` |</div><div class="line">| `/roast` | Playfully roast a friend who opted in. | `user` |</div><div class="line">| `/compliment` | Make someone&#x27;s day with a nice compliment. | `user` |</div><div class="line">| `/coinflip play` | Heads or tails? Leave it up to a coin. |  |</div><div class="line">| `/coinflip bid` | Pick heads or tails and wager virtual coins. | `stake*`, `side*` |</div><div class="line">| `/meme random` | Grab a random meme or choose a topic. | `type`, `category` |</div><div class="line">| `/meme external` | Find a meme from an external community source. | `category` |</div><div class="line">| `/meme meirl` | Find a meme that hits a little too close to home. |  |</div><div class="line">| `/meme casual` | Get a laid-back community meme. |  |</div><div class="line">| `/colour show` | Discover a random color and its values. |  |</div><div class="line">| `/colour palette` | Find a little color inspiration. |  |</div><div class="line">| `/colour role pick` | Choose an available color role | `color` |</div><div class="line">| `/colour role list` | List available color roles |  |</div><div class="line">| `/colour role remove` | Remove your Nexus color role |  |</div><div class="line">| `/colour attack` | Think fast! Identify the color on screen. |  |</div><div class="line">| `/dice` | Roll a die with as many sides as you choose. | `sides` |</div><div class="line">| `/xkcd` | Read a random comic from xkcd. |  |</div><div class="line">| `/text emoji` | Add a playful emoji to every word. | `text*` |</div><div class="line">| `/text lenguage` | Say it in another language. | `query*`, `language*` |</div><div class="line">| `/text symbol` | Turn ordinary letters into full-width symbols. | `text*` |</div><div class="line">| `/text style` | Flip, reverse or space out your words. | `text*`, `style*` |</div><div class="line">| `/text cowsay` | Let a cow do the talking for you. | `text*` |</div><div class="line">| `/auto selfroast add` | Sign yourself up for an hourly roast. |  |</div><div class="line">| `/auto selfroast remove` | Stop your hourly roasts. |  |</div><div class="line">| `/auto selfroast view` | View your hourly roast preference |  |</div><div class="line">| `/auto roast on` | Enable a personal keyword or mention roast trigger. | `name*`, `word*`, `match` |</div><div class="line">| `/auto roast off` | Remove one of your roast triggers. | `name*` |</div><div class="line">| `/auto roast list` | View your active roast triggers. | `page` |</div><div class="line">| `/auto wlcm on` | Turn on casual welcomes in a channel. | `channel*`, `type*`, `gif` |</div><div class="line">| `/auto wlcm off` | Turn off casual welcomes. |  |</div><div class="line">| `/auto wlcm config` | Check your server&#x27;s casual welcome settings privately. |  |</div><div class="line">| `/fun content` | Get a fact, pun, quote, question or conversation starter. | `kind*` |</div><div class="line">| `/fun mixname` | Mash two names together and see what you get. | `first*`, `second*` |</div><div class="line">| `/fun rate` | Get a just-for-fun rating for something. | `subject*` |</div><div class="line">| `/fun ship` | See how compatible two people are, just for fun. | `user*` |</div><div class="line">| `/fun kill` | Create a fictional arcade defeat scene. | `user` |</div><div class="line">| `/fun praise` | Show someone a little appreciation. | `user` |</div><div class="line">| `/fun quote` | Find a thought to brighten your day. |  |</div><div class="line">| `/fun lovecalc` | Calculate a fictional love score, just for laughs. | `user*` |</div><div class="line">| `/fun pickteam` | Shuffle your group into two teams. | `names*` |</div><div class="line">| `/fun wanted` | Make a fictional wanted poster for a friend. | `user` |</div><div class="line">| `/fun choose` | Randomly choose from comma-separated options | `options*` |</div><div class="line">| `/complaint` | Share a lighthearted complaint with an opted-in member | `user` |</div><div class="line"></div><h2>Utilities</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/ping` | Pong! See how quickly Nexus is responding. |  |</div><div class="line">| `/banner` | Take a look at a member&#x27;s profile banner. | `user` |</div><div class="line">| `/help` | Not sure where to start? Find a command here. | `command` |</div><div class="line">| `/afk set` | Tell everyone you&#x27;re away for a bit. | `reason` |</div><div class="line">| `/afk remove` | Clear your away status when you get back. |  |</div><div class="line">| `/afk toggle` | Switch your away status on or off. |  |</div><div class="line">| `/afk list` | See who&#x27;s away right now. |  |</div><div class="line">| `/birthday set` | Tell Nexus your birthday without sharing your birth year. | `month*`, `day*` |</div><div class="line">| `/birthday remove` | Remove your saved birthday. |  |</div><div class="line">| `/birthday show` | Check the birthday you&#x27;ve saved. |  |</div><div class="line">| `/faction join` | Join a faction that&#x27;s available in this server. | `name*` |</div><div class="line">| `/faction leave` | Leave your current faction. | `name*` |</div><div class="line">| `/faction list` | See all available factions. |  |</div><div class="line">| `/giveaway start` | Start a giveaway for your server. | `prize*`, `minutes*`, `winners*` |</div><div class="line">| `/giveaway end` | End a giveaway and choose its winners. | `id*` |</div><div class="line">| `/giveaway reroll` | Pick new winners for a finished giveaway. | `id*` |</div><div class="line">| `/giveaway delete` | Cancel an active giveaway. | `id*` |</div><div class="line">| `/remindme add` | Ask Nexus to DM you a reminder later. | `minutes*`, `message*` |</div><div class="line">| `/remindme list` | See your upcoming reminders. |  |</div><div class="line">| `/maths` | Let Nexus do the math for you. | `expression*` |</div><div class="line">| `/define` | Find out what an English word means. | `query*` |</div><div class="line">| `/translate now` | Translate a word, phrase or message to a selected language. | `word*`, `language*` |</div><div class="line">| `/translate setting` | Choose your preferred language for mention-reply translation. |  |</div><div class="line">| `/search anime` | Find an anime by its name. | `query*` |</div><div class="line">| `/search movie` | Find a movie by its title. | `query*` |</div><div class="line">| `/search app` | Look up an app by name. | `query*` |</div><div class="line">| `/search song` | Find a song by its title. | `query*` |</div><div class="line">| `/tempvc lock` | Lock the voice room you own. |  |</div><div class="line">| `/tempvc unlock` | Open your voice room to others again. |  |</div><div class="line">| `/tempvc add` | Let a member into your voice room. | `user*` |</div><div class="line">| `/ticket add` | Invite a member into this support ticket. | `user*` |</div><div class="line">| `/ticket delete` | Close and delete this ticket after confirmation. | `confirm*` |</div><div class="line">| `/starboard` | Browse the server&#x27;s highlighted messages you can see. |  |</div><div class="line">| `/lookup weather` | Look up weather | `query*` |</div><div class="line">| `/lookup dictionary` | Look up dictionary | `query*` |</div><div class="line">| `/lookup github` | Look up github | `query*` |</div><div class="line">| `/lookup steam` | Look up steam | `query*` |</div><div class="line">| `/lookup timezone` | Look up timezone | `query*` |</div><div class="line"></div><h2>Platform</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/server status` | Check whether Nexus is ready and responding. |  |</div><div class="line">| `/server setup` | Open the Nexus dashboard for this server. |  |</div><div class="line">| `/server rescue-issue` | Create a one-time owner rescue key. |  |</div><div class="line">| `/server rescue-use` | Redeem your rescue key in this channel. | `key*` |</div><div class="line">| `/server appeal` | Appeal a moderation case against you. | `case_id*`, `reason*` |</div><div class="line">| `/server report` | Send a private report to the mod team. | `target*`, `reason*` |</div><div class="line">| `/tools timestamp` | Convert unix seconds to Discord timestamp | `seconds*` |</div><div class="line">| `/tools convert` | Convert common units | `value*`, `unit*` |</div><div class="line">| `/bookmark save` | Save a message link for later. | `link*` |</div><div class="line">| `/bookmark list` | See the messages you&#x27;ve bookmarked. |  |</div><div class="line">| `/bookmark remove` | Remove a bookmark you no longer need. | `id*` |</div><div class="line"></div><h2>Messaging</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/trigger add` | Set up a response to a word, phrase or mention. | `name*`, `response*`, `word`, `mention`, `match`, `channel`, `cooldown` |</div><div class="line">| `/trigger view` | See your server&#x27;s triggers or inspect one. | `name`, `page` |</div><div class="line">| `/trigger remove` | Delete a trigger by its name. | `name*` |</div><div class="line"></div><h2>Community</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/form` | Open an available application form | `choose*` |</div><div class="line">| `/poll` | Create a poll with 2 to 10 choices and an optional image | `question*`, `option1*`, `option2*`, `option3`, `option4`, `option5`, `option6`, `option7`, `option8`, `option9`, `option10`, `image` |</div><div class="line">| `/suggest give` | Submit a community suggestion | `idea*` |</div><div class="line">| `/suggest view` | Staff: view submitted suggestions |  |</div><div class="line">| `/backup` | Owner only: privately snapshot roles, channels and permission overwrites |  |</div><div class="line">| `/count status` | View counting progress |  |</div><div class="line">| `/count reset` | Reset counting progress |  |</div><div class="line">| `/voice limit` | Set member limit | `limit*` |</div><div class="line">| `/voice lock` | Lock the room for new members temporarily | `period` |</div><div class="line">| `/voice unlock` | Restore original voice access |  |</div><div class="line">| `/voice transfer` | Move a member to another voice channel | `user*`, `channel*` |</div><div class="line"></div><h2>Manager</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/role add` | Assign one or more roles to a member. | `user*`, `role*`, `role2`, `role3`, `role4`, `role5` |</div><div class="line">| `/role remove` | Remove one or more roles from a member. | `user*`, `role*`, `role2`, `role3`, `role4`, `role5` |</div><div class="line">| `/role temporary single` | Assign the configured temporary role | `user*`, `reason*` |</div><div class="line">| `/role temporary mass` | Grant a temporary role to selected members | `members*`, `role*`, `minutes*` |</div><div class="line">| `/role temporary view` | View pending temporary roles |  |</div><div class="line">| `/role mass add` | Assign a role for selected or all members | `role*`, `scope*`, `members`, `confirm` |</div><div class="line">| `/role mass remove` | Remove a role for selected or all members | `role*`, `scope*`, `members`, `confirm` |</div><div class="line">| `/setnick` | Change a member&#x27;s nickname on this server. | `user*`, `nickname*` |</div><div class="line">| `/ignore list` | See who&#x27;s restricted from using commands. |  |</div><div class="line">| `/ignore role` | Toggle command access for a role. | `role*` |</div><div class="line">| `/ignore channel` | Toggle command access in a channel. | `channel*` |</div><div class="line">| `/ignore user` | Toggle command access for a member. | `user*` |</div><div class="line">| `/announce` | Post an announcement using a saved template or a new message | `channel*`, `type*`, `source*`, `template` |</div><div class="line"></div><h2>Statistics</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/stats server` | Explore recorded server activity and trends. | `type` |</div><div class="line">| `/stats member` | See a member&#x27;s recorded activity and trends. | `type`, `user` |</div><div class="line"></div><h2>Information</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/info server` | Check this server&#x27;s details and statistics. |  |</div><div class="line">| `/info user` | Get details about a Discord member. | `user` |</div><div class="line">| `/info role` | See what permissions a role has. | `role*` |</div><div class="line">| `/info channel` | Get details about a channel. |  |</div><div class="line">| `/info nexus` | See how long Nexus has been running. |  |</div><div class="line">| `/info server-tag` | Refresh your server tag role reward. |  |</div><div class="line">| `/avater` | Get a closer look at someone&#x27;s avatar. | `user` |</div><div class="line">| `/emoji add` | Upload a new emoji to this server. | `name*`, `image*` |</div><div class="line">| `/emoji image` | Get the full image of a custom emoji. | `id*` |</div><div class="line">| `/emoji rename` | Give a server emoji a new name. | `id*`, `name*` |</div><div class="line">| `/emoji remove` | Remove a custom emoji from this server. | `id*` |</div><div class="line">| `/emoji steal` | Import a custom emoji using its Discord markup. | `emoji*` |</div><div class="line">| `/sticker add` | Upload a new sticker to this server. | `name*`, `image*` |</div><div class="line">| `/sticker image` | Get the image of a server sticker. | `id*` |</div><div class="line">| `/sticker rename` | Give a sticker a new name. | `id*`, `name*` |</div><div class="line">| `/sticker remove` | Remove a sticker from this server. | `id*` |</div><div class="line">| `/sticker steal` | Import stickers sent within the next two minutes |  |</div><div class="line"></div><h2>Images</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/image art` | Find an interesting piece of art. |  |</div><div class="line">| `/image space` | Explore a little bit of the universe. |  |</div><div class="line">| `/image food` | Find a tasty-looking food picture. |  |</div><div class="line">| `/image tech` | See some cool technology imagery. |  |</div><div class="line">| `/image nature` | Take a look at the natural world. |  |</div><div class="line">| `/image anime` | Discover an anime-themed image. |  |</div><div class="line">| `/animal cat` | Get a random kitty picture. |  |</div><div class="line">| `/animal dog` | Find a very good dog. |  |</div><div class="line">| `/animal panda` | Get a cute panda picture. |  |</div><div class="line">| `/animal bird` | Find a random feathered friend. |  |</div><div class="line">| `/animal fox` | Find an adorable little fox. |  |</div><div class="line">| `/animal aww` | Get a random cute animal picture to brighten your day. |  |</div><div class="line">| `/animal capybara` | Find a chill capybara picture. |  |</div><div class="line">| `/animal insect` | Discover a random insect picture. |  |</div><div class="line"></div><h2>Social</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/interect kiss` | Send a playful kiss reaction. | `user` |</div><div class="line">| `/interect hug` | Give a friend a virtual hug. | `user` |</div><div class="line">| `/interect pat` | Share a playful pat reaction | `user` |</div><div class="line">| `/interect cuddle` | Share a playful cuddle reaction | `user` |</div><div class="line">| `/interect handholding` | Share a playful handholding reaction | `user` |</div><div class="line">| `/interect highfive` | Share a playful highfive reaction | `user` |</div><div class="line">| `/interect slap` | Send a playful fictional slap reaction. | `user` |</div><div class="line">| `/interect punch` | Send a playful fictional punch reaction. | `user` |</div><div class="line">| `/interect bite` | Share a playful bite reaction | `user` |</div><div class="line">| `/interect poke` | Share a playful poke reaction | `user` |</div><div class="line">| `/interect tickle` | Share a playful tickle reaction | `user` |</div><div class="line">| `/interect bang` | Share a fictional action reaction. | `user` |</div><div class="line">| `/interect blush` | Show a blushing reaction. | `user` |</div><div class="line">| `/interect cry` | Share a dramatic crying reaction. | `user` |</div><div class="line">| `/interect smile` | Share a playful smile reaction | `user` |</div><div class="line">| `/interect smug` | Share a playful smug reaction | `user` |</div><div class="line">| `/interect pout` | Share a playful pout reaction | `user` |</div><div class="line">| `/interect stare` | Give a friend a dramatic stare. | `user` |</div><div class="line">| `/interect dance` | Bust out a virtual dance. | `user` |</div><div class="line">| `/interect dab` | Share a playful dab reaction | `user` |</div><div class="line">| `/interect baka` | Call a friend a baka, playfully. | `user` |</div><div class="line">| `/interect greet` | Say hello with a reaction. | `user` |</div><div class="line">| `/interect wasted` | Share a dramatic wasted reaction. | `user` |</div><div class="line">| `/interect insult` | Share a lighthearted insult reaction. | `user` |</div><div class="line">| `/interect wink` | Share a playful wink reaction | `user` |</div><div class="line">| `/social view` | See your friends and best friend privately. |  |</div><div class="line">| `/social profile` | View your private social profile |  |</div><div class="line">| `/social letter` | Send a private letter to a friend. | `user*`, `message*` |</div><div class="line">| `/social bff` | Choose a consenting best friend | `user*` |</div><div class="line">| `/social frnd list` | List friends |  |</div><div class="line">| `/social frnd add` | Add a consenting friend | `user*` |</div><div class="line">| `/bond purpose` | Propose or respond to a private mutual bond request | `user`, `action`, `id` |</div><div class="line">| `/bond view` | View your bond |  |</div><div class="line">| `/bond stats` | View bond duration |  |</div><div class="line">| `/bond break` | End your bond |  |</div><div class="line">| `/bond hug` | Send a private hug to your partner |  |</div><div class="line">| `/bond letter` | Send your partner a private letter | `message*` |</div><div class="line"></div><h2>Invites</h2><div class="line"></div><div class="line">| Command | Description | Options |</div><div class="line">|---|---|---|</div><div class="line">| `/invite view` | Browse active server invites and their creators. |  |</div><div class="line">| `/invite lb` | Rank members by total invites | `page`, `period` |</div><div class="line">| `/invite vanity` | Check usage of the server&#x27;s vanity invite. |  |</div><div class="line">| `/invite oauth2` | View recent bot authorization audit events. |  |</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Available Discord command groups and options">
+ <meta name="theme-color" content="#0b1019">
+ <title>Command reference | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html" aria-current="page">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html" aria-current="page">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Command reference</span></div>
+   <header class="doc-heading"><h1>Discord command reference</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   <details class="contents"><summary>On this page</summary><ul><li><a href="#moderation">Moderation</a></li><li><a href="#economy">Economy</a></li><li><a href="#leveling">Leveling</a></li><li><a href="#games">Games</a></li><li><a href="#fun">Fun</a></li><li><a href="#utilities">Utilities</a></li><li><a href="#platform">Platform</a></li><li><a href="#messaging">Messaging</a></li><li><a href="#community">Community</a></li><li><a href="#manager">Manager</a></li><li><a href="#statistics">Statistics</a></li><li><a href="#information">Information</a></li><li><a href="#images">Images</a></li><li><a href="#social">Social</a></li><li><a href="#invites">Invites</a></li></ul></details>
+   <article><p>Generated from the V17 command manifest. Availability depends on
+enabled modules, permissions, and the Discord-side registered command
+tree. Required options are marked with an asterisk.</p>
+<h2 id="moderation">Moderation</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/softban</code></td>
+<td>Clean up a member's recent messages with a ban and immediate
+unban.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/kick</code></td>
+<td>Kick a member and log the reason.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/unban</code></td>
+<td>Give a banned member another chance using their user ID.</td>
+<td><code>user_id*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/case</code></td>
+<td>Look up a moderation case by number.</td>
+<td><code>case_id*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/slowmode</code></td>
+<td>Give this chat a little breathing room.</td>
+<td><code>seconds*</code></td>
+</tr>
+<tr class="even">
+<td><code>/unlock</code></td>
+<td>Reopen a channel locked by Nexus.</td>
+<td><code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/ban add</code></td>
+<td>Ban a member and log why.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/ban list</code></td>
+<td>See who's banned from this server.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/ban check</code></td>
+<td>Look up a ban, its reason and who issued it.</td>
+<td><code>user_id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/warn add</code></td>
+<td>Give a member a warning.</td>
+<td><code>user*</code>, <code>reason*</code>, <code>points</code>,
+<code>preset</code></td>
+</tr>
+<tr class="odd">
+<td><code>/warn list</code></td>
+<td>Check a member's active warnings.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/warn clear</code></td>
+<td>Clear all active warnings for a member.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/warn remove</code></td>
+<td>Remove one warning by case number.</td>
+<td><code>case_id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/lock channel</code></td>
+<td>Stop members from chatting in this channel.</td>
+<td><code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/lock list</code></td>
+<td>See the channels Nexus has locked.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/purne type</code></td>
+<td>Delete recent bot or human messages.</td>
+<td><code>type*</code>, <code>count</code>, <code>reason</code></td>
+</tr>
+<tr class="odd">
+<td><code>/purne user</code></td>
+<td>Clear recent messages from a member or this channel.</td>
+<td><code>count</code>, <code>user</code>, <code>reason</code></td>
+</tr>
+<tr class="even">
+<td><code>/note add</code></td>
+<td>Leave a private note for the mod team.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/note list</code></td>
+<td>Read a member's private staff notes.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/note remove</code></td>
+<td>Remove a staff note by case number.</td>
+<td><code>case_id*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/reason</code></td>
+<td>Update a case reason and optionally attach private image
+evidence</td>
+<td><code>case_id*</code>, <code>reason*</code>,
+<code>evidence</code></td>
+</tr>
+<tr class="even">
+<td><code>/timeout add</code></td>
+<td>Give a member a temporary time-out.</td>
+<td><code>user*</code>, <code>seconds*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/timeout mute</code></td>
+<td>Temporarily stop a member from interacting.</td>
+<td><code>user*</code>, <code>seconds*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/timeout unmute</code></td>
+<td>Let a timed-out member chat again.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/timeout untimeout</code></td>
+<td>End a member's timeout early.</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/manage amend</code></td>
+<td>Append a case amendment</td>
+<td><code>case*</code>, <code>note*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/manage evidence</code></td>
+<td>Attach private case evidence</td>
+<td><code>case*</code>, <code>file*</code></td>
+</tr>
+<tr class="even">
+<td><code>/manage materials</code></td>
+<td>List case material references</td>
+<td><code>case*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/manage lockdown</code></td>
+<td>Owner: lock selected emergency channels</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/manage unlockdown</code></td>
+<td>Owner: restore emergency channels</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/manage tempban</code></td>
+<td>Ban a member for a defined time</td>
+<td><code>user*</code>, <code>minutes*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/manage note</code></td>
+<td>Record a confidential staff note</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/manage history</code></td>
+<td>Read a member case history</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/manage nickname</code></td>
+<td>Set a member nickname</td>
+<td><code>user*</code>, <code>name*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/manage purge</code></td>
+<td>Purge by filter</td>
+<td><code>count*</code>, <code>filter*</code>, <code>user</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="economy">Economy</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/balance</code></td>
+<td>Check how many coins you or someone else has.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/work</code></td>
+<td>Clock in, do some work and earn coins.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/daily</code></td>
+<td>Grab your daily coins. Come back tomorrow for more!</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/weekly</code></td>
+<td>It's payday! Collect your weekly coins.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/monthly</code></td>
+<td>Collect your big monthly payday.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/give</code></td>
+<td>Send some coins to a friend.</td>
+<td><code>user*</code>, <code>amount*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/shop</code></td>
+<td>Go shopping for items, perks and roles.</td>
+<td><code>item</code></td>
+</tr>
+<tr class="even">
+<td><code>/inventory</code></td>
+<td>See all the stuff you've collected.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/crime</code></td>
+<td>Try a fictional heist. Success pays; failure can cost you.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/steal</code></td>
+<td>Try your luck stealing coins from the imaginary vault.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/beg</code></td>
+<td>Ask a fictional stranger for spare change.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/dig</code></td>
+<td>Grab a shovel and see what you dig up.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/streak</code></td>
+<td>See how long you've kept your reward streak going.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/bet dice</code></td>
+<td>Roll the dice and see if your coin wager pays off.</td>
+<td><code>stake*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/bet slots</code></td>
+<td>Spin the slots with virtual coins.</td>
+<td><code>stake*</code></td>
+</tr>
+<tr class="even">
+<td><code>/bet free-slots</code></td>
+<td>Spin for fun without risking any coins.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/blackjack</code></td>
+<td>Try to beat the dealer without going over 21.</td>
+<td><code>stake*</code></td>
+</tr>
+<tr class="even">
+<td><code>/snakeeyes</code></td>
+<td>Bet virtual coins on rolling a pair of ones.</td>
+<td><code>stake*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/cups</code></td>
+<td>Find the prize hiding under a cup.</td>
+<td><code>stake*</code>, <code>cup*</code></td>
+</tr>
+<tr class="even">
+<td><code>/item buy</code></td>
+<td>Pick up something from the server shop.</td>
+<td><code>item*</code>, <code>amount</code></td>
+</tr>
+<tr class="odd">
+<td><code>/item refund</code></td>
+<td>See what you can get back for an eligible item.</td>
+<td><code>item*</code>, <code>amount</code></td>
+</tr>
+<tr class="even">
+<td><code>/item use</code></td>
+<td>Use something from your inventory.</td>
+<td><code>item*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/item info</code></td>
+<td>Take a closer look at a shop item.</td>
+<td><code>item*</code></td>
+</tr>
+<tr class="even">
+<td><code>/bank deposit</code></td>
+<td>Stash your wallet coins in the bank.</td>
+<td><code>amount*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/bank withdraw</code></td>
+<td>Take some savings out of your bank.</td>
+<td><code>amount*</code></td>
+</tr>
+<tr class="even">
+<td><code>/bank richlist</code></td>
+<td>See who's sitting on the biggest fortune.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/coin credit</code></td>
+<td>Add Nexus Coins to a member balance</td>
+<td><code>user*</code>, <code>amount*</code></td>
+</tr>
+<tr class="even">
+<td><code>/coin debit</code></td>
+<td>Remove Nexus Coins from a member balance</td>
+<td><code>user*</code>, <code>amount*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="leveling">Leveling</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/rank</code></td>
+<td>Check out your rank card or someone else's.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/leaderboard</code></td>
+<td>View overall, weekly or monthly server XP rankings</td>
+<td><code>period</code></td>
+</tr>
+<tr class="odd">
+<td><code>/add</code></td>
+<td>Owner only: add or remove experience or levels</td>
+<td><code>user*</code>, <code>type*</code>, <code>adjust*</code>,
+<code>amount*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="games">Games</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/8ball</code></td>
+<td>Ask the magic ball a question. It might know the answer.</td>
+<td><code>question*</code></td>
+</tr>
+<tr class="even">
+<td><code>/td</code></td>
+<td>Truth or dare? Pick your challenge.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/trivia</code></td>
+<td>Think you know your stuff? Take a trivia question.</td>
+<td><code>answer</code></td>
+</tr>
+<tr class="even">
+<td><code>/wordguess</code></td>
+<td>Use the clue to figure out the hidden word.</td>
+<td><code>guess</code></td>
+</tr>
+<tr class="odd">
+<td><code>/riddle</code></td>
+<td>Put your brain to work on a riddle.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/hangman</code></td>
+<td>Guess the word before you run out of chances.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/arcade</code></td>
+<td>Take a break and play an arcade game.</td>
+<td><code>game*</code></td>
+</tr>
+<tr class="even">
+<td><code>/game tictactoe</code></td>
+<td>Challenge a friend to three in a row.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game rps</code></td>
+<td>Rock, paper or scissors? Make your move.</td>
+<td><code>choice</code>, <code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/game connect4</code></td>
+<td>Challenge a friend to connect four.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game puzzle</code></td>
+<td>Give your brain a solo puzzle to solve.</td>
+<td><code>game*</code></td>
+</tr>
+<tr class="even">
+<td><code>/game guess</code></td>
+<td>Identify an anime character from a blurred image.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game album</code></td>
+<td>Identify an album from its title clue or cover when available.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/game wordle</code></td>
+<td>Find the daily five-letter character name.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/game onepiece-quiz</code></td>
+<td>Test your knowledge of the series.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/game bombparty</code></td>
+<td>Find a valid word containing the displayed syllable.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game spellrace</code></td>
+<td>Type the displayed word before your opponent.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/game hangman</code></td>
+<td>Reveal a hidden word before running out of attempts.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game minesweeper</code></td>
+<td>Reveal safe tiles and avoid hidden mines.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/game bingo</code></td>
+<td>Complete a line on a randomly generated number board.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/game elimination</code></td>
+<td>A fictional random elimination round with no weapons or stakes.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/game score</code></td>
+<td>View game scores and rankings</td>
+<td><code>game*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="fun">Fun</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/joke</code></td>
+<td>Need a laugh? Get a joke or pick a topic.</td>
+<td><code>category</code></td>
+</tr>
+<tr class="even">
+<td><code>/roast</code></td>
+<td>Playfully roast a friend who opted in.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/compliment</code></td>
+<td>Make someone's day with a nice compliment.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/coinflip play</code></td>
+<td>Heads or tails? Leave it up to a coin.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/coinflip bid</code></td>
+<td>Pick heads or tails and wager virtual coins.</td>
+<td><code>stake*</code>, <code>side*</code></td>
+</tr>
+<tr class="even">
+<td><code>/meme random</code></td>
+<td>Grab a random meme or choose a topic.</td>
+<td><code>type</code>, <code>category</code></td>
+</tr>
+<tr class="odd">
+<td><code>/meme external</code></td>
+<td>Find a meme from an external community source.</td>
+<td><code>category</code></td>
+</tr>
+<tr class="even">
+<td><code>/meme meirl</code></td>
+<td>Find a meme that hits a little too close to home.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/meme casual</code></td>
+<td>Get a laid-back community meme.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/colour show</code></td>
+<td>Discover a random color and its values.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/colour palette</code></td>
+<td>Find a little color inspiration.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/colour role pick</code></td>
+<td>Choose an available color role</td>
+<td><code>color</code></td>
+</tr>
+<tr class="odd">
+<td><code>/colour role list</code></td>
+<td>List available color roles</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/colour role remove</code></td>
+<td>Remove your Nexus color role</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/colour attack</code></td>
+<td>Think fast! Identify the color on screen.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/dice</code></td>
+<td>Roll a die with as many sides as you choose.</td>
+<td><code>sides</code></td>
+</tr>
+<tr class="odd">
+<td><code>/xkcd</code></td>
+<td>Read a random comic from xkcd.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/text emoji</code></td>
+<td>Add a playful emoji to every word.</td>
+<td><code>text*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/text lenguage</code></td>
+<td>Say it in another language.</td>
+<td><code>query*</code>, <code>language*</code></td>
+</tr>
+<tr class="even">
+<td><code>/text symbol</code></td>
+<td>Turn ordinary letters into full-width symbols.</td>
+<td><code>text*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/text style</code></td>
+<td>Flip, reverse or space out your words.</td>
+<td><code>text*</code>, <code>style*</code></td>
+</tr>
+<tr class="even">
+<td><code>/text cowsay</code></td>
+<td>Let a cow do the talking for you.</td>
+<td><code>text*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/auto selfroast add</code></td>
+<td>Sign yourself up for an hourly roast.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/auto selfroast remove</code></td>
+<td>Stop your hourly roasts.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/auto selfroast view</code></td>
+<td>View your hourly roast preference</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/auto roast on</code></td>
+<td>Enable a personal keyword or mention roast trigger.</td>
+<td><code>name*</code>, <code>word*</code>, <code>match</code></td>
+</tr>
+<tr class="odd">
+<td><code>/auto roast off</code></td>
+<td>Remove one of your roast triggers.</td>
+<td><code>name*</code></td>
+</tr>
+<tr class="even">
+<td><code>/auto roast list</code></td>
+<td>View your active roast triggers.</td>
+<td><code>page</code></td>
+</tr>
+<tr class="odd">
+<td><code>/auto wlcm on</code></td>
+<td>Turn on casual welcomes in a channel.</td>
+<td><code>channel*</code>, <code>type*</code>, <code>gif</code></td>
+</tr>
+<tr class="even">
+<td><code>/auto wlcm off</code></td>
+<td>Turn off casual welcomes.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/auto wlcm config</code></td>
+<td>Check your server's casual welcome settings privately.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/fun content</code></td>
+<td>Get a fact, pun, quote, question or conversation starter.</td>
+<td><code>kind*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/fun mixname</code></td>
+<td>Mash two names together and see what you get.</td>
+<td><code>first*</code>, <code>second*</code></td>
+</tr>
+<tr class="even">
+<td><code>/fun rate</code></td>
+<td>Get a just-for-fun rating for something.</td>
+<td><code>subject*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/fun ship</code></td>
+<td>See how compatible two people are, just for fun.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/fun kill</code></td>
+<td>Create a fictional arcade defeat scene.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/fun praise</code></td>
+<td>Show someone a little appreciation.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/fun quote</code></td>
+<td>Find a thought to brighten your day.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/fun lovecalc</code></td>
+<td>Calculate a fictional love score, just for laughs.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/fun pickteam</code></td>
+<td>Shuffle your group into two teams.</td>
+<td><code>names*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/fun wanted</code></td>
+<td>Make a fictional wanted poster for a friend.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/fun choose</code></td>
+<td>Randomly choose from comma-separated options</td>
+<td><code>options*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/complaint</code></td>
+<td>Share a lighthearted complaint with an opted-in member</td>
+<td><code>user</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="utilities">Utilities</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/ping</code></td>
+<td>Pong! See how quickly Nexus is responding.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/banner</code></td>
+<td>Take a look at a member's profile banner.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/help</code></td>
+<td>Not sure where to start? Find a command here.</td>
+<td><code>command</code></td>
+</tr>
+<tr class="even">
+<td><code>/afk set</code></td>
+<td>Tell everyone you're away for a bit.</td>
+<td><code>reason</code></td>
+</tr>
+<tr class="odd">
+<td><code>/afk remove</code></td>
+<td>Clear your away status when you get back.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/afk toggle</code></td>
+<td>Switch your away status on or off.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/afk list</code></td>
+<td>See who's away right now.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/birthday set</code></td>
+<td>Tell Nexus your birthday without sharing your birth year.</td>
+<td><code>month*</code>, <code>day*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/birthday remove</code></td>
+<td>Remove your saved birthday.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/birthday show</code></td>
+<td>Check the birthday you've saved.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/faction join</code></td>
+<td>Join a faction that's available in this server.</td>
+<td><code>name*</code></td>
+</tr>
+<tr class="even">
+<td><code>/faction leave</code></td>
+<td>Leave your current faction.</td>
+<td><code>name*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/faction list</code></td>
+<td>See all available factions.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/giveaway start</code></td>
+<td>Start a giveaway for your server.</td>
+<td><code>prize*</code>, <code>minutes*</code>,
+<code>winners*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/giveaway end</code></td>
+<td>End a giveaway and choose its winners.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/giveaway reroll</code></td>
+<td>Pick new winners for a finished giveaway.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/giveaway delete</code></td>
+<td>Cancel an active giveaway.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/remindme add</code></td>
+<td>Ask Nexus to DM you a reminder later.</td>
+<td><code>minutes*</code>, <code>message*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/remindme list</code></td>
+<td>See your upcoming reminders.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/maths</code></td>
+<td>Let Nexus do the math for you.</td>
+<td><code>expression*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/define</code></td>
+<td>Find out what an English word means.</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="even">
+<td><code>/translate now</code></td>
+<td>Translate a word, phrase or message to a selected language.</td>
+<td><code>word*</code>, <code>language*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/translate setting</code></td>
+<td>Choose your preferred language for mention-reply translation.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/search anime</code></td>
+<td>Find an anime by its name.</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/search movie</code></td>
+<td>Find a movie by its title.</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="even">
+<td><code>/search app</code></td>
+<td>Look up an app by name.</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/search song</code></td>
+<td>Find a song by its title.</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="even">
+<td><code>/tempvc lock</code></td>
+<td>Lock the voice room you own.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/tempvc unlock</code></td>
+<td>Open your voice room to others again.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/tempvc add</code></td>
+<td>Let a member into your voice room.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/ticket add</code></td>
+<td>Invite a member into this support ticket.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/ticket delete</code></td>
+<td>Close and delete this ticket after confirmation.</td>
+<td><code>confirm*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/starboard</code></td>
+<td>Browse the server's highlighted messages you can see.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/lookup weather</code></td>
+<td>Look up weather</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/lookup dictionary</code></td>
+<td>Look up dictionary</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="even">
+<td><code>/lookup github</code></td>
+<td>Look up github</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/lookup steam</code></td>
+<td>Look up steam</td>
+<td><code>query*</code></td>
+</tr>
+<tr class="even">
+<td><code>/lookup timezone</code></td>
+<td>Look up timezone</td>
+<td><code>query*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="platform">Platform</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/server status</code></td>
+<td>Check whether Nexus is ready and responding.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/server setup</code></td>
+<td>Open the Nexus dashboard for this server.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/server rescue-issue</code></td>
+<td>Create a one-time owner rescue key.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/server rescue-use</code></td>
+<td>Redeem your rescue key in this channel.</td>
+<td><code>key*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/server appeal</code></td>
+<td>Appeal a moderation case against you.</td>
+<td><code>case_id*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/server report</code></td>
+<td>Send a private report to the mod team.</td>
+<td><code>target*</code>, <code>reason*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/tools timestamp</code></td>
+<td>Convert unix seconds to Discord timestamp</td>
+<td><code>seconds*</code></td>
+</tr>
+<tr class="even">
+<td><code>/tools convert</code></td>
+<td>Convert common units</td>
+<td><code>value*</code>, <code>unit*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/bookmark save</code></td>
+<td>Save a message link for later.</td>
+<td><code>link*</code></td>
+</tr>
+<tr class="even">
+<td><code>/bookmark list</code></td>
+<td>See the messages you've bookmarked.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/bookmark remove</code></td>
+<td>Remove a bookmark you no longer need.</td>
+<td><code>id*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="messaging">Messaging</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/trigger add</code></td>
+<td>Set up a response to a word, phrase or mention.</td>
+<td><code>name*</code>, <code>response*</code>, <code>word</code>,
+<code>mention</code>, <code>match</code>, <code>channel</code>,
+<code>cooldown</code></td>
+</tr>
+<tr class="even">
+<td><code>/trigger view</code></td>
+<td>See your server's triggers or inspect one.</td>
+<td><code>name</code>, <code>page</code></td>
+</tr>
+<tr class="odd">
+<td><code>/trigger remove</code></td>
+<td>Delete a trigger by its name.</td>
+<td><code>name*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="community">Community</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/form</code></td>
+<td>Open an available application form</td>
+<td><code>choose*</code></td>
+</tr>
+<tr class="even">
+<td><code>/poll</code></td>
+<td>Create a poll with 2 to 10 choices and an optional image</td>
+<td><code>question*</code>, <code>option1*</code>,
+<code>option2*</code>, <code>option3</code>, <code>option4</code>,
+<code>option5</code>, <code>option6</code>, <code>option7</code>,
+<code>option8</code>, <code>option9</code>, <code>option10</code>,
+<code>image</code></td>
+</tr>
+<tr class="odd">
+<td><code>/suggest give</code></td>
+<td>Submit a community suggestion</td>
+<td><code>idea*</code></td>
+</tr>
+<tr class="even">
+<td><code>/suggest view</code></td>
+<td>Staff: view submitted suggestions</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/backup</code></td>
+<td>Owner only: privately snapshot roles, channels and permission
+overwrites</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/count status</code></td>
+<td>View counting progress</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/count reset</code></td>
+<td>Reset counting progress</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/voice limit</code></td>
+<td>Set member limit</td>
+<td><code>limit*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/voice lock</code></td>
+<td>Lock the room for new members temporarily</td>
+<td><code>period</code></td>
+</tr>
+<tr class="even">
+<td><code>/voice unlock</code></td>
+<td>Restore original voice access</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/voice transfer</code></td>
+<td>Move a member to another voice channel</td>
+<td><code>user*</code>, <code>channel*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="manager">Manager</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/role add</code></td>
+<td>Assign one or more roles to a member.</td>
+<td><code>user*</code>, <code>role*</code>, <code>role2</code>,
+<code>role3</code>, <code>role4</code>, <code>role5</code></td>
+</tr>
+<tr class="even">
+<td><code>/role remove</code></td>
+<td>Remove one or more roles from a member.</td>
+<td><code>user*</code>, <code>role*</code>, <code>role2</code>,
+<code>role3</code>, <code>role4</code>, <code>role5</code></td>
+</tr>
+<tr class="odd">
+<td><code>/role temporary single</code></td>
+<td>Assign the configured temporary role</td>
+<td><code>user*</code>, <code>reason*</code></td>
+</tr>
+<tr class="even">
+<td><code>/role temporary mass</code></td>
+<td>Grant a temporary role to selected members</td>
+<td><code>members*</code>, <code>role*</code>,
+<code>minutes*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/role temporary view</code></td>
+<td>View pending temporary roles</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/role mass add</code></td>
+<td>Assign a role for selected or all members</td>
+<td><code>role*</code>, <code>scope*</code>, <code>members</code>,
+<code>confirm</code></td>
+</tr>
+<tr class="odd">
+<td><code>/role mass remove</code></td>
+<td>Remove a role for selected or all members</td>
+<td><code>role*</code>, <code>scope*</code>, <code>members</code>,
+<code>confirm</code></td>
+</tr>
+<tr class="even">
+<td><code>/setnick</code></td>
+<td>Change a member's nickname on this server.</td>
+<td><code>user*</code>, <code>nickname*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/ignore list</code></td>
+<td>See who's restricted from using commands.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/ignore role</code></td>
+<td>Toggle command access for a role.</td>
+<td><code>role*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/ignore channel</code></td>
+<td>Toggle command access in a channel.</td>
+<td><code>channel*</code></td>
+</tr>
+<tr class="even">
+<td><code>/ignore user</code></td>
+<td>Toggle command access for a member.</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/announce</code></td>
+<td>Post an announcement using a saved template or a new message</td>
+<td><code>channel*</code>, <code>type*</code>, <code>source*</code>,
+<code>template</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="statistics">Statistics</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/stats server</code></td>
+<td>Explore recorded server activity and trends.</td>
+<td><code>type</code></td>
+</tr>
+<tr class="even">
+<td><code>/stats member</code></td>
+<td>See a member's recorded activity and trends.</td>
+<td><code>type</code>, <code>user</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="information">Information</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/info server</code></td>
+<td>Check this server's details and statistics.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/info user</code></td>
+<td>Get details about a Discord member.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/info role</code></td>
+<td>See what permissions a role has.</td>
+<td><code>role*</code></td>
+</tr>
+<tr class="even">
+<td><code>/info channel</code></td>
+<td>Get details about a channel.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/info nexus</code></td>
+<td>See how long Nexus has been running.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/info server-tag</code></td>
+<td>Refresh your server tag role reward.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/avater</code></td>
+<td>Get a closer look at someone's avatar.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/emoji add</code></td>
+<td>Upload a new emoji to this server.</td>
+<td><code>name*</code>, <code>image*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/emoji image</code></td>
+<td>Get the full image of a custom emoji.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/emoji rename</code></td>
+<td>Give a server emoji a new name.</td>
+<td><code>id*</code>, <code>name*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/emoji remove</code></td>
+<td>Remove a custom emoji from this server.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="even">
+<td><code>/emoji steal</code></td>
+<td>Import a custom emoji using its Discord markup.</td>
+<td><code>emoji*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/sticker add</code></td>
+<td>Upload a new sticker to this server.</td>
+<td><code>name*</code>, <code>image*</code></td>
+</tr>
+<tr class="even">
+<td><code>/sticker image</code></td>
+<td>Get the image of a server sticker.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/sticker rename</code></td>
+<td>Give a sticker a new name.</td>
+<td><code>id*</code>, <code>name*</code></td>
+</tr>
+<tr class="even">
+<td><code>/sticker remove</code></td>
+<td>Remove a sticker from this server.</td>
+<td><code>id*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/sticker steal</code></td>
+<td>Import stickers sent within the next two minutes</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="images">Images</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/image art</code></td>
+<td>Find an interesting piece of art.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/image space</code></td>
+<td>Explore a little bit of the universe.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/image food</code></td>
+<td>Find a tasty-looking food picture.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/image tech</code></td>
+<td>See some cool technology imagery.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/image nature</code></td>
+<td>Take a look at the natural world.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/image anime</code></td>
+<td>Discover an anime-themed image.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/animal cat</code></td>
+<td>Get a random kitty picture.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/animal dog</code></td>
+<td>Find a very good dog.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/animal panda</code></td>
+<td>Get a cute panda picture.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/animal bird</code></td>
+<td>Find a random feathered friend.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/animal fox</code></td>
+<td>Find an adorable little fox.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/animal aww</code></td>
+<td>Get a random cute animal picture to brighten your day.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/animal capybara</code></td>
+<td>Find a chill capybara picture.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/animal insect</code></td>
+<td>Discover a random insect picture.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="social">Social</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/interect kiss</code></td>
+<td>Send a playful kiss reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect hug</code></td>
+<td>Give a friend a virtual hug.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect pat</code></td>
+<td>Share a playful pat reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect cuddle</code></td>
+<td>Share a playful cuddle reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect handholding</code></td>
+<td>Share a playful handholding reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect highfive</code></td>
+<td>Share a playful highfive reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect slap</code></td>
+<td>Send a playful fictional slap reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect punch</code></td>
+<td>Send a playful fictional punch reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect bite</code></td>
+<td>Share a playful bite reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect poke</code></td>
+<td>Share a playful poke reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect tickle</code></td>
+<td>Share a playful tickle reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect bang</code></td>
+<td>Share a fictional action reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect blush</code></td>
+<td>Show a blushing reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect cry</code></td>
+<td>Share a dramatic crying reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect smile</code></td>
+<td>Share a playful smile reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect smug</code></td>
+<td>Share a playful smug reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect pout</code></td>
+<td>Share a playful pout reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect stare</code></td>
+<td>Give a friend a dramatic stare.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect dance</code></td>
+<td>Bust out a virtual dance.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect dab</code></td>
+<td>Share a playful dab reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect baka</code></td>
+<td>Call a friend a baka, playfully.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect greet</code></td>
+<td>Say hello with a reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect wasted</code></td>
+<td>Share a dramatic wasted reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/interect insult</code></td>
+<td>Share a lighthearted insult reaction.</td>
+<td><code>user</code></td>
+</tr>
+<tr class="odd">
+<td><code>/interect wink</code></td>
+<td>Share a playful wink reaction</td>
+<td><code>user</code></td>
+</tr>
+<tr class="even">
+<td><code>/social view</code></td>
+<td>See your friends and best friend privately.</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/social profile</code></td>
+<td>View your private social profile</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/social letter</code></td>
+<td>Send a private letter to a friend.</td>
+<td><code>user*</code>, <code>message*</code></td>
+</tr>
+<tr class="odd">
+<td><code>/social bff</code></td>
+<td>Choose a consenting best friend</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/social frnd list</code></td>
+<td>List friends</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/social frnd add</code></td>
+<td>Add a consenting friend</td>
+<td><code>user*</code></td>
+</tr>
+<tr class="even">
+<td><code>/bond purpose</code></td>
+<td>Propose or respond to a private mutual bond request</td>
+<td><code>user</code>, <code>action</code>, <code>id</code></td>
+</tr>
+<tr class="odd">
+<td><code>/bond view</code></td>
+<td>View your bond</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/bond stats</code></td>
+<td>View bond duration</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/bond break</code></td>
+<td>End your bond</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/bond hug</code></td>
+<td>Send a private hug to your partner</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>/bond letter</code></td>
+<td>Send your partner a private letter</td>
+<td><code>message*</code></td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="invites">Invites</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Command</th>
+<th>Description</th>
+<th>Options</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/invite view</code></td>
+<td>Browse active server invites and their creators.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/invite lb</code></td>
+<td>Rank members by total invites</td>
+<td><code>page</code>, <code>period</code></td>
+</tr>
+<tr class="odd">
+<td><code>/invite vanity</code></td>
+<td>Check usage of the server's vanity invite.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>/invite oauth2</code></td>
+<td>View recent bot authorization audit events.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div></article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

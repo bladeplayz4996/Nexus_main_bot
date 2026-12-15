@@ -1,23 +1,45 @@
-# Nexus Security
+# Security Policy
 
-## Reporting
+**Published:** 1 December 2026 (01/12/2026)  
+**Security contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
 
-Report vulnerabilities privately to the deployment operator through the configured support server or security link. Include affected version, reproducible steps, impact and redacted logs. Do not test against servers without authorization, disclose tokens, exploit real users or publish sensitive data. The operator should acknowledge, triage, remediate and communicate responsibly.
+Nexus is designed to support permission-aware community management, with server-specific configuration, administrative access controls and security automation. This policy describes how to report a vulnerability responsibly and how to use the service safely.
 
-## Deployment hardening
+## 1. Reporting a security issue
 
-- Use HTTPS and a trusted reverse proxy; configure `PUBLIC_URL`, OAuth callback and trusted proxy hops precisely.
-- Protect bot tokens, OAuth secrets, database credentials and webhook credentials using environment variables. Rotate immediately if exposed. Avoid sharing environment files, database exports or raw log archives.
-- Restrict MySQL/TiDB connectivity and privileges; use TLS as supported. Maintain encrypted, access-controlled backups and routinely verify recoverability in a separate authorized environment.
-- Keep Node.js and dependencies patched. Preserve lockfiles. Use an isolated test guild and nonproduction provider credentials for integration verification.
-- Restrict owner access to explicit Discord IDs; enforce Discord permissions, server scopes, role hierarchy and bot permissions. Only the server owner should grant security permits. Review permissions before enabling automation.
-- Use a dedicated quarantine role with appropriate channel denies. Main user/bot roles are granted after admission checks; avoid assigning powerful roles as a main or automatic role.
-- Reserve an ordinary text channel for Honeypot; never enable punishment in a normal conversation channel. Single-trap enforcement requires a current Nexus-owned pinned warning and correct permissions. Use a separate staff log and validate readiness after changing channel access.
-- Configure log/review channels restricted to trusted moderators. Never treat suspicious-account classification, verification, anti-raid or antinuke as infallible. Maintain a human review and recovery procedure.
-- Use narrow external provider allowlists and remove unused API credentials. Provider search and notifications do not accept arbitrary provider URLs. RSS has separate host allowlist rules.
+Send potential vulnerabilities privately to [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com) with the subject **Nexus Security Report**. Include:
 
-## Operational response
+- The affected feature, version or dashboard page.
+- A concise description of the issue and its potential impact.
+- Steps to reproduce the issue in an authorized environment.
+- Redacted evidence, such as screenshots or error messages.
 
-If compromised, stop Nexus, revoke or rotate credentials, isolate affected integrations, inspect audit records and backups, correct permissions, then restart from a trusted copy. Lockdown and restoration can modify Discord roles/channels; review and scope each operation. Never test destructive actions in production.
+Do not send Discord tokens, database credentials, session cookies, private user data or other secrets. Reports are reviewed to understand the issue, validate the affected behavior and determine appropriate remediation. Avoid public disclosure while remediation is in progress.
 
-This document is an operator checklist, not a certification or guarantee of security.
+## 2. Responsible testing
+
+Only test systems and Discord servers you own or are explicitly authorized to assess. Avoid actions that disrupt services, access other users' data, bypass authorization or apply real sanctions to members. Do not perform denial-of-service testing or extract information unrelated to demonstrating an issue.
+
+## 3. Access and configuration safeguards
+
+- Use Discord permissions and role hierarchy appropriate for each enabled feature.
+- Restrict security permits, quarantine controls, backups and sensitive configuration to authorized people.
+- Use limited main and automatic roles rather than roles with unnecessary elevated permissions.
+- Keep moderation logs, review queues, backups and case evidence accessible only to trusted staff.
+- Review automatic sanctions and restore actions before relying on them in production.
+
+The Honeypot single-trap feature requires a dedicated ordinary text channel, a current Nexus-owned pinned warning and valid channel permissions. Use a separate staff log and validate readiness after changing permissions. Do not configure a normal conversation channel as a trap.
+
+## 4. Service protection
+
+Protect application credentials, OAuth secrets, webhook credentials and database access. Use trusted encrypted connections and appropriate data protection, maintain restricted backups, and keep the runtime and dependencies current. Rotate exposed credentials promptly.
+
+Nexus checks permissions and configuration before applying supported security actions. Join Gate, verification, raid detection and Anti-Nuke are protective tools, not guarantees against every incident or incorrect classification.
+
+## 5. Security incidents and recovery
+
+If an account or integration is compromised, restrict its access, revoke affected credentials and preserve necessary evidence. Review configuration changes, moderation records and backups before restoring service. Contact Nexus privately if the incident involves the application or dashboard.
+
+Nexus's safeguards complement Discord's native protections and responsible human moderation. This policy is not a certification or a guarantee of security.
+
+Related documents: [Privacy Policy](PRIVACY.md) · [Terms of Service](TERMS.md) · [Documentation](README.md).

@@ -1,1 +1,157 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DEPLOYMENT · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Deployment and upgrade</h1><div class="line"></div><div class="line">Use the existing Discord application and database for an in-place upgrade. Back up both source and database before replacing files. Install Node.js 22+, configure the environment, install via `npm ci`, build with `npm run build`, and start with `npm start`. The Dockerfile and Compose/hosting configuration are included for deployments using containers. Do not use a public development server as production.</div><div class="line"></div><h2>Core settings</h2><div class="line"></div><div class="line">| Variable | Purpose |</div><div class="line">|---|---|</div><div class="line">| DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET | Existing Discord application |</div><div class="line">| DISCORD_REDIRECT_URI, PUBLIC_URL, PORT | Exact OAuth callback, public origin and listening port |</div><div class="line">| MYSQL_URL or MYSQL_HOST/PORT/USER/PASSWORD/DATABASE | Database connection; use the driver/TLS settings appropriate to your service |</div><div class="line">| MEMBERS_INTENT, MESSAGE_CONTENT_INTENT, PRESENCE_INTENT | Enable only the applicable gateway intents both in Discord Developer Portal and application |</div><div class="line">| BOT_OWNER_IDS | Trusted bot operator IDs |</div><div class="line">| NEXUS_WEBHOOK_SECRET | Secret for authenticated webhook integration where enabled |</div><div class="line">| BOT_INVITE_URL, SUPPORT_SERVER_URL, TERMS_URL, PRIVACY_URL, SECURITY_URL, FEATURES_URL | Public-facing navigation; HTTPS links |</div><div class="line">| PUBLIC_SHOWCASE_JSON | Optional JSON array of operator-authorized server names, icon HTTPS URLs and member counts |</div><div class="line"></div><div class="line">See `.env.example`. Provider credentials are optional; the corresponding search/poll feature needs access.</div><div class="line"></div><h2>Social provider setup</h2><div class="line"></div><div class="line">| Service | Required environment |</div><div class="line">|---|---|</div><div class="line">| YouTube | YOUTUBE_API_KEY for handle resolution and category metadata; channel-ID RSS may be available without it |</div><div class="line">| Reddit | REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT; approved API access |</div><div class="line">| Twitch | TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET |</div><div class="line">| Spotify | SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET; API access and eligible catalog |</div><div class="line">| Apple Music/iTunes | Public iTunes Search API, ARTIST_MARKET (default US) |</div><div class="line">| SoundCloud | SOUNDCLOUD_CLIENT_ID, SOUNDCLOUD_CLIENT_SECRET; approved API access |</div><div class="line">| Deezer | Accessible public artist/catalog API (availability may vary) |</div><div class="line"></div><div class="line">Provider access, quotas, rate limits and catalog restrictions are administered by the provider. Configure owner provider controls to allow only the integrations in use. No provider restriction bypass is included. Notifications are polled, not guaranteed instant; YouTube Shorts classification is best-effort from metadata and explicit markers.</div><div class="line"></div><div class="line">Official resources: [Discord developers](https://discord.com/developers/docs/intro), [YouTube Data API](https://developers.google.com/youtube/v3), [Reddit API](https://www.reddit.com/dev/api/), [Twitch](https://dev.twitch.tv/docs/api/), [Spotify](https://developer.spotify.com/documentation/web-api), [Apple iTunes Search](https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/), [SoundCloud](https://developers.soundcloud.com/docs/api/guide), [Deezer](https://developers.deezer.com/api).</div><div class="line"></div><h2>Upgrade and recovery</h2><div class="line"></div><div class="line">1. Stop Nexus; preserve its production environment and a verified database snapshot.</div><div class="line">2. Extract the complete release into a fresh directory, copy the existing environment securely, install and build.</div><div class="line">3. Start with the existing database and verify migrations; existing YouTube/Twitch legacy configuration is migrated to panel records where applicable.</div><div class="line">4. Check permissions and provider configurations. Post a controlled test in an authorized test channel. Do not bulk re-register slash commands on every startup.</div><div class="line">5. If rollback is required, stop the new process, restore the prior source and compatible DB snapshot, then restart. A source-only downgrade may not be compatible with a migrated database.</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Hosting, integration and service requirements">
+ <meta name="theme-color" content="#0b1019">
+ <title>Service requirements | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html" aria-current="page">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html" aria-current="page">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Service requirements</span></div>
+   <header class="doc-heading"><h1>Integration and service requirements</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   
+   <article><p>Nexus operates as an independent Discord application with a web
+dashboard and a compatible MySQL/TiDB database. The service requires
+Node.js 22 or newer, a correctly configured Discord application, a
+secure hosting environment and database connectivity. Preserve the
+application identity and configuration when moving between supported
+hosting environments.</p>
+<h2 id="core-settings">Core settings</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DISCORD_TOKEN, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET</td>
+<td>Existing Discord application</td>
+</tr>
+<tr class="even">
+<td>DISCORD_REDIRECT_URI, PUBLIC_URL, PORT</td>
+<td>Exact OAuth callback, public origin and listening port</td>
+</tr>
+<tr class="odd">
+<td>MYSQL_URL or MYSQL_HOST/PORT/USER/PASSWORD/DATABASE</td>
+<td>Database connection; use the driver/TLS settings appropriate to your
+service</td>
+</tr>
+<tr class="even">
+<td>MEMBERS_INTENT, MESSAGE_CONTENT_INTENT, PRESENCE_INTENT</td>
+<td>Enable only the applicable gateway intents both in Discord Developer
+Portal and application</td>
+</tr>
+<tr class="odd">
+<td>BOT_OWNER_IDS</td>
+<td>Trusted bot operator IDs</td>
+</tr>
+<tr class="even">
+<td>NEXUS_WEBHOOK_SECRET</td>
+<td>Secret for authenticated webhook integration where enabled</td>
+</tr>
+<tr class="odd">
+<td>BOT_INVITE_URL, SUPPORT_SERVER_URL</td>
+<td>Optional public Discord invite and support links; HTTPS only</td>
+</tr>
+<tr class="even">
+<td>Documentation links</td>
+<td>Served by Nexus at /docs/; no external document URL configuration
+needed</td>
+</tr>
+<tr class="odd">
+<td>PUBLIC_SHOWCASE_JSON</td>
+<td>Optional JSON array of operator-authorized server names, icon HTTPS
+URLs and member counts</td>
+</tr>
+</tbody>
+</table>
+</div><p>See <code>.env.example</code>. Provider credentials are optional; the
+corresponding search/poll feature needs access.</p>
+<h2 id="social-provider-setup">Social provider setup</h2>
+<div class="table-scroll" role="region" aria-label="Documentation table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>Service</th>
+<th>Required environment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>YouTube</td>
+<td>YOUTUBE_API_KEY for handle resolution and category metadata;
+channel-ID RSS may be available without it</td>
+</tr>
+<tr class="even">
+<td>Reddit</td>
+<td>REDDIT_CLIENT_ID, REDDIT_CLIENT_SECRET, REDDIT_USER_AGENT; approved
+API access</td>
+</tr>
+<tr class="odd">
+<td>Twitch</td>
+<td>TWITCH_CLIENT_ID, TWITCH_CLIENT_SECRET</td>
+</tr>
+<tr class="even">
+<td>Spotify</td>
+<td>SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET; API access and eligible
+catalog</td>
+</tr>
+<tr class="odd">
+<td>Apple Music/iTunes</td>
+<td>Public iTunes Search API, ARTIST_MARKET (default US)</td>
+</tr>
+<tr class="even">
+<td>SoundCloud</td>
+<td>SOUNDCLOUD_CLIENT_ID, SOUNDCLOUD_CLIENT_SECRET; approved API
+access</td>
+</tr>
+<tr class="odd">
+<td>Deezer</td>
+<td>Accessible public artist/catalog API (availability may vary)</td>
+</tr>
+</tbody>
+</table>
+</div><p>Provider access, quotas, rate limits and catalog restrictions are
+administered by the provider. Configure owner provider controls to allow
+only the integrations in use. No provider restriction bypass is
+included. Notifications are polled, not guaranteed instant; YouTube
+Shorts classification is best-effort from metadata and explicit
+markers.</p>
+<p>Official resources: <a href="https://discord.com/developers/docs/intro">Discord developers</a>,
+<a href="https://developers.google.com/youtube/v3">YouTube Data API</a>,
+<a href="https://www.reddit.com/dev/api/">Reddit API</a>, <a href="https://dev.twitch.tv/docs/api/">Twitch</a>, <a href="https://developer.spotify.com/documentation/web-api">Spotify</a>,
+<a href="https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/">Apple
+iTunes Search</a>, <a href="https://developers.soundcloud.com/docs/api/guide">SoundCloud</a>,
+<a href="https://developers.deezer.com/api">Deezer</a>.</p>
+<h2 id="service-continuity-and-recovery">Service continuity and
+recovery</h2>
+<p>Preserve a verified, access-controlled backup of server configuration
+and database records before maintenance. Use one active Nexus instance
+for each application and database deployment. Discord permission changes
+and external-provider availability may affect behavior. Verify any
+recovery or migration in an authorized test environment before applying
+it to production.</p>
+<p>Nexus does not automatically replace the registered Discord
+application-command manifest. Service availability, rate limits and
+database connectivity depend on the configured hosting and
+integrations.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>

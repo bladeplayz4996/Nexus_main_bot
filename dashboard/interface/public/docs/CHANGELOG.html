@@ -1,1 +1,75 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CHANGELOG · Nexus</title><style>body{background:#0c1420;color:#e2e8f0;font:16px/1.65 system-ui,sans-serif;margin:0}article{max-width:920px;margin:auto;padding:32px 24px 64px}a{color:#9ee8d2}h1,h2{color:white;line-height:1.2}h2{margin-top:2em}.line{min-height:10px;overflow-wrap:anywhere;white-space:pre-wrap}header{border-bottom:1px solid #344255;padding:16px 24px}header a{text-decoration:none}</style><header><a href="/home">← Nexus home</a></header><article><h1>Changelog</h1><div class="line"></div><h2>V17.1.0 — 14 December 2026</h2><div class="line"></div><div class="line">- Corrected the distinction between section directories and compact settings subsections, with direct links and back navigation.</div><div class="line">- Reorganized Invite Tracker, AutoMod and Leveling; kept the five-card Announcements directory; separated Settings/Economy editors.</div><div class="line">- Improved responsive navigation, restored desktop account details and revised Honeypot setup, response, activity, readiness and log destination.</div><div class="line">- Single-trap enforcement verifies the current Nexus-owned pinned warning and channel permissions; retries respect Discord permissions.</div><div class="line">- Added browser and security regression tests; updated demonstrably obsolete command-count, retention, routing and access assertions without changing these policies.</div><div class="line"></div><div class="line"></div><h2>V17.0.0 — 14 December 2026</h2><div class="line"></div><div class="line">- New social feed panel management with per-panel settings for YouTube, Reddit, Twitch, and artist releases.</div><div class="line">- Four artist search providers, separate editor, optional faster polling and local release-date/time hold.</div><div class="line">- Reddit keywords, score/age and content filters; Twitch live-message refresh, end action, announcement publishing and requirements; YouTube category selection and differentiated polling.</div><div class="line">- LoveCalc score refresh period, rendered image, configurable background/theme, interaction controls and aggregate statistics.</div><div class="line">- Nexus public landing page with authentic deployment status, optional operator-provided showcase, feature previews and getting-started links.</div><div class="line">- Refreshed documentation and release tests; existing Nexus visual components and earlier upgrades retained.</div><div class="line"></div><h2>Earlier upgrade series</h2><div class="line"></div><div class="line">- V16.7: raid protection, antinuke, lockdown and backup workflow.</div><div class="line">- V16.6: security overview, roles, permits, verification and join gate.</div><div class="line">- V16.5: invite tracker.</div><div class="line">- Earlier V16: translation, moderation, warnings, logging and other dashboard updates.</div><div class="line"></div><div class="line">See the included historical update files for details. Current configuration and commands are authoritative.</div></article></html>
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="description" content="Nexus release history">
+ <meta name="theme-color" content="#0b1019">
+ <title>Release notes | Nexus Documentation</title>
+ <link rel="icon" href="/nexus-logo.webp" type="image/webp">
+ <link rel="stylesheet" href="/docs/documentation.css">
+</head>
+<body>
+ <a href="#main-content" class="skip-link">Skip to content</a>
+ <header class="docs-header"><div class="header-inner">
+  <a href="/docs/README.html" class="brand"><img src="/nexus-logo.webp" alt=""><strong>Nexus</strong><span>Documentation</span></a>
+  <a href="/home" class="dashboard-link">← Nexus home</a>
+ </div></header>
+ <div class="docs-layout">
+  <aside class="desktop-nav"><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html" aria-current="page">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></aside>
+  <details class="mobile-nav"><summary>Browse documentation</summary><nav class="docs-nav" aria-label="Documentation pages"><div><p class="nav-label">Overview</p><ul><li><a href="/docs/README.html">Documentation</a></li><li><a href="/docs/CONFIGURATION.html">Feature &amp; configuration guide</a></li></ul></div><div><p class="nav-label">Reference</p><ul><li><a href="/docs/COMMANDS.html">Command reference</a></li><li><a href="/docs/VARIABLES.html">Message variables</a></li><li><a href="/docs/SETTINGS_REFERENCE.html">Settings reference</a></li><li><a href="/docs/DEPLOYMENT.html">Service requirements</a></li></ul></div><div><p class="nav-label">Release information</p><ul><li><a href="/docs/CHANGELOG.html" aria-current="page">Release notes</a></li><li><a href="/docs/TEST_REPORT.html">Verification report</a></li></ul></div><div><p class="nav-label">Legal &amp; safety</p><ul><li><a href="/docs/TERMS.html">Terms of Service</a></li><li><a href="/docs/PRIVACY.html">Privacy Policy</a></li><li><a href="/docs/SECURITY.html">Security Policy</a></li></ul></div></nav></details>
+  <main id="main-content">
+   <div class="breadcrumb"><a href="/docs/README.html">Documentation</a><span aria-hidden="true">/</span><span>Release notes</span></div>
+   <header class="doc-heading"><h1>Changelog</h1><div class="doc-meta"><span>Published <time datetime="2026-12-01">1 December 2026 (01/12/2026)</time></span><a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a></div></header>
+   
+   <article><h2 id="v1710--14-december-2026">V17.1.0 — 14 December 2026</h2>
+<ul>
+<li>Corrected the distinction between section directories and compact
+settings subsections, with direct links and back navigation.</li>
+<li>Reorganized Invite Tracker, AutoMod and Leveling; kept the five-card
+Announcements directory; separated Settings/Economy editors.</li>
+<li>Improved responsive navigation, restored desktop account details and
+revised Honeypot setup, response, activity, readiness and log
+destination.</li>
+<li>Single-trap enforcement verifies the current Nexus-owned pinned
+warning and channel permissions; retries respect Discord
+permissions.</li>
+<li>Added browser and security regression tests; updated demonstrably
+obsolete command-count, retention, routing and access assertions without
+changing these policies.</li>
+</ul>
+<h2 id="v1700--14-december-2026">V17.0.0 — 14 December 2026</h2>
+<ul>
+<li>New social feed panel management with per-panel settings for
+YouTube, Reddit, Twitch, and artist releases.</li>
+<li>Four artist search providers, separate editor, optional faster
+polling and local release-date/time hold.</li>
+<li>Reddit keywords, score/age and content filters; Twitch live-message
+refresh, end action, announcement publishing and requirements; YouTube
+category selection and differentiated polling.</li>
+<li>LoveCalc score refresh period, rendered image, configurable
+background/theme, interaction controls and aggregate statistics.</li>
+<li>Nexus public landing page with authentic deployment status, optional
+operator-provided showcase, feature previews and getting-started
+links.</li>
+<li>Refreshed documentation and release tests; existing Nexus visual
+components and earlier upgrades retained.</li>
+</ul>
+<h2 id="earlier-upgrade-series">Earlier upgrade series</h2>
+<ul>
+<li>V16.7: raid protection, antinuke, lockdown and backup workflow.</li>
+<li>V16.6: security overview, roles, permits, verification and join
+gate.</li>
+<li>V16.5: invite tracker.</li>
+<li>Earlier V16: translation, moderation, warnings, logging and other
+dashboard updates.</li>
+</ul>
+<p>See the included historical update files for details. Current
+configuration and commands are authoritative.</p>
+</article>
+   <section class="contact-panel"><h2>Contact Nexus</h2><p>Questions, privacy requests or security reports: <a href="mailto:ntgyt4996@gmail.com">ntgyt4996@gmail.com</a>.</p></section>
+   <footer class="docs-footer"><span>Nexus · Documentation</span><a href="/docs/README.html">Documentation home</a></footer>
+  </main>
+ </div>
+</body>
+</html>
