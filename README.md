@@ -1,54 +1,48 @@
-# Nexus V17.1.0
+# Nexus documentation
 
-Nexus is a configurable Discord community-management bot and responsive web dashboard. This release is a complete source project, including the bot, dashboard API and interface, MySQL/TiDB storage, migrations, assets, and tests. Nexus Music is a separate service and is not replaced by this archive.
+**Published:** 1 December 2026 (01/12/2026)  
+**Contact:** [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com)
 
-## Dashboard navigation
+Nexus is an independent Discord community-management application that brings moderation, security, engagement, automation and customization together in one dashboard. Its modular design lets each authorized server configure the features it needs while keeping server settings and administrative access separate.
 
-- **Section:** a dedicated landing page of large feature cards. Open a card to view its configuration.
-- **Subsection:** compact navigation cards within the selected configuration page. Only the selected editor is rendered.
-- Invite Tracker, AutoMod and Leveling now use this distinction. Announcements retain five feature cards; Join has Welcome settings and DM message subsections. Security pages use compact navigation where needed.
-- Existing configuration keys, permissions and server isolation are retained. Save before leaving an independent editor; Invite Tracker retains its shared draft across local sections.
-- Honeypot checks actual deployment readiness; a missing or unpinned warning cannot arm the single trap.
+## Explore Nexus
 
-Read [configuration guidance](docs/CONFIGURATION.md) and [verification results](docs/TEST_REPORT.md) before deploying.
+| Area | Capabilities |
+|---|---|
+| Community & messaging | Welcome and farewell announcements, boost messages, templates, actions, tickets and forms |
+| Engagement | Message and voice experience, rank cards, rewards, leaderboards, games and community statistics |
+| Moderation | Staff roles, sanctions, reason presets, warnings, cases and configurable event logging |
+| Invite Tracker | Source-aware join and leave messages, invite counting, exclusions, growth analytics and rankings |
+| Security | Join Gate, verification, Honeypot, raid response, Anti-Nuke, lockdown and backups |
+| Roles | Automatic, temporary, persistent and self-assignable role panels |
+| Social notifications | YouTube, Reddit, Twitch and artist-release subscriptions |
+| Economy & utilities | Server currency, shops, rewards, translation, LoveCalc and other community tools |
+| Customization | Message and embed editors, image libraries, profile appearance and server-specific preferences |
 
-## Start here
+## Using the dashboard
 
-1. Install Node.js 22 or newer and a compatible MySQL/TiDB database.
-2. Extract the archive to a new directory. Preserve the existing deployment and take a database backup before upgrading.
-3. Copy `.env.example` to `.env` and supply your existing deployment credentials. Never commit the populated file.
-4. Run:
+Sign in with Discord to view the servers you are authorized to manage. Select a server and open a feature from its navigation. A section opens a dedicated feature workspace; a subsection selects a smaller group of settings within that workspace. Changes are saved through the relevant editor.
 
-```sh
-npm ci
-npm run check
-npm run build
-npm start
-```
+Keep Nexus's Discord permissions and role hierarchy appropriate for the modules you enable. Server owners control sensitive security settings and delegated access. Existing protection rules, roles, permissions and provider restrictions continue to apply.
 
-The application runs the dashboard and Discord bot together. Keep the database and existing Discord application ID/token; startup applies supported schema migrations. Do not run two Nexus instances against the same application/database simultaneously. This release does not automatically register or replace Discord application commands. If the Discord-side command manifest is outdated, the operator must synchronize it separately through the existing authorized deployment process.
+## Documentation library
 
-## Main areas
+- [Feature and configuration guide](docs/CONFIGURATION.md) — module behavior, dashboard organization and practical guidance.
+- [Discord command reference](docs/COMMANDS.md) — commands, options and available actions.
+- [Message variables](docs/VARIABLES.md) — supported template placeholders and their contexts.
+- [Settings reference](docs/SETTINGS_REFERENCE.md) — advanced configuration fields and their purposes.
+- [Integration and service requirements](docs/DEPLOYMENT.md) — operating requirements, supported providers and service dependencies.
+- [Release notes](CHANGELOG.md) — changes across releases.
+- [Verification report](docs/TEST_REPORT.md) — historical release checks and known limitations.
 
-- Community: announcements, welcome and leave, roles, tickets, leveling, economy, suggestions, server statistics and games.
-- Moderation: permissions, warnings, reason presets, cases and one-day event logging.
-- Invite Tracker: join/leave message templates, invite counting and exclusions, growth analytics, leaderboard.
-- Security: overview, role wiring, owner-managed permits, join gate, verification, raid detection, antinuke, lockdown, backup.
-- Social: independently managed YouTube, Reddit, Twitch and artist-release panels.
-- Utilities: translation with personal preferred language and configurable LoveCalc.
-- Owner Studio: existing owner controls, templates and application configuration.
-- Public home: Nexus-branded preview, feature navigation, server management and support/legal links.
+## Legal and safety
 
-## Documentation
-
-- [Deployment](docs/DEPLOYMENT.md)
-- [Configuration and features](docs/CONFIGURATION.md)
-- [Command reference](docs/COMMANDS.md)
-- [Message variables](docs/VARIABLES.md)
-- [Release notes](CHANGELOG.md)
 - [Terms of Service](TERMS.md)
 - [Privacy Policy](PRIVACY.md)
-- [Security](SECURITY.md)
-- [Test report](docs/TEST_REPORT.md)
+- [Security Policy](SECURITY.md)
 
-The historical `NEXUS_*_UPDATE.md` files record earlier changes; current behavior takes precedence. No production credentials or real user data are distributed.
+Nexus is not affiliated with Discord or its connected third-party services. Features may depend on Discord permissions, available integrations, hosting and provider access. Automated moderation and recovery tools should be used with appropriate oversight. Nexus Music is a separate application and is not covered by this product's feature reference.
+
+## Contact and support
+
+For service questions, feature assistance, policy inquiries, privacy requests or security reports, contact [ntgyt4996@gmail.com](mailto:ntgyt4996@gmail.com). Include the relevant server or application details where appropriate, but never send credentials, tokens or sensitive private content.
