@@ -39,7 +39,7 @@ export function helpDirectory(commands,owner,category='Home',requestedPage=0,{mo
  const website=publicConfig(env),dashboard=httpsLink(env.PUBLIC_URL);
  const actions=[button('Slash',base+'mode:s:'+gi, textMode?2:1),button('Text',base+'mode:t:'+gi,textMode?1:2)];
  if(dashboard)actions.push({type:2,style:5,label:'Dashboard',url:dashboard});
- if(website.featuresUrl)actions.push({type:2,style:5,label:'Features',url:website.featuresUrl});
+ if(dashboard)actions.push({type:2,style:5,label:'Features',url:new URL(website.featuresUrl,dashboard).href});
  if(website.supportUrl)actions.push({type:2,style:5,label:'Support',url:website.supportUrl});
  components.push({type:1,components:actions});
  const description=pages[pageIndex]+(textMode?'\nText commands are visible in chat; private replies arrive in DMs. Never type secrets.':'');
