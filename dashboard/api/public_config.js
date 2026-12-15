@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { publicDocs } from '../../shared/public_docs.js';
 import { makeBotInvite, resolveInvitePermissions } from '../../shared/discord_invite.js';
 
 const { version: packageVersion } = JSON.parse(
@@ -33,10 +34,7 @@ export function publicConfig(env = process.env) {
     version,
     inviteUrl: httpsLink(env.BOT_INVITE_URL) || defaultInvite,
     supportUrl: httpsLink(env.SUPPORT_SERVER_URL),
-    termsUrl: httpsLink(env.TERMS_URL),
-    privacyUrl: httpsLink(env.PRIVACY_URL),
-    securityUrl: httpsLink(env.SECURITY_URL),
-    featuresUrl: httpsLink(env.FEATURES_URL),
+    ...publicDocs,
     invitePermissions: permissions,showcase,
   };
 }
