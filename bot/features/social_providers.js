@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {fetchProvider} from '../global_addons/safe_url.js';
+import {providerRule} from '../global_addons/owner_controls.js';
 import {AppError} from '../global_addons/error_logger.js';
 import {youtubeIdentity,redditIdentity,twitchIdentity} from '../../shared/social_feed_settings.js';
 const json=async(url,opts)=>JSON.parse(await fetchProvider(url,opts));
@@ -17,24 +18,105 @@ async function soundcloud(path,params={}){return json(qs('https://api.soundcloud
 async function reddit(path,params={}){return json(qs('https://oauth.reddit.com/'+path,params),{headers:{Authorization:'Bearer '+await token('REDDIT'),'User-Agent':process.env.REDDIT_USER_AGENT||'NexusDiscordBot/17.0'}})}
 const youtubeKey=()=>String(process.env.YOUTUBE_API_KEY??'').trim();
 const youtubeCache=new Map(),youtubePending=new Map();
+const youtubeHosts=['www.googleapis.com','youtube.googleapis.com'];
+const networkCodes=new Set(['ENOTFOUND','EAI_AGAIN','ECONNREFUSED','ECONNRESET','ENETUNREACH','EHOSTUNREACH','ETIMEDOUT','EPIPE','UND_ERR_CONNECT_TIMEOUT','UND_ERR_HEADERS_TIMEOUT','UND_ERR_BODY_TIMEOUT','UND_ERR_SOCKET','CERT_HAS_EXPIRED','SELF_SIGNED_CERT_IN_CHAIN','UNABLE_TO_VERIFY_LEAF_SIGNATURE','UNABLE_TO_GET_ISSUER_CERT_LOCALLY','ERR_TLS_CERT_ALTNAME_INVALID']);
+function networkCode(e){
+ const causes=[e,e?.cause,...(Array.isArray(e?.cause?.errors)?e.cause.errors:[])];
+ return causes.map(c=>c?.code).find(code=>networkCodes.has(code))??null;
+}
 function youtubeFailure(e){
  const reasons=(e.providerReasons??[]).map(x=>x.toLowerCase()).join(' ');
- if(/quota|ratelimit|rate_limit|daily_limit|dailylimit/.test(reasons)||e.status===429)return new AppError('YouTube API quota or rate limit reached. Check Google Cloud Quotas and retry after reset.',429);
- if(/accessnotconfigured|service_disabled|api_disabled/.test(reasons))return new AppError('Enable YouTube Data API v3 in the Google Cloud project owning YOUTUBE_API_KEY.',503);
- if(/keyinvalid|api_key_invalid|keyexpired|api_key_expired/.test(reasons)||e.status===401)return new AppError('YouTube API key is invalid or expired. Check YOUTUBE_API_KEY in FadeHost.',503);
- if(/referrer|ip_address|api_key_service_blocked|apikeyserviceblocked|iprefererblocked|api_key_blocked/.test(reasons))return new AppError('YouTube API key restrictions block this server. Check allowed APIs and server IP restrictions (not browser referrers).',503);
- if(e.status===403)return new AppError('YouTube API access denied. Check the key, API enablement, quota and application restrictions.',503);
- if(e.status===400)return new AppError('YouTube rejected the search. Check the handle or channel URL and API key.',400);
- if(e.message==='Provider disabled by bot owner')return new AppError('YouTube API requests are disabled by Nexus owner provider settings.',503);
- if(e.name==='SyntaxError')return new AppError('YouTube returned an invalid response. Check FadeHost outbound access to www.googleapis.com.',502);
- if(e.name==='TimeoutError'||e.name==='AbortError')return new AppError('YouTube request timed out. Check FadeHost outbound network access and retry.',504);
- return new AppError('YouTube API unavailable. Check FadeHost access to www.googleapis.com and retry.',502);
+ const network=networkCode(e);
+ const fail=(code,message,status,retryable=false)=>Object.assign(new AppError(message,status),{diagnosticCode:code,retryable});
+ if(/quota|ratelimit|rate_limit|daily_limit|dailylimit/.test(reasons)||e.status===429)return fail('QUOTA_LIMIT','YouTube API quota or rate limit reached. Check Google Cloud Quotas and retry after reset.',429);
+ if(/accessnotconfigured|service_disabled|api_disabled/.test(reasons))return fail('API_DISABLED','Enable YouTube Data API v3 in the Google Cloud project owning YOUTUBE_API_KEY.',503);
+ if(/keyinvalid|api_key_invalid|keyexpired|api_key_expired/.test(reasons)||e.status===401)return fail('API_KEY_INVALID','YouTube API key is invalid or expired. Check YOUTUBE_API_KEY in FadeHost.',503);
+ if(/referrer|ip_address|api_key_service_blocked|apikeyserviceblocked|iprefererblocked|api_key_blocked/.test(reasons))return fail('KEY_RESTRICTION','YouTube API key restrictions block this server. Check allowed APIs and server IP restrictions (not browser referrers).',503);
+ if(e.status===403)return fail('ACCESS_DENIED','YouTube API access denied. Check API enablement, quota and application restrictions.',503);
+ if(e.status===400)return fail('BAD_REQUEST','YouTube rejected the search. Check the handle or channel URL and API key.',400);
+ if(e.message==='Provider disabled by bot owner')return fail('PROVIDER_DISABLED','YouTube API requests are disabled by Nexus owner provider settings.',503);
+ if(Number.isInteger(e.status)&&e.status>=500)return fail('UPSTREAM_HTTP_'+e.status,'YouTube endpoint returned HTTP '+e.status+'.',502,true);
+ if(network==='ENOTFOUND'||network==='EAI_AGAIN')return fail(network,'FadeHost could not resolve the Google API hostname (DNS).',502,true);
+ if(network&&/CERT|TLS/.test(network))return fail(network,'FadeHost could not verify the Google API TLS certificate. Do not disable TLS verification.',502,true);
+ if(e.name==='TimeoutError'||e.name==='AbortError'||network?.includes('TIMEOUT')||network==='ETIMEDOUT')return fail(network??'TIMEOUT','YouTube connection timed out from FadeHost.',504,true);
+ if(network)return fail(network,'FadeHost could not connect to Google API: '+network+'.',502,true);
+ if(e.name==='SyntaxError')return fail('INVALID_RESPONSE','YouTube returned an invalid response. Check FadeHost outbound access.',502,true);
+ return fail('NETWORK_ERROR','Google API connection failed from FadeHost.',502,true);
 }
-async function youtube(path,params){
- const key=youtubeKey();if(!key)throw new AppError('YOUTUBE_API_KEY is missing. Set it in the Nexus Main FadeHost environment, or search with an exact UC channel ID.',503);
- try{const data=await json(qs('https://www.googleapis.com/youtube/v3/'+path,params),{headers:{'X-Goog-Api-Key':key},includeErrorReason:true});
- if(!Array.isArray(data?.items)){const e=new SyntaxError('Invalid YouTube response');throw e;}return data;
- }catch(e){throw youtubeFailure(e)}
+const keyInfo=()=>({configured:!!youtubeKey(),standardFormat:/^AIza[A-Za-z0-9_-]{35}$/.test(youtubeKey()),hasOuterWhitespace:String(process.env.YOUTUBE_API_KEY??'')!==youtubeKey()});
+let preferredHost=youtubeHosts[0],preferUntil=0;
+async function youtube(path,params,{attempts=[]}={}){
+ const key=youtubeKey();
+ if(!key)throw Object.assign(new AppError('YOUTUBE_API_KEY is missing. Set it in the Nexus Main FadeHost environment, or use an exact UC channel ID.',503),{diagnosticCode:'MISSING_KEY',attempts});
+ // Respect the pre-existing owner switch for Google API access; an alternate
+ // endpoint must not bypass a disabled provider.
+ if(providerRule(youtubeHosts[0]).enabled===false)throw Object.assign(youtubeFailure(Error('Provider disabled by bot owner')),{attempts});
+ const order=preferUntil>Date.now()?[preferredHost,...youtubeHosts.filter(x=>x!==preferredHost)]:youtubeHosts;
+ let last;
+ for(const host of order){
+   const start=Date.now();
+   if(providerRule(host).enabled===false){attempts.push({host,code:'PROVIDER_DISABLED',ms:0});continue;}
+   try{
+     const data=await json(qs('https://'+host+'/youtube/v3/'+path,params),{headers:{'X-Goog-Api-Key':key},includeErrorReason:true,timeoutMs:4500,maxTimeoutMs:4500});
+     if(!Array.isArray(data?.items))throw new SyntaxError('Invalid YouTube response');
+     attempts.push({host,code:'OK',http:200,ms:Date.now()-start});
+     preferredHost=host;preferUntil=Date.now()+300000;
+     return data;
+   }catch(raw){
+     const error=youtubeFailure(raw);
+     attempts.push({host,code:error.diagnosticCode,http:Number.isInteger(raw.status)?raw.status:null,ms:Date.now()-start});
+     last=Object.assign(error,{attempts});
+     // Valid Google client errors (credentials, quota, permissions, invalid
+     // query) must not be retried on a second address.
+     if(!error.retryable)throw last;
+   }
+ }
+ throw last??Object.assign(youtubeFailure(Error('Provider disabled by bot owner')),{attempts});
+}
+export function youtubeSearchError(error){
+ return {ok:false,items:[],error:error instanceof AppError?error.message:'YouTube search failed inside Nexus.',diagnostics:{
+   ...keyInfo(),code:error.diagnosticCode??(error instanceof AppError?'INVALID_QUERY':'INTERNAL_ERROR'),
+   attempts:Array.isArray(error.attempts)?error.attempts:[]
+ }};
+}
+export async function youtubeDiagnostics(){
+ const attempts=[],start=Date.now(),config=keyInfo();
+ try{
+   const data=await youtube('channels',{part:'snippet',forHandle:'GoogleDevelopers'},{attempts});
+   return {...config,ok:true,code:'OK',message:'Google API is reachable and accepted the key.',attempts,results:data.items.length,ms:Date.now()-start};
+ }catch(error){
+   const failure=youtubeSearchError(error);
+   return {...config,ok:false,code:failure.diagnostics.code,message:failure.error,attempts,ms:Date.now()-start};
+ }
+}
+// A single process-wide read-only probe, shared and cached briefly. Return a
+// running result immediately so a hosting reverse proxy cannot mask a slow probe.
+let diagnosticRun=null;
+export function youtubeDiagnosticSnapshot(){
+ const hash=createHash('sha256').update(youtubeKey()).digest('hex'),now=Date.now();
+ if(diagnosticRun?.hash===hash&&(diagnosticRun.state==='running'||now-diagnosticRun.finished<20000)){
+   return diagnosticRun.state==='running'?{state:'running',...keyInfo()}:{state:'complete',...diagnosticRun.result};
+ }
+ const job={hash,state:'running',finished:0,result:null};diagnosticRun=job;
+ void youtubeDiagnostics().then(result=>{job.result=result;job.state='complete';job.finished=Date.now();},()=>{job.result={...keyInfo(),ok:false,code:'INTERNAL_ERROR',message:'Nexus diagnostics failed.',attempts:[]};job.state='complete';job.finished=Date.now();});
+ return {state:'running',...keyInfo()};
+}
+// Dashboard searches use a short-lived, bounded job result rather than holding
+// an HTTP request open while an external endpoint times out.
+const youtubeSearchJobs=new Map();
+export function youtubeSearchSnapshot(query){
+ const q=String(query).trim(),now=Date.now();
+ const hash=createHash('sha256').update(youtubeKey()).update('\0'+q).digest('hex');
+ const current=youtubeSearchJobs.get(hash);
+ if(current&&(current.state==='running'||now-current.finished<20000)){
+   return current.state==='running'?{state:'running'}:{state:'complete',...current.result};
+ }
+ for(const [key,job] of youtubeSearchJobs)if(job.state==='complete'&&now-job.finished>=20000)youtubeSearchJobs.delete(key);
+ if([...youtubeSearchJobs.values()].filter(job=>job.state==='running').length>=16||youtubeSearchJobs.size>=200)
+   return {state:'complete',ok:false,items:[],error:'YouTube search is busy. Wait a moment and retry.',diagnostics:{...keyInfo(),code:'SEARCH_BUSY',attempts:[]}};
+ const job={state:'running',finished:0,result:null};youtubeSearchJobs.set(hash,job);
+ void searchYouTube(q).then(items=>{job.result={ok:true,items};},error=>{job.result=youtubeSearchError(error);}).finally(()=>{job.state='complete';job.finished=Date.now();});
+ return {state:'running'};
 }
 async function searchYouTube(query){
  const identity=youtubeIdentity(query);
