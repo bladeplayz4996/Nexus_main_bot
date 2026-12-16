@@ -1,3 +1,4 @@
+import {whitelist,saveWhitelist} from '../../bot/features/guild_whitelist.js';
 import {listBlocklist,editBlocklist} from '../../bot/features/blocklist_library.js';
 import {formPanelRoutes} from './form_panel_routes.js';
 import personalRankRoutes from './personal_rank_routes.js';
@@ -155,6 +156,8 @@ export function createServer(client) {
     res.json({...saved,descriptionSync,registrationPending:!!(descriptionSync?.missing?.length||descriptionSync?.failed?.length)});
   });
   const owner=(req,res,next)=>{assertBotOwner(req.session.user_data.id);res.set('Cache-Control','private, no-store');next();};
+  app.get('/api/v1/owner-whitelist',requireAuth,owner,async(req,res)=>res.json(await whitelist.state(client)));
+  app.put('/api/v1/owner-whitelist',requireAuth,owner,csrf,async(req,res)=>res.json(await saveWhitelist(client,req.body,req.session.user_data.id)));
   app.get('/api/v1/owner-runtime',requireAuth,owner,async(req,res)=>res.json({...runtimeSnapshot(client,(()=>{try{const s=statfsSync(process.cwd());return {totalBytes:s.blocks*s.bsize,freeBytes:s.bavail*s.bsize}}catch{return null}})()),databaseBytes:await databaseStorage()}));
   app.get('/api/v1/owner-onboarding',requireAuth,owner,async(req,res)=>res.json({...await readOnboarding(),variables:onboardingVariables,defaults:defaultOnboarding(),linksConfigured:!!onboardingLinks('123456789012345678')}));
   app.put('/api/v1/owner-onboarding',requireAuth,owner,csrf,async(req,res)=>{await verifyNewEmojis(client,(await readOnboarding()).value,req.body.value);res.json(await saveOnboarding(req.session.user_data.id,req.body.value,req.body.revision));});
