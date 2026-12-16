@@ -83,7 +83,7 @@ export function createServer(client) {
   // With zero trusted hops, deliberately identify the socket peer; forwarded
   // headers are ignored, not trusted. An explicitly configured hop count still
   // receives the library's standard validation.
-  app.use(['/api','/auth'],rateLimit({windowMs:60000,limit:180,standardHeaders:true,legacyHeaders:false,...(!hops?{validate:{xForwardedForHeader:false}}:{})}));
+  app.use(['/api','/auth'],rateLimit({windowMs:60000,limit:180,standardHeaders:true,legacyHeaders:false,handler:(_req,res)=>res.status(429).json({error:'Dashboard request limit reached. Wait a moment and retry.'}),...(!hops?{validate:{xForwardedForHeader:false}}:{})}));
   app.get(['/health', '/api/health'], (req, res) =>
     res.json({ status: 'running', bot: client.isReady(), commands: !!client.nexusRegistered })
   );

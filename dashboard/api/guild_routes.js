@@ -56,7 +56,7 @@ import {
 import { dashboardCommandPaths, protectedCommand } from '../../bot/global_addons/command_paths.js';
 import { caseMaterials, evidenceFile } from '../../bot/features/case_evidence.js';
 import { publishTicketPanel, panelTickets, dashboardTicketAction } from '../../bot/features/support_panels.js';
-import { publishPanel } from '../../bot/features/role_panels.js';
+import { publishPanel, saveAndPublishPanel } from '../../bot/features/role_panels.js';
 import { review } from '../../bot/features/recovery_appeals.js';
 import { releaseQuarantine } from '../../bot/features/security_nuke_feature.js';
 import { backupDiff, restoreNames, backupInventory, createDesignBackup, previewDesign, restoreDesign } from '../../bot/features/backup_restore.js';
@@ -72,6 +72,7 @@ import {
   collections,
   list,
   writeRecord,
+  validateRecord,
   deleteRecord
 } from '../../bot/global_addons/collections.js';
 import { renderGuildMessage } from '../../bot/global_addons/template_service.js';
@@ -649,7 +650,7 @@ export function guildRoutes(client) {
     if((feedSearchTimes.get(key)??0)>now-1500)throw new AppError('Please wait before searching again',429);
     feedSearchTimes.set(key,now);if(feedSearchTimes.size>3000)feedSearchTimes.delete(feedSearchTimes.keys().next().value);
     const query=String(req.query.q??'').trim();if(!query||query.length>100)throw new AppError('Enter a source name (1–100 characters)');
-    try{res.json({items:await searchSocial(req.params.platform,String(req.query.provider??'apple'),query)})}catch(e){throw new AppError(e instanceof AppError?e.message:'Provider search unavailable; check credentials, API access and rate limits',502)}
+    try{res.json({items:await searchSocial(req.params.platform,String(req.query.provider??'apple'),query)})}catch(e){if(e instanceof AppError)throw e;throw new AppError('Provider search unavailable; check credentials, API access and rate limits',502)}
   });
   const feedRows=async req=>(await list(req.guild.id,'feed_subscriptions')).filter(x=>x.data.platform===req.params.platform);
   r.get('/:guildId/social-feeds/:platform',async(req,res)=>{
@@ -692,14 +693,25 @@ export function guildRoutes(client) {
     }
     res.json({ items });
   });
+  const saveRolePanel = async req => {
+    const g=req.guild, id=req.params.id, actor=req.member.id;
+    const data=validateRecord(g,'role_panels',req.body.data);
+    return saveAndPublishPanel(g,id,data,actor,req.body.revision,
+      ()=>writeRecord(g,'role_panels',data,actor,id,req.body.revision),
+      async()=>{const settings=await getConfig(g.id,'reaction_roles');
+        if(!settings.value.enabled)await save(g,'reaction_roles',{...settings.value,enabled:true},settings.revision,actor);
+      });
+  };
   r.post('/:guildId/collections/:kind', async (req, res) => {
     if(req.params.kind==='forms'&&req.body.data?.type==='appeal'&&!req.member.permissions.has(P.BanMembers))throw new AppError('Ban Members permission required to configure appeals',403);
     await resources(req.guild);
+    if(req.params.kind==='role_panels')return res.json(await saveRolePanel(req));
     res.json(await writeRecord(req.guild, req.params.kind, req.body.data, req.member.id));
   });
   r.put('/:guildId/collections/:kind/:id', async (req, res) => {
     if(req.params.kind==='forms'){const old=(await list(req.guild.id,'forms')).find(r=>r.id===req.params.id);if((old?.data.type==='appeal'||req.body.data?.type==='appeal')&&!req.member.permissions.has(P.BanMembers))throw new AppError('Ban Members permission required to configure appeals',403);if(old?.data.questions&&old.data.type!==req.body.data?.type)throw new AppError('Create a separate panel to change the form type',409);}
     await resources(req.guild);
+    if(req.params.kind==='role_panels')return res.json(await saveRolePanel(req));
     res.json(
       await writeRecord(
         req.guild,
