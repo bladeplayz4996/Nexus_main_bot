@@ -14,7 +14,7 @@ export function youtubeIdentity(v){let input=String(v??'').trim();if(/^(?:www\.|
 export function redditIdentity(v){return String(v??'').trim().replace(/^https:\/\/(?:www\.)?reddit\.com\/r\//i,'').replace(/^\/?r\//i,'').replace(/\/$/,'').toLowerCase()}
 export function twitchIdentity(v){return String(v??'').trim().replace(/^https:\/\/(?:www\.)?twitch\.tv\//i,'').replace(/\/$/,'').toLowerCase()}
 export function feedMatch(d,e,now=Date.now()){
- if(d.platform==='youtube'&&(!e.category||!d.categories.includes(e.category)))return 'exclude';
+ if(d.platform==='youtube'&&(!e.category||(e.category==='unclassified'?d.categories.length!==3:!d.categories.includes(e.category))))return 'exclude';
  const words=d.keywords?.length?d.keywords:d.filter?[d.filter]:[];
  if(words.length&&!words.some(w=>(e.title+' '+(e.text??'')).toLowerCase().includes(w.toLowerCase())))return 'exclude';
  if(d.platform==='reddit'){
