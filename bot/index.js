@@ -1,3 +1,4 @@
+import {whitelist} from './features/guild_whitelist.js';
 import {loveInteraction} from './features/lovecalc.js';
 import {raidObserve,raidInteraction,raidTick} from './features/raid_response.js';
 import {applyAutoNickname} from './features/auto_nickname.js';
@@ -192,6 +193,8 @@ client.once(
     void safe('emoji.initial',()=>fetchApplicationEmojiCatalog(client))();
     void verifyNexusCommands();
     await safe('presence', () => presenceTick(client))();
+    void whitelist.reconcile(client);
+    whitelist.start(client);
     for (const g of client.guilds.cache.values()) {
       await safe('guild.initial', () => ensureGuild(g))();
       void safe('invite.initial', () => refreshInviteSnapshot(g))();
@@ -199,7 +202,7 @@ client.once(
   })
 );
 
-client.on(Events.GuildCreate, safe('guild.add', async g => { await ensureGuild(g); void greetInviter(g).then(status=>console.log(JSON.stringify({scope:'inviter.onboarding',status}))).catch(e=>logError('inviter.onboarding',e)); await refreshInviteSnapshot(g); }));
+client.on(Events.GuildCreate, safe('guild.add', async g => { if(!await whitelist.check(client,g))return; await ensureGuild(g); void greetInviter(g).then(status=>console.log(JSON.stringify({scope:'inviter.onboarding',status}))).catch(e=>logError('inviter.onboarding',e)); await refreshInviteSnapshot(g); }));
 client.on(Events.InviteCreate, safe('invite.create', invite => inviteChanged(invite)));
 client.on(Events.InviteDelete, safe('invite.delete', invite => inviteChanged(invite, true)));
 client.on(Events.ShardDisconnect, (_event, shardId) => {
