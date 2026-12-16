@@ -16,7 +16,7 @@ export const rolePanelDescriptions = {
   remove: 'Select an option to remove its roles.',
   multi: 'Toggle multiple entries, up to the configured selection limit.',
   single: 'One choice at a time. Choosing another replaces the previous choice.',
-  unique: 'One choice at a time. Remove your current choice before choosing another.',
+  unique: 'One choice at a time. Use Clear my selection (dropdown), toggle off the current button, or remove your reaction before choosing another.',
   sticky:
     'Claim roles without self-removal; eligible roles held when leaving are restored on rejoin.',
   binding: 'One permanent choice per panel. Members cannot switch or remove it themselves.'
@@ -105,4 +105,26 @@ export function buttonOptionRows(options){
  const groups=new Map();
  options.forEach((entry,index)=>{const row=entry.row??Math.floor(index/5);if(!Number.isInteger(row)||row<0||row>4)throw new Error('Choose a button row from 1 to 5');const list=groups.get(row)??[];list.push({entry,index});if(list.length>5)throw new Error('A button row supports up to five options');groups.set(row,list);});
  return [...groups].sort(([a],[b])=>a-b).map(([,list])=>list);
+}
+
+// Entitlements are provenance, not proof that a role is still held. Sticky and
+// Binding intentionally retain their prior claims; ordinary grants do not.
+export function reconcilePanelOwnership(d,options,records,liveRoles,joinedTimestamp) {
+  const current=new Set(options.flatMap(o=>o.roles)), owned=[], stale=[];
+  const permanentClaim=['sticky','binding'].includes(d.mode);
+  for(const record of records) {
+    const r=record.data, stillHeld=liveRoles.has(r.role);
+    if(!permanentClaim&&(!stillHeld||(r.joined!==undefined&&r.joined!==joinedTimestamp))){
+      stale.push(record);continue;
+    }
+    if(current.has(r.role))owned.push(r.role);
+  }
+  const known=new Set(owned);
+  const previous=options.flatMap((o,i)=>{
+    if(['message','ephemeral'].includes(o.action)||!o.roles.length)return [];
+    // Partial multi-role exclusive selections still count as a choice.
+    const partial=['unique','single','binding'].includes(d.mode)||o.action==='random';
+    return (partial?o.roles.some(r=>known.has(r)):o.roles.every(r=>known.has(r)))?[i]:[];
+  });
+  return {owned:[...known],stale,previous};
 }

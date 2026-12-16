@@ -2,14 +2,13 @@ import {
   panelOptions as opts,
   panelLimit as limit,
   panelCapacity,
-  planPanelSelection, buttonOptionRows
+  planPanelSelection, buttonOptionRows, reconcilePanelOwnership
 } from './role_panel_rules.js';
 import { q, audit, getDatabase } from '../global_addons/db.js';
 import { roleSafe, reservedDashboardRoles, roleSafeForAssignment } from '../global_addons/permission_guard.js';
 import { renderGuildMessage } from '../global_addons/template_service.js';
 import { context } from '../global_addons/variable_parser.js';
-import { AppError } from '../global_addons/error_logger.js';
-import { cooldown } from '../global_addons/cooldown_manager.js';
+import { AppError, logError } from '../global_addons/error_logger.js';
 import { config } from '../global_addons/config_service.js';
 
 const styles = { primary: 1, secondary: 2, success: 3, danger: 4 };
@@ -19,7 +18,17 @@ const messageOption=o=>['message','ephemeral'].includes(o.action);
 const componentCount=nodes=>nodes.reduce((n,c)=>n+1+componentCount(c.components??[])+(c.accessory?1:0),0);
 
 // One runtime instance serves the guild. Serialize a member's changes to one panel.
-const pending = new Map();
+const pending = new Map(), selectionDepth = new Map();
+async function serializeSelection(key, run) {
+  const count = selectionDepth.get(key) ?? 0;
+  if (count >= 6) throw new AppError('Too many role actions queued; wait for the current action');
+  selectionDepth.set(key, count + 1);
+  try { return await serialized(key, run); }
+  finally {
+    const left = selectionDepth.get(key) - 1;
+    if (left) selectionDepth.set(key, left); else selectionDepth.delete(key);
+  }
+}
 
 async function serialized(key, run) {
   const before = pending.get(key) ?? Promise.resolve();
@@ -54,7 +63,7 @@ export function panelComponents(id, d, roles, g, revision) {
     return [];
   }
   if (d.interface === 'menu') {
-    return [
+    const rows = [
       {
         type: 1,
         components: [
@@ -74,6 +83,10 @@ export function panelComponents(id, d, roles, g, revision) {
         ]
       }
     ];
+    if(d.mode==='unique'&&d.removeOnToggle!==false)rows.push({type:1,components:[{
+      type:2,style:2,label:'Clear my selection',custom_id:'nx:rolepanel:'+id+':clear'+suffix
+    }]});
+    return rows;
   }
   return buttonOptionRows(options).map(row => ({
     type: 1,
@@ -88,15 +101,11 @@ export function panelComponents(id, d, roles, g, revision) {
 }
 
 export async function publishPanel(g, id, actor) {
-  return serialized(g.id + ':publish:' + id, () => publishPanelUnlocked(g, id, actor));
+  return serialized(g.id + ':publish:' + id, async () => {try{return await publishPanelUnlocked(g,id,actor)}catch(e){throw new AppError(publicationError(e),e instanceof AppError?e.status:502)}});
 }
 
-async function publishPanelUnlocked(g, id, actor) {
-  const row = (await q('record.get', [g.id, 'role_panels', id])).rows[0];
-  if (!row || row.data.enabled === false) {
-    throw new AppError('Panel not found or disabled', 404);
-  }
-  const d = { mode: 'multi', interface: 'button', ...row.data },
+async function preparePanel(g, data, id, revision) {
+  const d = { mode: 'multi', interface: 'button', ...data },
     all = opts(d).flatMap((x) => x.roles),
     roles = all.map((x) => g.roles.cache.get(x));
   const reserved = await reservedDashboardRoles(g.id);
@@ -108,7 +117,7 @@ async function publishPanelUnlocked(g, id, actor) {
     throw new AppError('Channel unavailable');
   }
   const payload = await renderGuildMessage(d.message, context(g, null, ch));
-  const controls=panelComponents(id,d,roles,g,row.revision);
+  const controls=panelComponents(id,d,roles,g,revision);
   const native=payload.flags===32768;
   payload.components = native?[...(payload.components??[]),...controls]:[...controls,...(payload.components??[])];
   if(native?componentCount(payload.components)>40:payload.components.length>5)throw new AppError('Panel exceeds the Discord component budget; shorten the message or reduce options');
@@ -147,12 +156,49 @@ async function publishPanelUnlocked(g, id, actor) {
     payload.embeds = [...embeds, { title: 'Role choices', description: legend, color: 0x378bff }];
     }
   }
+  return {d,roles,ch,payload,native,controls};
+}
+
+// Save and Discord sync share the same lock. Preflight the actual guild context
+// before committing, so invalid optional links / component budgets cannot stale a live panel.
+export async function saveAndPublishPanel(g, id, data, actor, revision, write, enableModule) {
+  const execute = async () => {
+    const nextRevision = id ? Number(revision) + 1 : 1;
+    let prepared;
+    if(data.enabled!==false)try{prepared=await preparePanel(g,data,id??'preview',nextRevision)}catch(error){throw new AppError(publicationError(error),error instanceof AppError?error.status:502)};
+    const saved = await write();
+    if (!prepared) return {...saved,revision:nextRevision,published:false};
+    try {
+      await enableModule();
+      // New panels receive their database ID on insert. Only generated controls are rewritten.
+      if (!id) for (const row of prepared.controls) for (const c of row.components)
+        c.custom_id = c.custom_id.replace('nx:rolepanel:preview:', 'nx:rolepanel:'+saved.id+':');
+      const result = await publishPanelUnlocked(g,saved.id,actor,prepared);
+      return {...saved,revision:result.revision,published:true,messageId:result.id};
+    } catch (error) {
+      return {...saved,revision:nextRevision,published:false,publishError:publicationError(error)};
+    }
+  };
+  return id ? serialized(g.id+':publish:'+id,execute) : execute();
+}
+function publicationError(error) {
+  if (error instanceof AppError) return error.message;
+  const messages={50013:'Discord: missing permissions (check Manage Roles, Send Messages, Read Message History and Add Reactions)',50001:'Discord: missing channel access',10003:'Discord: channel not found',50035:'Discord rejected the message format; check your embeds, emojis and components'};
+  if (messages[error?.code]) return messages[error.code];
+  logError('rolepanel.publish',error);
+  return 'Discord or database sync failed; retry Save or Publish after checking bot connectivity';
+}
+
+async function publishPanelUnlocked(g, id, actor, prepared) {
+  const row = (await q('record.get', [g.id, 'role_panels', id])).rows[0];
+  if (!row || row.data.enabled === false) throw new AppError('Panel not found or disabled',404);
+  const {d,roles,ch,payload,native} = prepared ?? await preparePanel(g,row.data,id,row.revision);
   const old = (await q('record.get', [g.id, 'role_panel_deployment', id])).rows[0];
   let msg;
   if (old?.data.channel === ch.id && (old.data.native??false)===native) {
-    msg = await ch.messages.fetch(old.data.message).catch(() => null);
+    msg = await ch.messages.fetch({message:old.data.message,force:true}).catch(error => {if(Number(error.code)===10008)return null;throw error});
     if (msg?.author.id === g.client.user.id) {
-      msg = await msg.edit(payload);
+      msg = await msg.edit({...payload, attachments:[]});
     } else {
       msg = null;
     }
@@ -179,7 +225,7 @@ async function publishPanelUnlocked(g, id, actor) {
   }
   if (d.interface === 'reaction') {
     for (const r of opts(d, roles)) {
-      await msg.react(g.emojis.cache.get(r.emoji) ?? r.emoji);
+      if (![...msg.reactions.cache.values()].some(x=>x.me&&(x.emoji.id??x.emoji.name)===r.emoji)) await msg.react(g.emojis.cache.get(r.emoji) ?? r.emoji);
     }
   }
   await q('record.role_panel_deployment.upsert', [
@@ -198,16 +244,14 @@ async function publishPanelUnlocked(g, id, actor) {
       }
     } catch {}
   }
-  await audit(g.id, actor, 'rolepanel.publish', { id, message: msg.id });
-  return { id: msg.id };
+  await audit(g.id, actor, 'rolepanel.publish', { id, message: msg.id }).catch(e=>logError('rolepanel.audit',e));
+  return { id: msg.id, revision:row.revision };
 }
 
 async function applySelection(g, row, member, action) {
   const id = row.id,
     d = row.data,
-    options = opts(d),
-    ids = options.flatMap((o) => o.roles),
-    owned = [];
+    options = opts(d);
   if (d.enabled === false) {
     throw new AppError('Panel disabled');
   }
@@ -231,34 +275,15 @@ async function applySelection(g, row, member, action) {
     for(const rid of roleChoices.flatMap(i=>options[i].roles)){const r=g.roles.cache.get(rid);if(!safe(g,r)||reserved.has(r.id))throw new AppError('Role unavailable');if(member.roles.cache.has(rid)){await member.roles.remove(r);removed.push(rid);}await q('record.entitlement.delete',[g.id,id+':'+member.id+':'+rid]);}
     return {roles:[],added:[],removed,publicMessages,privateMessages,notify:roleChoices.some(i=>options[i].notify!==false)};
   }
-  for (const rid of ids) {
-    const key = id + ':' + member.id + ':' + rid,
-      entitlement = (await q('record.get', [g.id, 'panel_entitlement', key])).rows[0];
-    if (entitlement) {
-      owned.push(rid);
-    }
-  }
-  const previous = options
-    .map((o, i) => {
-      // A partially completed binding must not allow switching to another choice.
-      if(messageOption(o))return -1;
-      const held =
-        d.mode === 'binding'||o.action==='random'
-          ? o.roles.some((r) => owned.includes(r))
-          : o.roles.every((r) => owned.includes(r));
-      return held ? i : -1;
-    })
-    .filter((x) => x >= 0);
-  if (d.mode === 'binding' && !previous.length) {
-    const former = await getDatabase().collection('records').findOne({
-      guild_id: g.id,
-      kind: 'panel_entitlement',
-      'data.panel': id,
-      'data.user': member.id
-    });
-    if (former) {
-      throw new AppError('Your previous binding choice is no longer available');
-    }
+  // One indexed member lookup, instead of one database round trip per option.
+  const records = await getDatabase().collection('records').find({
+    guild_id:g.id,kind:'panel_entitlement',actor:member.id,'data.panel':id,'data.user':member.id
+  }).toArray();
+  const {owned,stale,previous} = reconcilePanelOwnership(d,options,records,member.roles.cache,member.joinedTimestamp);
+  // Do not adopt roles granted by staff or another panel. Forget only stale grants.
+  await Promise.all(stale.map(record=>q('record.entitlement.delete',[g.id,record.id])));
+  if (d.mode === 'binding' && !previous.length && records.length) {
+    throw new AppError('Your previous binding choice is no longer available');
   }
   let desired;
   try {
@@ -278,6 +303,10 @@ async function applySelection(g, row, member, action) {
     }
   }
   const added = [], removed = [];
+  for (const rid of owned.filter(x=>!roles.includes(x))) {
+    const r=g.roles.cache.get(rid);
+    if(member.roles.cache.has(rid)&&(!safe(g,r)||reserved.has(r.id))) throw new AppError('Former panel role no longer safe');
+  }
   for (const rid of owned.filter((x) => !roles.includes(x))) {
     const r = g.roles.cache.get(rid);
     if (member.roles.cache.has(rid)) {
@@ -300,12 +329,15 @@ async function applySelection(g, row, member, action) {
     if (!owned.includes(rid)) {
       const key = id + ':' + member.id + ':' + rid,
         expires = d.temporaryMinutes ? Date.now() + d.temporaryMinutes * 60000 : 0;
-      await q('record.entitlement.create', [
+      try { await q('record.entitlement.create', [
         g.id,
         key,
         { role: rid, panel: id, user: member.id, expires,joined:member.joinedTimestamp },
         member.id
-      ]);
+      ]); } catch(error) {
+        if(added.includes(rid)) await member.roles.remove(rid,'Nexus could not record role grant').catch(e=>logError('rolepanel.grant.rollback',e));
+        throw error;
+      }
       if (expires) {
         await getDatabase()
           .collection('jobs')
@@ -327,8 +359,8 @@ async function applySelection(g, row, member, action) {
       }
     }
   }
-  await audit(g.id, member.id, 'rolepanel.select', { id, roles });
-  return { roles, added, removed,publicMessages,privateMessages,notify:(action.kind==='remove'?[action.index]:roleChoices).some(i=>options[i].notify!==false) };
+  await audit(g.id, member.id, 'rolepanel.select', { id, roles }).catch(e=>logError('rolepanel.audit',e));
+  return { roles, added, removed,publicMessages,privateMessages,notify:(action.kind==='remove'?[action.index]:action.kind==='menu'&&!roleChoices.length?previous:roleChoices).some(i=>options[i].notify!==false) };
 }
 
 export async function expirePanelRole(g,d){
@@ -350,11 +382,12 @@ async function expirePanelRoleUnlocked(g, d) {
 }
 
 async function livePanel(g, id, channel, message) {
-  if (!(await config(g.id, 'reaction_roles')).enabled) {
-    throw new AppError('Role panels disabled');
-  }
-  const row = (await q('record.get', [g.id, 'role_panels', id])).rows[0],
-    dep = (await q('record.get', [g.id, 'role_panel_deployment', id])).rows[0];
+  const [settings, panel, deployment] = await Promise.all([
+    config(g.id,'reaction_roles'), q('record.get',[g.id,'role_panels',id]),
+    q('record.get',[g.id,'role_panel_deployment',id])
+  ]);
+  if (!settings.enabled) throw new AppError('Role panels disabled');
+  const row=panel.rows[0], dep=deployment.rows[0];
   if (
     !row ||
     row.data.enabled === false ||
@@ -387,16 +420,12 @@ export async function rolePanelInteraction(i) {
   }
   await i.deferReply({ flags: 64 });
   const [, , id, index, revision] = i.customId.split(':');
-  await livePanel(i.guild, id, i.channelId, i.message.id);
-  if (!(await cooldown(i.guildId, 'rolepanel:' + id, i.user.id, 5))) {
-    throw new AppError('Wait before selecting again');
-  }
-  const changes = await serialized(i.guildId + ':' + id + ':' + i.user.id, async () => {
-    const fresh = await livePanel(i.guild, id, i.channelId, i.message.id);
+  const changes = await serializeSelection(i.guildId + ':' + id + ':' + i.user.id, async () => {
+    const [fresh,member] = await Promise.all([livePanel(i.guild,id,i.channelId,i.message.id),
+      i.guild.members.fetch({user:i.user.id,force:true})]);
     if (fresh.deployment.componentVersion === 1 && revision !== String(fresh.revision)) {
       throw new AppError('Panel changed; use the latest message controls');
     }
-    const member = await i.guild.members.fetch({ user: i.user.id, force: true });
     const options = opts(fresh.data);
     const valid = (x) => /^\d{1,2}$/.test(x) && Number(x) < options.length;
     if (i.isStringSelectMenu()) {
@@ -408,6 +437,7 @@ export async function rolePanelInteraction(i) {
         selection: i.values.map(Number)
       });
     }
+    if(index==='clear'&&fresh.data.interface==='menu'&&fresh.data.mode==='unique'&&fresh.data.removeOnToggle!==false)return applySelection(i.guild,fresh,member,{kind:'menu',selection:[]});
     if (!valid(index) || fresh.data.interface !== 'button') {
       throw new AppError('Invalid option');
     }
@@ -433,7 +463,7 @@ export async function rolePanelReaction(reaction, user, add) {
   if (!dep) {
     return;
   }
-  await serialized(g.id + ':' + dep.id + ':' + user.id, async () => {
+  await serializeSelection(g.id + ':' + dep.id + ':' + user.id, async () => {
     const row = await livePanel(g, dep.id, reaction.message.channelId, reaction.message.id);
     if (row.data.interface !== 'reaction') {
       return;
@@ -444,7 +474,17 @@ export async function rolePanelReaction(reaction, user, add) {
       return;
     }
     const member = await g.members.fetch({ user: user.id, force: true });
-    const result=await applySelection(g, row, member, { kind: add ? 'add' : 'remove', index });
+    let result;
+    try{result=await applySelection(g,row,member,{kind:add?'add':'remove',index});}
+    catch(error){
+      if(!(error instanceof AppError))throw error;
+      if(add){
+        // Undo a rejected unique choice so the same reaction can be selected later.
+        if(row.data.mode==='unique')await reaction.users?.remove(user.id).catch(()=>{});
+        if(options[index].notify!==false)await member.send({content:error.message,allowedMentions:{parse:[]}}).catch(()=>{});
+      }
+      return;
+    }
     for(const content of result.publicMessages??[])await reaction.message.channel.send({content,allowedMentions:{parse:[]}});
     if(result.notify&&(result.added.length||result.removed.length))await member.send(roleSelectionResponse(result)).catch(()=>{});
   });

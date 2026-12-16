@@ -113,7 +113,7 @@ export async function reaction(reaction, u, add) {
   if (!g) {
     return;
   }
-  await rolePanelReaction(reaction, u, add).catch(() => {});
+  await rolePanelReaction(reaction, u, add).catch(error => logError('rolepanel.reaction',error));
   const c = await config(g.id, 'reaction_roles');
   if (
     c.enabled &&

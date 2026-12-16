@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {fetchProvider} from '../global_addons/safe_url.js';
 import {AppError} from '../global_addons/error_logger.js';
 import {youtubeIdentity,redditIdentity,twitchIdentity} from '../../shared/social_feed_settings.js';
@@ -14,9 +15,45 @@ async function twitch(path,params){return json(qs('https://api.twitch.tv/helix/'
 async function spotify(path,params={}){return json(qs('https://api.spotify.com/v1/'+path,params),{headers:{Authorization:'Bearer '+await token('SPOTIFY')}})}
 async function soundcloud(path,params={}){return json(qs('https://api.soundcloud.com/'+path,params),{headers:{Authorization:'OAuth '+await token('SOUNDCLOUD'),Accept:'application/json'}})}
 async function reddit(path,params={}){return json(qs('https://oauth.reddit.com/'+path,params),{headers:{Authorization:'Bearer '+await token('REDDIT'),'User-Agent':process.env.REDDIT_USER_AGENT||'NexusDiscordBot/17.0'}})}
-async function youtube(path,params){if(!process.env.YOUTUBE_API_KEY)throw new AppError('YouTube Data API key required for handle lookup and category detection');return json(qs('https://www.googleapis.com/youtube/v3/'+path,{...params,key:process.env.YOUTUBE_API_KEY}))}
+const youtubeKey=()=>String(process.env.YOUTUBE_API_KEY??'').trim();
+const youtubeCache=new Map(),youtubePending=new Map();
+function youtubeFailure(e){
+ const reasons=(e.providerReasons??[]).map(x=>x.toLowerCase()).join(' ');
+ if(/quota|ratelimit|rate_limit|daily_limit|dailylimit/.test(reasons)||e.status===429)return new AppError('YouTube API quota or rate limit reached. Check Google Cloud Quotas and retry after reset.',429);
+ if(/accessnotconfigured|service_disabled|api_disabled/.test(reasons))return new AppError('Enable YouTube Data API v3 in the Google Cloud project owning YOUTUBE_API_KEY.',503);
+ if(/keyinvalid|api_key_invalid|keyexpired|api_key_expired/.test(reasons)||e.status===401)return new AppError('YouTube API key is invalid or expired. Check YOUTUBE_API_KEY in FadeHost.',503);
+ if(/referrer|ip_address|api_key_service_blocked|apikeyserviceblocked|iprefererblocked|api_key_blocked/.test(reasons))return new AppError('YouTube API key restrictions block this server. Check allowed APIs and server IP restrictions (not browser referrers).',503);
+ if(e.status===403)return new AppError('YouTube API access denied. Check the key, API enablement, quota and application restrictions.',503);
+ if(e.status===400)return new AppError('YouTube rejected the search. Check the handle or channel URL and API key.',400);
+ if(e.message==='Provider disabled by bot owner')return new AppError('YouTube API requests are disabled by Nexus owner provider settings.',503);
+ if(e.name==='SyntaxError')return new AppError('YouTube returned an invalid response. Check FadeHost outbound access to www.googleapis.com.',502);
+ if(e.name==='TimeoutError'||e.name==='AbortError')return new AppError('YouTube request timed out. Check FadeHost outbound network access and retry.',504);
+ return new AppError('YouTube API unavailable. Check FadeHost access to www.googleapis.com and retry.',502);
+}
+async function youtube(path,params){
+ const key=youtubeKey();if(!key)throw new AppError('YOUTUBE_API_KEY is missing. Set it in the Nexus Main FadeHost environment, or search with an exact UC channel ID.',503);
+ try{const data=await json(qs('https://www.googleapis.com/youtube/v3/'+path,params),{headers:{'X-Goog-Api-Key':key},includeErrorReason:true});
+ if(!Array.isArray(data?.items)){const e=new SyntaxError('Invalid YouTube response');throw e;}return data;
+ }catch(e){throw youtubeFailure(e)}
+}
+async function searchYouTube(query){
+ const identity=youtubeIdentity(query);
+ if(!identity&&(/^@|https?:|^www\.|^youtube\.com\//i.test(query)))throw new AppError('Enter a valid YouTube @handle or channel URL');
+ if(!youtubeKey()&&identity?.id)return [{id:identity.id,name:identity.id,url:'https://www.youtube.com/channel/'+identity.id,unverified:true}];
+ const key=createHash('sha256').update(youtubeKey()).update('\0'+query).digest('hex'),now=Date.now();
+ const cached=youtubeCache.get(key);if(cached&&cached.expires>now)return cached.items;
+ if(youtubePending.has(key))return youtubePending.get(key);
+ const request=(async()=>{
+   const r=identity?await youtube('channels',{part:'snippet',...identity}):await youtube('search',{part:'snippet',type:'channel',q:query,maxResults:10});
+   const items=r.items.map(x=>({id:typeof x.id==='string'?x.id:x.id?.channelId??x.snippet?.channelId,name:clean(x.snippet?.title,100),image:url(x.snippet?.thumbnails?.default?.url)}))
+     .filter(x=>typeof x.id==='string'&&/^UC[\w-]{22}$/.test(x.id)).map(x=>({...x,name:x.name||x.id,url:'https://www.youtube.com/channel/'+x.id}));
+   youtubeCache.set(key,{items,expires:Date.now()+300000});if(youtubeCache.size>200)youtubeCache.delete(youtubeCache.keys().next().value);
+   return items;
+ })().finally(()=>youtubePending.delete(key));
+ youtubePending.set(key,request);return request;
+}
 export async function searchSocial(p,provider,query){const q=clean(query,100).trim();if(!q)return [];
- if(p==='youtube'){const identity=youtubeIdentity(q);if(!identity)throw new AppError('Enter a YouTube @handle, channel ID or channel URL');if(identity.id&&!process.env.YOUTUBE_API_KEY)return [{id:identity.id,name:identity.id,url:'https://www.youtube.com/channel/'+identity.id}];const r=await youtube('channels',{part:'snippet',...identity});return (r.items??[]).map(x=>({id:x.id,name:clean(x.snippet?.title,100),image:url(x.snippet?.thumbnails?.default?.url),url:'https://www.youtube.com/channel/'+x.id}))}
+ if(p==='youtube')return searchYouTube(q);
  if(p==='twitch'){const r=await twitch('search/channels',{query:twitchIdentity(q),first:10});return (r.data??[]).map(x=>({id:x.broadcaster_login,name:clean(x.display_name,100),image:url(x.thumbnail_url),url:'https://www.twitch.tv/'+x.broadcaster_login}))}
  if(p==='reddit'){const r=await reddit('subreddits/search',{q:redditIdentity(q),limit:10,include_over_18:'on'});return (r.data?.children??[]).map(({data:x})=>({id:x.display_name.toLowerCase(),name:'r/'+x.display_name,nsfw:!!x.over18,url:'https://www.reddit.com/r/'+x.display_name}))}
  if(p!=='artist')throw new AppError('Unknown search provider');
@@ -40,5 +77,5 @@ export async function providerEntries(d){
  }
  return null;
 }
-export async function youtubeMetadata(ids){if(!process.env.YOUTUBE_API_KEY)return null;const r=await youtube('videos',{part:'snippet,contentDetails,liveStreamingDetails',id:ids.join(',')});return new Map((r.items??[]).map(x=>[x.id,x]))}
+export async function youtubeMetadata(ids){if(!youtubeKey())return null;const r=await youtube('videos',{part:'snippet,contentDetails,liveStreamingDetails',id:ids.join(',')});return new Map((r.items??[]).map(x=>[x.id,x]))}
 export function youtubeCategory(x){if(!x)return null;const s=x.snippet??{},l=x.liveStreamingDetails;if(l||['live','upcoming'].includes(s.liveBroadcastContent))return 'live';const duration=x.contentDetails?.duration??'',m=/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(duration),seconds=m?Number(m[1]||0)*3600+Number(m[2]||0)*60+Number(m[3]||0):Infinity;return seconds<=180&&/#shorts\b/i.test([s.title,s.description,...(s.tags??[])].join(' '))?'shorts':'videos'}
