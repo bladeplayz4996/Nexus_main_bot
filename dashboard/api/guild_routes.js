@@ -1,5 +1,5 @@
 import {loveStats} from '../../bot/features/lovecalc.js';
-import {searchSocial} from '../../bot/features/social_providers.js';
+import {searchSocial,youtubeSearchSnapshot,youtubeDiagnosticSnapshot} from '../../bot/features/social_providers.js';
 import {normalizeFeed} from '../../shared/social_feed_settings.js';
 import {raidStatus,raidAction} from '../../bot/features/raid_response.js';
 import {lockdownStatus,manageLockdown,settleRoles} from '../../bot/features/lockdown.js';
@@ -645,12 +645,20 @@ export function guildRoutes(client) {
     res.json({ ok: true });
   });
   const feedSearchTimes=new Map();
+  r.get('/:guildId/social-feeds/youtube/diagnostics', async(req,res)=>{
+    res.set('Cache-Control','private, no-store');
+    res.json(youtubeDiagnosticSnapshot());
+  });
   r.get('/:guildId/social-feeds/:platform/search', async(req,res)=>{
     const key=req.guild.id+':'+req.member.id,now=Date.now();
     if((feedSearchTimes.get(key)??0)>now-1500)throw new AppError('Please wait before searching again',429);
     feedSearchTimes.set(key,now);if(feedSearchTimes.size>3000)feedSearchTimes.delete(feedSearchTimes.keys().next().value);
     const query=String(req.query.q??'').trim();if(!query||query.length>100)throw new AppError('Enter a source name (1–100 characters)');
-    try{res.json({items:await searchSocial(req.params.platform,String(req.query.provider??'apple'),query)})}catch(e){if(e instanceof AppError)throw e;throw new AppError('Provider search unavailable; check credentials, API access and rate limits',502)}
+    // A provider operation must not keep the hosting gateway request open.
+    // Polling returns HTTP 200 envelopes with running/complete and error details.
+    if(req.params.platform==='youtube')return res.json(youtubeSearchSnapshot(query));
+    try{res.json({items:await searchSocial(req.params.platform,String(req.query.provider??'apple'),query)})}
+    catch(e){if(e instanceof AppError)throw e;throw new AppError('Provider search unavailable; check credentials, API access and rate limits',502)}
   });
   const feedRows=async req=>(await list(req.guild.id,'feed_subscriptions')).filter(x=>x.data.platform===req.params.platform);
   r.get('/:guildId/social-feeds/:platform',async(req,res)=>{
