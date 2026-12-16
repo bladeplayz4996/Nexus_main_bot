@@ -6,7 +6,7 @@ const allowed = new Set([
   'dog.ceo', 'random.dog', 'api.thecatapi.com', 'icanhazdadjoke.com',
   'randomfox.ca',
   'api.inaturalist.org',
-  'www.youtube.com', 'www.googleapis.com', 'accounts.spotify.com', 'api.spotify.com', 'secure.soundcloud.com', 'api.soundcloud.com', 'api.deezer.com', 'oauth.reddit.com',
+  'www.youtube.com', 'www.googleapis.com', 'youtube.googleapis.com', 'accounts.spotify.com', 'api.spotify.com', 'secure.soundcloud.com', 'api.soundcloud.com', 'api.deezer.com', 'oauth.reddit.com',
   'id.twitch.tv',
   'api.twitch.tv',
   'www.reddit.com',
@@ -33,11 +33,11 @@ export async function fetchProvider(url, options = {}) {
     throw Error('Unsupported provider URL');
   }
   const rule=providerRule(u.hostname);if(rule.enabled===false)throw Error('Provider disabled by bot owner');
-  const { timeoutMs = 10000, includeErrorReason = false, ...requestOptions } = options;
+  const { timeoutMs = 10000, maxTimeoutMs = 10000, includeErrorReason = false, ...requestOptions } = options;
   const response = await fetch(u, {
     ...requestOptions,
     redirect: 'error',
-    signal: AbortSignal.timeout(Math.max(1000, Math.min(10000, rule.timeoutMs??timeoutMs)))
+    signal: AbortSignal.timeout(Math.max(1000, Math.min(10000, maxTimeoutMs, rule.timeoutMs??timeoutMs)))
   });
   if (!response.ok) {
     const error = Object.assign(Error('Provider HTTP ' + response.status),{status:response.status});
