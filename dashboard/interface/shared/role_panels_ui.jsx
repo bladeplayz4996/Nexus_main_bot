@@ -2,7 +2,7 @@ import DurationInput from './duration_input.jsx';
 import {OwnerDialog} from './owner_save_ui.jsx';
 import NxSelect from './nx_select.jsx';
 import {usePageRefresh} from './page_refresh.jsx';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import ResourcePicker from './role_picker_ui.jsx';
 import EmbedBuilder from './embed_builder_ui.jsx';
 import { Field } from './form_renderer_ui.jsx';
@@ -156,7 +156,7 @@ function status(row) {
   if (!row.deployment) {
     return 'Not published';
   }
-  return row.deployment.revision === row.revision ? 'Published' : 'Saved — needs publishing';
+  return row.deployment.revision === row.revision ? 'Published' : 'Saved — Discord sync required';
 }
 
 export default function RolePanelsPage({ api, resources, variables, setDirty }) {
@@ -165,6 +165,7 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
   const [edit, setEdit] = useState(null);
   const [legacyEdit, setLegacyEdit] = useState(null);
   const [busy, setBusy] = useState(false);
+  const running = useRef(false);
   const [notice, setNotice] = useState('');
   const [error, setError] = useState('');
   const [query, setQuery] = useState('');
@@ -212,6 +213,8 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
   }
 
   async function run(action) {
+    if(running.current)return;
+    running.current=true;
     setBusy(true);
     setError('');
     setNotice('');
@@ -220,6 +223,7 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
     } catch (e) {
       setError(e.message);
     } finally {
+      running.current=false;
       setBusy(false);
     }
   }
@@ -241,30 +245,18 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
       throw new Error('Every option needs a label and valid action');
     }
     const saved = await api(path + (edit.id ? '/' + edit.id : ''), {
-      method: edit.id ? 'PUT' : 'POST',
+      method: edit.id ? 'PUT' : 'POST', feedback:false,
       body: { data, revision: edit.revision }
     });
-    setEdit(null);
-    try {
-      if (data.enabled) {
-        if (!module.value.enabled) {
-          await updateModule(true);
-        }
-        const result = await api('/role-panels/' + saved.id + '/publish', {
-          method: 'POST',
-          body: { confirm: true }
-        });
-        setNotice('Saved and published Discord message ' + result.id);
-      } else {
-        setNotice('Panel saved as disabled; existing roles were not removed.');
-      }
-    } catch (e) {
-      setError(
-        'Panel saved, but publishing failed: ' + e.message + '. Retry Publish from the list.'
-      );
-    } finally {
-      await load();
+    if (data.enabled && !saved.published) {
+      setEdit(current=>({...current,id:saved.id,revision:saved.revision}));
+      setError('Saved in database, but Discord sync failed: '+(saved.publishError??'Unknown sync error')+'. Retry Save changes.');
+      await load().catch(()=>{});
+      return;
     }
+    setEdit(null);
+    setNotice(data.enabled?'Saved and synced to Discord · Message '+saved.messageId:'Panel disabled; existing roles were not removed.');
+    await load().catch(e=>setError('Saved, but list refresh failed: '+e.message));
   }
 
   const data = edit?.data;
@@ -393,8 +385,8 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
                 ? 'Saving…'
                 : data.enabled
                   ? module?.value.enabled
-                    ? 'Save & Publish'
-                    : 'Save, Enable & Publish'
+                    ? 'Save changes'
+                    : 'Save changes & enable'
                   : 'Save disabled panel'}
             </button>
             <button
@@ -461,7 +453,7 @@ export default function RolePanelsPage({ api, resources, variables, setDirty }) 
                     >
                       {status(row) === 'Published'
                         ? 'Update published message'
-                        : 'Publish saved panel'}
+                        : 'Retry Discord sync'}
                     </button>
                   )}
                   <button
