@@ -17,7 +17,7 @@ const txt = (v, n, l) => {
   return v;
 };
 
-const url = (v) => {
+const url = (v, field = "link") => {
   try {
     const u = new URL(v);
     if (!['https:', 'http:'].includes(u.protocol) || u.username || u.password) {
@@ -25,7 +25,7 @@ const url = (v) => {
     }
     return u.href;
   } catch {
-    fail('Invalid HTTP(S) URL');
+    fail('Invalid HTTP(S) URL (' + field + ')');
   }
 };
 
@@ -128,7 +128,7 @@ export function renderMessage(payload, ctx = {}, { classic = false, mentions = t
       if (section.button) {
         const { label, url: address, position } = section.button;
         if (!['side','bottom'].includes(position)) fail('Invalid button position');
-        button = { type: 2, style: 5, label: txt(parse(label, ctx), 80, 'Button label'), url: url(parse(address, ctx)), position };
+        button = { type: 2, style: 5, label: txt(parse(label, ctx), 80, 'Button label'), url: url(parse(address, ctx), 'section button link'), position };
         if (!button.label) fail('Button label required');
       }
       return { text: value, button };
@@ -148,9 +148,8 @@ export function renderMessage(payload, ctx = {}, { classic = false, mentions = t
       }
       e.color = n;
     }
-    if (raw.url) {
-      e.url = url(parse(raw.url, ctx));
-    }
+    const titleLink = parse(raw.url ?? '', ctx).trim();
+    if (titleLink) e.url = url(titleLink, 'embed title link');
     for (const k of ['image', 'thumbnail']) {
       if (raw[k]?.url && parse(raw[k].url, ctx)) {
         e[k] = { url: mediaURL(parse(raw[k].url, ctx)) };
@@ -159,9 +158,8 @@ export function renderMessage(payload, ctx = {}, { classic = false, mentions = t
     if (raw.author?.name) {
       e.author = { name: txt(parse(raw.author.name, ctx), 256, 'Author') };
       total += e.author.name.length;
-      if (raw.author.url) {
-        e.author.url = url(parse(raw.author.url, ctx));
-      }
+      const authorLink = parse(raw.author.url ?? '', ctx).trim();
+      if (authorLink) e.author.url = url(authorLink, 'embed author link');
       if (raw.author.icon_url && parse(raw.author.icon_url,ctx)) {
         e.author.icon_url = mediaURL(parse(raw.author.icon_url, ctx));
       }
@@ -227,7 +225,7 @@ export function renderMessage(payload, ctx = {}, { classic = false, mentions = t
     type: 2,
     style: 5,
     label: txt(parse(b.label, ctx), 80, 'Button label'),
-    url: url(parse(b.url, ctx))
+    url: url(parse(b.url, ctx), 'button link')
   }));
   if (links.some((b) => !b.label)) {
     fail('Button label required');

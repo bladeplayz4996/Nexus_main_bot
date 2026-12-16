@@ -33,14 +33,27 @@ export async function fetchProvider(url, options = {}) {
     throw Error('Unsupported provider URL');
   }
   const rule=providerRule(u.hostname);if(rule.enabled===false)throw Error('Provider disabled by bot owner');
-  const { timeoutMs = 10000, ...requestOptions } = options;
+  const { timeoutMs = 10000, includeErrorReason = false, ...requestOptions } = options;
   const response = await fetch(u, {
     ...requestOptions,
     redirect: 'error',
     signal: AbortSignal.timeout(Math.max(1000, Math.min(10000, rule.timeoutMs??timeoutMs)))
   });
   if (!response.ok) {
-    throw Error('Provider HTTP ' + response.status);
+    const error = Object.assign(Error('Provider HTTP ' + response.status),{status:response.status});
+    // Read only a bounded provider error and retain a machine-readable reason,
+    // never the request URL, API key or provider error text.
+    if(includeErrorReason && response.body) {
+      const reader=response.body.getReader(),chunks=[];let size=0;
+      try {
+        while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>32768){await reader.cancel();break;}chunks.push(Buffer.from(value));}
+        if(size<=32768){const envelope=JSON.parse(Buffer.concat(chunks).toString('utf8')).error;
+          const reasons=[...(envelope?.details??[]).map(x=>x?.reason),...(envelope?.errors??[]).map(x=>x?.reason)];
+          error.providerReasons=reasons.filter(x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(x));
+        }
+      }catch{}
+    } else await response.body?.cancel().catch(()=>{});
+    throw error;
   }
   const reader = response.body.getReader(),
     chunks = [];
