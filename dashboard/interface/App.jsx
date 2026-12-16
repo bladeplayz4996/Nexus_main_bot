@@ -110,7 +110,7 @@ function request(path,options={},csrf){
       const r=await fetch(path,{credentials:'same-origin',method,signal:controller.signal,
       headers:{'Content-Type':'application/json',...(csrf?{'X-CSRF-Token':csrf}:{})},
       ...(options.body?{body:JSON.stringify(options.body)}:{})});
-      const data=await r.json().catch(()=>{throw Object.assign(Error('The dashboard received an invalid API response. Refresh this section and try again.'),{status:r.status});});
+      const data=await r.json().catch(()=>{const reason=r.status===429?'Dashboard request limit reached. Wait and retry.':r.status===401||r.status===403||r.redirected?'Session or access expired. Sign in again.':r.status>=500?'Hosting gateway returned HTTP '+r.status+'. Check FadeHost service connectivity and retry.':'Dashboard received an unexpected response (HTTP '+r.status+'). Refresh this section or sign in again.';throw Object.assign(Error(reason),{status:r.status});});
       if(!r.ok)throw Object.assign(Error(data.error??'HTTP '+r.status),{status:r.status});
       if(/^\/api\/v1\/guilds\/[^/]+\//.test(path) && options.feedback!==false && (['PUT','PATCH'].includes(method)||method==='POST'&&/\/(collections\/[^/]+|images)$/.test(path))) {
         window.dispatchEvent(new CustomEvent('nexus-save-feedback',{detail:data.operationId?'Saved. Applying changes…':'Changes saved'}));
