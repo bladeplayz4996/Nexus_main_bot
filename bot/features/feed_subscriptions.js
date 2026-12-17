@@ -6,7 +6,7 @@ import {context} from '../global_addons/variable_parser.js';
 import {validateTemplate} from '../global_addons/embed_renderer.js';
 import {AppError} from '../global_addons/error_logger.js';
 import {PermissionFlagsBits as P} from 'discord.js';
-import {normalizeFeed,platforms,artistProviders,feedMatch,releaseReady,feedRoles} from '../../shared/social_feed_settings.js';
+import {normalizeFeed,feedIntervals,platforms,artistProviders,feedMatch,releaseReady,feedRoles} from '../../shared/social_feed_settings.js';
 import {providerEntries,youtubeMetadata,youtubeCategory} from './social_providers.js';
 const xml=(s,k)=>s.match(new RegExp('<'+k+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+k+'>'))?.[1]?.replace(/^<!\[CDATA\[|\]\]>$/g,'').replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').trim()??'';
 const allowedRSS=()=>new Set((process.env.RSS_ALLOWED_HOSTS??'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean));
@@ -19,9 +19,10 @@ export function validateFeed(input,g){
  if(d.platform==='reddit'&&!/^[A-Za-z0-9_]{2,21}$/.test(d.creator))throw new AppError('Invalid subreddit');
  if(d.platform==='artist'&&(!artistProviders.includes(d.provider)||!(d.provider==='spotify'?/^[A-Za-z0-9]{22}$/:d.provider==='soundcloud'?/^(?:soundcloud:users:)?\d{1,20}$/:/^\d{1,20}$/).test(d.creator)))throw new AppError('Select a valid artist ID from search results');
  if(d.platform==='rss'&&(!validHTTPS(d.creator)||!allowedRSS().has(new URL(d.creator).hostname)))throw new AppError('RSS host must be explicitly allowed by the application owner');
- if(!Number.isInteger(d.interval)||d.interval<(d.version===2?2:5)||d.interval>1440)throw new AppError('Invalid polling interval');
+ if(!Number.isInteger(d.interval)||d.interval<(d.version===2?(d.platform==='youtube'?1:2):5)||d.interval>1440)throw new AppError('Invalid polling interval');
  if(d.version!==2){if(d.filter!==undefined&&typeof d.filter!=='string')throw new AppError('Invalid feed filter');return d;}
- if(typeof d.name!=='string'||!d.name.trim()||d.name.length>100||typeof d.enabled!=='boolean'||!['slow','fast'].includes(d.speed))throw new AppError('Choose a source name, enabled state and feed speed');
+ const validSpeeds=d.platform==='youtube'?Object.keys(feedIntervals.youtube):['slow','fast'];
+ if(typeof d.name!=='string'||!d.name.trim()||d.name.length>100||typeof d.enabled!=='boolean'||!validSpeeds.includes(d.speed))throw new AppError('Choose a source name, enabled state and feed speed');
  if(!Array.isArray(d.categories)||!d.categories.length||d.categories.some(x=>!['videos','shorts','live'].includes(x))||new Set(d.categories).size!==d.categories.length)throw new AppError('Select valid YouTube categories');
  if(d.platform==='youtube'&&d.categories.length<3&&!process.env.YOUTUBE_API_KEY?.trim())throw new AppError('YouTube API key is required for category filtering');
  if(!Array.isArray(d.keywords)||d.keywords.length>30||d.keywords.some(x=>typeof x!=='string'||!x.trim()||x.length>100)||!Array.isArray(d.roles)||d.roles.length>20||new Set(d.roles).size!==d.roles.length||d.roles.some(x=>typeof x!=='string'||!/^\d{17,22}$/.test(x)))throw new AppError('Invalid keywords or notification roles');
@@ -34,11 +35,15 @@ export function validateFeed(input,g){
  if(g){const ch=g.channels.cache.get(d.channel);if(!ch||![0,5].includes(ch.type))throw new AppError('Select a server text or announcement channel');if(d.roles.some(id=>id===g.id||!g.roles.cache.has(id)))throw new AppError('Select roles from this server (not everyone)');if(d.nsfw==='only'&&d.platform==='reddit'&&!ch.nsfw)throw new AppError('NSFW-only feeds require an age-restricted channel');if(d.enabled&&ch.permissionsFor(g.members.me)&&!ch.permissionsFor(g.members.me).has(P.ViewChannel|P.SendMessages|P.EmbedLinks))throw new AppError('Nexus needs View Channel, Send Messages and Embed Links');}
  return d;
 }
-async function fetchEntries(d){
+async function fetchEntries(d,{seen=null,baseline=false}={}){
  const api=await providerEntries(d);if(api!==null)return api;
  if(d.platform==='youtube'){
   const raw=await fetchProvider('https://www.youtube.com/feeds/videos.xml?channel_id='+d.creator);
-  const rows=[...raw.matchAll(/<entry>[\s\S]*?<\/entry>/g)].map(([s])=>({id:xml(s,'yt:videoId'),title:xml(s,'title'),name:xml(s,'name')||xml(raw,'name')||d.name||d.creator,time:Date.parse(xml(s,'published'))||0})).filter(e=>/^[\w-]{11}$/.test(e.id));
+  let rows=[...raw.matchAll(/<entry>[\s\S]*?<\/entry>/g)].map(([s])=>({id:xml(s,'yt:videoId'),title:xml(s,'title'),name:xml(s,'name')||xml(raw,'name')||d.name||d.creator,time:Date.parse(xml(s,'published'))||0})).filter(e=>/^[\w-]{11}$/.test(e.id));
+  // Capture existing IDs without Google metadata: nothing is sent on the first poll.
+  if(baseline)return rows;
+  // Only unseen uploads need metadata; an idle channel uses no Data API calls.
+  if(seen)rows=rows.filter(e=>!seen.has(e.id));
   let meta=null;
   if(rows.length)try{meta=await youtubeMetadata(rows.map(e=>e.id))}
   catch(error){if(d.categories.length!==3)throw error;/* All categories enabled: permit unclassified RSS uploads. */}
@@ -62,14 +67,16 @@ export async function subscriptionTick(g){
   const same=!state?.source||state.source===source,previous=same?state:null,now=Date.now();
   const interval=d.platform==='twitch'&&d.autoRefresh&&previous?.liveId?Math.min(5,d.interval):d.interval;
   if(previous?.checkedAt&&now-+new Date(previous.checkedAt)<interval*60000)continue;
-  const set=async(fields)=>col.updateOne(key,{$set:{...fields,source,checkedAt:new Date()}},{upsert:true});
+  // Anchor YouTube timing to request start, not completion, to avoid missing the next 1-minute check.
+  const set=async(fields)=>col.updateOne(key,{$set:{...fields,source,checkedAt:d.platform==='youtube'?new Date(now):new Date()}},{upsert:true});
   try{
    validateFeed(d);
-   const entries=await fetchEntries(d),seen=new Set(previous?.seen??(previous?.cursor?[previous.cursor]:[]));let status='Waiting';
+   const seen=new Set(previous?.seen??(previous?.cursor?[previous.cursor]:[]));
+   const baseline=!previous?.initialized&&!previous?.cursor;
+   const entries=await fetchEntries(d,{seen:previous?.initialized?seen:null,baseline});let status='Waiting';
    const rssFallback=d.platform==='youtube'&&entries.some(e=>e.category==='unclassified');
    const displayStatus=value=>value+(rssFallback?' · RSS (unclassified)':'');
    if(!previous?.initialized&&previous?.cursor){const index=entries.findIndex(e=>e.id===previous.cursor);for(const e of (index<0?entries:entries.slice(index)))seen.add(e.id)}
-   const baseline=!previous?.initialized&&!previous?.cursor;
    if(baseline){for(const e of entries){if(d.platform!=='artist'||releaseReady(d,e,now))seen.add(e.id)}await set({initialized:true,seen:[...seen].slice(-250),status:displayStatus('Baseline captured'),error:'',liveId:d.platform==='twitch'?entries[0]?.id??null:null,lastMessage:null,messageChannel:null});continue}
    if(d.platform==='twitch'){
     const current=entries[0];
