@@ -1174,3 +1174,51 @@ button.nx-panel-switch[role=switch][aria-checked=true]{background:#168558!import
 @media(max-width:520px){.nx-role-colours{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-role-option-row>div{flex-basis:100%}.nx-role-option-row .row button{flex:1;font-size:12px;padding:8px}}
 .nx-profile-direct .nx-font-options .nx-name-option span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:540px){.nx-profile-direct .nx-font-options{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-profile-direct .nx-font-options .nx-name-option span{font-size:1.45rem}}
+
+/* One canonical switch geometry and the selected theme accent, regardless of page. */
+html[data-theme] body :is(input[type=checkbox][role=switch],.switchline input[type=checkbox],button[role=switch]) {
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  display:inline-block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:44px!important;
+  min-width:44px!important;
+  max-width:44px!important;
+  height:24px!important;
+  min-height:24px!important;
+  max-height:24px!important;
+  flex:0 0 44px!important;
+  align-self:center;
+  padding:0!important;
+  border:1px solid var(--color-border,#758091)!important;
+  border-radius:999px!important;
+  background:color-mix(in srgb,var(--color-muted-foreground,#596574) 70%,var(--color-muted,#343b46))!important;
+  box-shadow:none!important;
+  overflow:hidden;
+  transform:none!important;
+  scale:1!important;
+  cursor:pointer;
+  vertical-align:middle;
+}
+html[data-theme] body :is(input[type=checkbox][role=switch],.switchline input[type=checkbox],button[role=switch])::after {
+  content:''!important;
+  position:absolute!important;
+  width:16px!important;height:16px!important;
+  top:3px!important;left:3px!important;
+  border-radius:50%!important;
+  background:#fff!important;
+  transform:translateX(0)!important;
+  transition:transform .14s ease;
+}
+html[data-theme] body :is(input[type=checkbox][role=switch]:checked,.switchline input[type=checkbox]:checked,button[role=switch][aria-checked=true]){
+  background:var(--color-primary,var(--accent))!important;
+  border-color:var(--color-primary,var(--accent))!important;
+}
+html[data-theme] body :is(input[type=checkbox][role=switch]:checked,.switchline input[type=checkbox]:checked,button[role=switch][aria-checked=true])::after {
+  transform:translateX(20px)!important;
+}
+html[data-theme] body button[role=switch] {font-size:0!important;color:transparent!important}
+html[data-theme] body button[role=switch]>span {display:none!important}
+html[data-theme] body :is(input[type=checkbox][role=switch],.switchline input[type=checkbox],button[role=switch]):disabled {opacity:.45;cursor:not-allowed}
+html[data-theme] body :is(input[type=checkbox][role=switch],.switchline input[type=checkbox],button[role=switch]):focus-visible {outline:2px solid var(--color-primary,var(--accent))!important;outline-offset:3px}
