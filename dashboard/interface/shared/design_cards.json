@@ -805,14 +805,20 @@
     [
       "Level-up notifications",
       [
-        "announce"
+        "announce",
+        "announcementMode",
+        "announcementMinimum",
+        "announcementShowRewards",
+        "announcementOnlyRewards",
+        "announcementMessage"
       ]
     ],
     [
       "Legacy reward",
       [
         "rewardRole",
-        "rewardLevel"
+        "rewardLevel",
+        "rewardPolicyConfigured"
       ]
     ],
     [

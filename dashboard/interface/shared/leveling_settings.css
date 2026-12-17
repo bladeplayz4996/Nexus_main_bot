@@ -1,0 +1,37 @@
+.nx-level-section {display:grid;gap:14px;min-width:0}
+.nx-level-section h2,.nx-level-section h3,.nx-level-section p {margin:0}
+.nx-level-section>.spread:first-child {align-items:flex-start}
+.nx-level-section>.spread:first-child p,.nx-level-import p {color:var(--muted);margin-top:4px}
+.nx-level-row,.nx-level-switch {display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;padding:12px 0;border-top:1px solid var(--border)}
+.nx-level-row>span,.nx-level-switch>span {min-width:0;flex:1}
+.nx-level-row strong,.nx-level-switch strong,.nx-level-filter strong,.nx-level-rate strong {display:block}
+.nx-level-row small,.nx-level-switch small,.nx-level-filter small,.nx-level-rate small {display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+.nx-level-choice {border:0;padding:0;margin:0;min-width:0}
+.nx-level-choice legend {font-weight:600;margin-bottom:8px}
+.nx-level-choice>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nx-level-choice label {display:flex;gap:10px;align-items:center;padding:12px;background:var(--panel2);border:1px solid var(--border);border-radius:9px;cursor:pointer;min-width:0}
+.nx-level-choice label.selected {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.nx-level-choice label small {display:block;color:var(--muted);margin-top:4px}
+.nx-level-choice input {width:17px;height:17px;flex:0 0 17px;accent-color:var(--accent)}
+.nx-level-filter {display:grid;gap:7px;border-top:1px solid var(--border);padding-top:12px}
+.nx-level-filter-grid {display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2fr);align-items:end;gap:10px}
+.nx-level-filter-grid .field {margin:0}
+.nx-level-rate-labels {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;margin-top:9px}
+.nx-level-rate-labels button {background:transparent!important;color:var(--muted)!important;min-height:28px;padding:2px!important;font-size:12px;box-shadow:none!important;border:0}
+.nx-level-rate-labels button.active {color:var(--accent)!important;font-weight:bold}
+.nx-level-rate input[type=range] {width:100%;height:22px;accent-color:var(--accent)}
+.nx-level-between {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nx-level-role {display:flex;align-items:center;gap:6px}
+.nx-level-role i {width:10px;height:10px;border-radius:50%;flex:none}
+.nx-level-reward-tabs {display:flex;gap:8px;flex-wrap:wrap}
+.nx-level-reward-tabs button[aria-pressed=true] {border-color:var(--accent);color:var(--accent)}
+.nx-level-message {border-top:1px solid var(--border);padding-top:12px;min-width:0}
+.nx-level-import-form {display:grid;gap:8px;margin-top:12px}
+.nx-level-import .spread {align-items:center}
+.nx-level-import .spread>div:first-child {flex:1;min-width:0}
+@media(max-width:560px){
+ .nx-level-choice>div,.nx-level-filter-grid {grid-template-columns:1fr}
+ .nx-level-row:has(.nx-level-between) {align-items:flex-start;flex-direction:column}
+ .nx-level-between {max-width:100%;flex-wrap:wrap}
+ .nx-level-rate-labels button {font-size:10px}
+}

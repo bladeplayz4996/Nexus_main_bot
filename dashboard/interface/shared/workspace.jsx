@@ -91,7 +91,7 @@ export function ConfigPage({
   preview = false,
   embedded = false,
   singleCard = false,
-  announcement=false, headingCategory, headingTitle, onCategory, headerChildren, related, imageOnly=false, inlineSave=false, onImagePreview
+  announcement=false, headingCategory, headingTitle, onCategory, headerChildren, related, imageOnly=false, inlineSave=false, onImagePreview, hideModuleHeading=false
 }) {
   const [baseline, setBaseline] = useState(null),
     [draft, setDraft] = useState(null),
@@ -162,7 +162,7 @@ export function ConfigPage({
   };
   const content = (
     <>
-      {!imageOnly&&(singleCard?<div className="nx-plain-heading"><Lucide name="settings" size={21}/><div><h2>Server preferences</h2></div></div>:<ModuleHeading category={headingCategory??displayLabel(spec.section)} title={headingTitle??displayLabel(spec.title)} description={spec.description} enabled={(!fieldKeys||fieldKeys.includes('enabled'))&&typeof draft?.enabled==='boolean'?draft.enabled:undefined} onToggle={v=>setDraft(x=>({...x,enabled:v}))} onBack={onCategory} disabled={saving}/>)}
+      {!imageOnly&&!hideModuleHeading&&(singleCard?<div className="nx-plain-heading"><Lucide name="settings" size={21}/><div><h2>Server preferences</h2></div></div>:<ModuleHeading category={headingCategory??displayLabel(spec.section)} title={headingTitle??displayLabel(spec.title)} description={spec.description} enabled={(!fieldKeys||fieldKeys.includes('enabled'))&&typeof draft?.enabled==='boolean'?draft.enabled:undefined} onToggle={v=>setDraft(x=>({...x,enabled:v}))} onBack={onCategory} disabled={saving}/>)}
       {headerChildren}
       {error && (
         <div className="error" role="alert">

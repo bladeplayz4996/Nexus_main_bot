@@ -1,3 +1,4 @@
+import LevelingSettings from './leveling_settings.jsx';
 import {SubsectionCards,SectionDirectory,SectionHeading,useSectionRoute} from './section_navigation.jsx';
 import LevelRewardsEditor from './level_rewards_editor.jsx';
 import NxSelect from './nx_select.jsx';
@@ -88,25 +89,7 @@ export function AnnouncementPage({catalog,...props}){
 
 export function WelcomePage(props){return <AnnouncementPage {...props}/>;}
 
-export function LevelingPage(props) {
- const [dirty,setDirty]=useState(false);
- const [area,setArea]=useSectionRoute('levelSection',['settings','rewards','rank'],null,()=>{if(dirty&&!confirm('Discard unsaved leveling changes?'))return false;setDirty(false);props.setDirty(false);return true});
- const mark=React.useCallback(x=>{setDirty(x);props.setDirty(x)},[props.setDirty]);
- const items=[{id:'settings',title:'Level settings',description:'Message experience, voice experience, progression and eligibility.',icon:'activity'},{id:'rewards',title:'Reward roles',description:'Message and voice level rewards and announcement behavior.',icon:'trophy'},{id:'rank',title:'Rank card',description:'Customize the rank card appearance and live preview.',icon:'image'}];
- if(!area)return <SectionDirectory category="COMMUNITY ENGAGEMENT" title="Leveling" description="Choose a settings workspace to configure experience, rewards or appearance." items={items} onOpen={setArea}/>;
- return <><SectionHeading parent="Leveling" title={items.find(x=>x.id===area)?.title} description={items.find(x=>x.id===area)?.description} onBack={()=>setArea(null)}/><GroupedModule {...props} setDirty={mark} hideHeading title="Leveling" items={area==='settings'?[
-  ['Message XP','levels',['enabled','xpRate','min','max','cooldown','minimum','resetOnLeave','announce','rewardRole','rewardLevel']],
-  ['Progression','engagement_plus',['enabled','roleMode','excludedRoles','channelMode','excludedChannels','voiceEnabled','voiceMode','voiceMin','voiceMax','voiceXP','voiceSkipMuted','voiceSkipDeaf','voiceSkipAfk','voiceMinimum','bonusRoles','bonusChannels','multiplier','periodRankings','prestigeLevel']]
- ]:area==='rewards'?[
-  ['Reward policy','engagement_plus',['rewardRules','stackRewards','removeRewardsOnLevelDown','announcement']],['Reward roles','level_rewards'],['Voice reward roles','voice_level_rewards']
- ]:[['Rank card','rank_card',null,true]]}/>{area==='settings'&&props.access?.admin&&<XPAdjustment {...props}/>}</>;
-}
-
-function XPAdjustment({api,resources}){
- const [target,setTarget]=useState([]),[operation,setOperation]=useState("add"),[amount,setAmount]=useState("100"),[busy,setBusy]=useState(false),[message,setMessage]=useState(null);
- const save=async()=>{if(!confirm("Apply this XP adjustment?"))return;setBusy(true);setMessage(null);try{const result=await api("/xp-adjust",{method:"POST",body:{target:target[0],operation,amount:Number(amount),confirm:true}});setMessage({ok:true,text:"XP updated: "+result.xp+" · Level "+result.level});}catch(e){setMessage({ok:false,text:e.message});}finally{setBusy(false)}};
- return <section className="panel"><h2>Member XP adjustment</h2><p className="muted">Modify a member’s experience or level. Changes are recorded in the audit log.</p><ResourcePicker type="users" label="Find member" resources={resources} value={target} onChange={v=>setTarget(v.slice(-1))}/><label className="field">Action<NxSelect value={operation} onChange={e=>setOperation(e.target.value)}><option value="add">Add XP</option><option value="remove">Remove XP</option><option value="setlevel">Set level</option><option value="reset">Reset XP</option></NxSelect></label>{operation!=="reset"&&<label className="field">{operation==="setlevel"?"Level":"XP amount"}<input type="number" min="0" max="1000000" step="1" value={amount} onChange={e=>setAmount(e.target.value)}/></label>}<button disabled={busy||!target.length||(operation!=="reset"&&(!amount||!Number.isInteger(Number(amount))||Number(amount)<0||Number(amount)>1000000))} onClick={save}>{busy?"Applying…":"Apply adjustment"}</button>{message&&<p role="status" className={message.ok?"notice":"error"}>{message.text}</p>}</section>;
-}
+export function LevelingPage(props){return <LevelingSettings {...props}/>;}
 
 export function MemberMessagePage({moduleKey, title, ...props}) {
   return <ConfigPage {...props} moduleKey={moduleKey} spec={props.catalog.registry[moduleKey]} announcement headingCategory={moduleKey==='server_tag'?'Roles':'Announcements'} headingTitle={title}/>;

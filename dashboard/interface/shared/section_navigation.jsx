@@ -4,8 +4,8 @@ import './section_navigation.css';
 
 // Section = a dedicated directory of feature cards. Subsection = compact
 // navigation in the selected settings workspace. No config or permission keys.
-export function SectionDirectory({title,description,items,onOpen,category,dirty=false,children}){
- return <div className="nx-section-directory"><div className="pageheading"><div>{category&&<span className="eyebrow">{category}</span>}<h1>{title}</h1><p>{description}</p></div>{dirty&&<span className="nx-section-state">Unsaved changes</span>}</div>
+export function SectionDirectory({title,description,items,onOpen,category,dirty=false,children,hideHeading=false}){
+ return <div className="nx-section-directory">{!hideHeading&&<div className="pageheading"><div>{category&&<span className="eyebrow">{category}</span>}<h1>{title}</h1><p>{description}</p></div>{dirty&&<span className="nx-section-state">Unsaved changes</span>}</div>}
  <div className="nx-section-grid">{items.map(({id,title,description,icon='settings',status})=><button type="button" className="panel nx-section-card" key={id} onClick={()=>onOpen(id)} aria-label={'Configure '+title}><span className="nx-section-icon"><Lucide name={icon} size={23}/></span><span className="nx-section-copy"><strong>{title}</strong><small>{description}</small>{status&&<span className="nx-section-state">{status}</span>}</span><Lucide name="chevron-right" size={19} className="nx-section-arrow"/></button>)}</div>{children}</div>
 }
 export function SectionHeading({parent,title,description,onBack,children}){
