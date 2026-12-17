@@ -1,3 +1,4 @@
+import {newRewardRows} from '../../shared/leveling_settings.js';
 import {cardFile,sendMemberMessage} from './messaging_events_feature.js';
 import { renderGuildMessage } from '../global_addons/template_service.js';
 import { context } from '../global_addons/variable_parser.js';
@@ -15,12 +16,12 @@ export async function announceRoleReward(g,m,roleId,level) {
 }
 export async function applyRewards(g, m, level, track='message') {
   const c = await config(g.id, 'engagement_plus');
-  if (!c.enabled || !c.rewardRules) {
-    return;
-  }
+  const legacy=await config(g.id,'levels');
+  if (!c.rewardRules || !(c.enabled||legacy.rewardPolicyConfigured)) return [];
+  const granted=[];
   const reserved = await reservedDashboardRoles(g.id);
-  const all=(await q('record.list',[g.id,'level_rewards'])).rows.map(r=>({...r,track:'message'}));
-  const separate=c.voiceMode==='separate';
+  const all=newRewardRows((await q('record.list',[g.id,'level_rewards'])).rows,legacy).map(r=>({...r,track:'message'}));
+  const separate=c.enabled&&c.voiceMode==='separate';
   if(separate)all.push(...(await q('record.list',[g.id,'voice_level_rewards'])).rows.map(r=>({...r,track:'voice'})));
   const levels={message:level,voice:0};
   if(separate){
@@ -47,6 +48,7 @@ export async function applyRewards(g, m, level, track='message') {
         await audit(g.id, m.id, 'level.reward.failed', { role: rid, level });
         continue;
       }
+      granted.push(rid);
       await announceRoleReward(g,m,rid,level);
       if (!owned) {
         await q('record.create', [
@@ -69,6 +71,7 @@ export async function applyRewards(g, m, level, track='message') {
       await q('record.version_delete', [g.id, 'level_entitlement', key, owned.revision]);
     }
   }
+  return granted;
 }
 
 export async function rankExtra(i, op) {

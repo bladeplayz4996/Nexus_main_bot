@@ -1,11 +1,22 @@
 import {PermissionFlagsBits as P} from 'discord.js';
 import {tx,audit} from '../global_addons/db.js';
+import {config} from '../global_addons/config_service.js';
 import {AppError} from '../global_addons/error_logger.js';
+// Reconcile only after the XP transaction commits; a role failure cannot undo saved XP.
+export async function reconcileLevelRewards(guild,member,level) {
+ if(!member?.roles?.cache||!guild.roles?.cache)return;
+ try {
+  if(!(await config(guild.id,'levels')).enabled)return;
+  const {applyRewards}=await import('./rank_rewards.js');
+  await applyRewards(guild,member,level);
+ } catch(error){console.warn('XP reward reconciliation failed:',error.name);}
+}
 export async function addMemberLevels(guild,actor,target,amount,{transaction=tx}={}){
  if(!guild?.ownerId||actor!==guild.ownerId)throw new AppError('Only the server owner can add levels',403);
  if(!Number.isSafeInteger(amount)||amount<1||amount>100)throw new AppError('Add between 1 and 100 levels');
- if(!await guild.members.fetch({user:target,force:true}).catch(()=>null))throw new AppError('Member not found',404);
- return transaction(async query=>{
+ const targetMember=await guild.members.fetch({user:target,force:true}).catch(()=>null);
+ if(!targetMember)throw new AppError('Member not found',404);
+ const result=await transaction(async query=>{
   const before=Number((await query('xp.get',[guild.id,target])).rows[0]?.xp??0);
   const level=Math.floor(Math.sqrt(before/100)), next=level+amount;
   const xp=before+(next**2-level**2)*100;
@@ -14,6 +25,8 @@ export async function addMemberLevels(guild,actor,target,amount,{transaction=tx}
   await audit(guild.id,actor,'xp.add-level',{target,amount,before,xp},query);
   return {xp,level:next};
  });
+ await reconcileLevelRewards(guild,targetMember,result.level);
+ return result;
 }
 export function xpAdjustment(body){
  const {operation,target,amount,confirm}=body??{};
@@ -24,12 +37,15 @@ export function xpAdjustment(body){
 export async function adjustMemberXP(guild,member,access,body,{transaction=tx}={}){
  if(!access?.admin||!(member.id===guild.ownerId||member.permissions.has(P.Administrator)))throw new AppError('Administrator required',403);
  const {target,operation,delta,absolute}=xpAdjustment(body);
- if(!await guild.members.fetch({user:target,force:true}).catch(()=>null))throw new AppError('Member not found',404);
- return transaction(async query=>{
+ const targetMember=await guild.members.fetch({user:target,force:true}).catch(()=>null);
+ if(!targetMember)throw new AppError('Member not found',404);
+ const result=await transaction(async query=>{
   const before=(await query('xp.get',[guild.id,target])).rows[0]?.xp??0;
   await query('xp.adjust',[guild.id,target,delta,absolute]);
   const xp=(await query('xp.get',[guild.id,target])).rows[0]?.xp??0;
   await audit(guild.id,member.id,'xp.'+operation,{target,amount:delta,before,xp},query);
   return {xp,level:Math.floor(Math.sqrt(Number(xp)/100))};
  });
+ await reconcileLevelRewards(guild,targetMember,result.level);
+ return result;
 }

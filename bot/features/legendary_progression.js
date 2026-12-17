@@ -1,3 +1,4 @@
+import {shouldAnnounce} from '../../shared/leveling_settings.js';
 import { activityCoins } from './activity_rewards.js';
 import { systemResponse } from '../global_addons/response_style.js';
 import { queueActions } from './action_rules.js';
@@ -64,28 +65,34 @@ export async function award(g, m, channel, gain) {
       { level, xp: row.xp, channel },
       m.id + ':level:' + level + ':' + row.xp
     ).catch(() => {});
-    await applyRewards(g, m, level);
-    if (c.announce) {
-      const ch = await g.channels.fetch(c.announce);
-      if (ch?.isSendable()) {
-        await ch.send(
-          p.enabled
-            ? await renderGuildMessage(
-                p.announcement,
-                context(g, m.user, ch, { level, xp: row.xp })
-              )
-            : systemResponse(m.user.username + ' reached level ' + level + '!', {
-                tone: 'celebration',
-                title: '✦ Level up'
-              })
-        );
-      }
+    const rewards=await applyRewards(g,m,level);
+    // Retain the original single reward for guilds that have not enabled the unified reward policy.
+    if(!((p.enabled||c.rewardPolicyConfigured)&&p.rewardRules)&&c.rewardRole&&!m.roles.cache.has(c.rewardRole)&&level>=c.rewardLevel&&await roleSafeForAssignment(g,g.roles.cache.get(c.rewardRole))){
+      await m.roles.add(c.rewardRole);rewards.push(c.rewardRole);await announceRoleReward(g,m,c.rewardRole,level);
     }
-    if (c.rewardRole && !m.roles.cache.has(c.rewardRole) && level >= c.rewardLevel && await roleSafeForAssignment(g, g.roles.cache.get(c.rewardRole))) {
-      await m.roles.add(c.rewardRole);
-      await announceRoleReward(g,m,c.rewardRole,level);
-    }
+    await sendLevelAnnouncement(g,m,channel,c,p,level,row.xp,rewards);
   }
+}
+
+export async function sendLevelAnnouncement(g,m,channel,c,p,level,xp,rewards){
+  if(!shouldAnnounce(c,level,rewards))return;
+  try{
+    const mode=c.announcementMode;
+    const ch=mode==='dm'?await m.user.createDM():await g.channels.fetch(mode==='source'?channel:c.announce);
+    if(!ch?.isSendable?.())return;
+    const ctx=context(g,m.user,ch,{level,xp,'role.mention':rewards.map(id=>'<@&'+id+'>').join(', '),'role.name':rewards.map(id=>g.roles.cache.get(id)?.name||'').filter(Boolean).join(', ')});
+    const payload=mode==='legacy'&&!p.enabled?systemResponse(m.user.username+' reached level '+level+'!',{tone:'celebration',title:'✦ Level up'}):await renderGuildMessage(mode==='legacy'?p.announcement:c.announcementMessage,ctx);
+    let extra='';
+    if(mode!=='legacy'&&c.announcementShowRewards&&rewards.length){
+      const summary='Role rewards: '+rewards.map(id=>'<@&'+id+'>').join(', ');
+      if(payload.flags!==32768&&String(payload.content||'').length+summary.length+1<=2000)payload.content=[payload.content,summary].filter(Boolean).join('\n');
+      else extra=summary;
+      // Reward labels should not ping the roles.
+      payload.allowedMentions={...(payload.allowedMentions||{}),parse:(payload.allowedMentions?.parse||[]).filter(x=>x!=='roles')};
+    }
+    await ch.send(payload);
+    if(extra)await ch.send({content:extra,allowedMentions:{parse:[]}});
+  }catch(e){console.warn('Level announcement failed:',e.name);}
 }
 
 export async function voiceXP(client) {
@@ -116,7 +123,7 @@ export async function voiceXP(client) {
         (p.voiceSkipDeaf && (v.selfDeaf || v.deaf)) ||
         (p.voiceSkipMuted && (v.selfMute || v.mute)) ||
         (p.voiceSkipAfk && v.channelId === g.afkChannelId) ||
-        v.channel.members.filter((x) => !x.user.bot).size < p.voiceMinimum ||
+        v.channel.members.filter(x => !x.user.bot && (!p.voiceSkipDeaf || !(x.voice.selfDeaf || x.voice.deaf)) && (!p.voiceSkipMuted || !(x.voice.selfMute || x.voice.mute))).size < Math.max(2,p.voiceMinimum) ||
         !xpEligible(p, m, v.channelId)
       ) {
         continue;
@@ -131,7 +138,7 @@ export async function voiceXP(client) {
         );
       if (result.upsertedCount) {
         const gain=bonus(p,m,v.channelId,voiceGain(p));
-        if(gain&&p.voiceMode==='separate'){const col=getDatabase().collection('voice_xp_accounts'),filter={guild_id:g.id,user_id:m.id};await col.updateOne(filter,{$inc:{xp:gain}},{upsert:true});const xp=(await col.findOne(filter))?.xp??0;if(levelOf(xp)>levelOf(xp-gain))await applyRewards(g,m,levelOf(xp),'voice');}
+        if(gain&&p.voiceMode==='separate'){const col=getDatabase().collection('voice_xp_accounts'),filter={guild_id:g.id,user_id:m.id};await col.updateOne(filter,{$inc:{xp:gain}},{upsert:true});const xp=(await col.findOne(filter))?.xp??0;if(levelOf(xp)>levelOf(xp-gain)){const level=levelOf(xp);const rewards=await applyRewards(g,m,level,'voice');if(c.announcementMode!=='legacy')await sendLevelAnnouncement(g,m,v.channelId,c,p,level,xp,rewards);}}
         else await award(g,m,v.channelId,gain);
       }
     }
