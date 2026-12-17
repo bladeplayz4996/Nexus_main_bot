@@ -1,3 +1,4 @@
+import {importLevels} from '../../bot/features/level_import.js';
 import {loveStats} from '../../bot/features/lovecalc.js';
 import {searchSocial,youtubeSearchSnapshot,youtubeDiagnosticSnapshot} from '../../bot/features/social_providers.js';
 import {normalizeFeed} from '../../shared/social_feed_settings.js';
@@ -162,6 +163,7 @@ export function guildRoutes(client) {
   r.put('/:guildId/owner-workflows/:key',async(req,res)=>{if(!req.access.admin)throw new AppError('Administrator required',403);await saveGuildWorkflow(req.guild.id,req.params.key,req.body);res.json({saved:true});});
   r.get('/:guildId/inbox',async(req,res)=>res.json({items:await inbox(req.guild.id,req.member.id,req.access),dashboard:dashboardMessages()}));
   r.put('/:guildId/inbox/:id',async(req,res)=>{await markMail(req.guild.id,req.member.id,req.access,req.params.id,req.body.status);res.json({saved:true});});
+  r.post('/:guildId/xp-import',async(req,res)=>res.json(await importLevels(req.guild,req.member.id,req.body)));
   r.post('/:guildId/xp-adjust',async(req,res)=>res.json(await adjustMemberXP(req.guild,req.member,req.access,req.body)));
   r.get('/:guildId/love-stats',async(req,res)=>res.json(await loveStats(req.guild.id)));
   r.get('/:guildId/security-overview',async(req,res)=>res.json(await securityOverview(req.guild)));
