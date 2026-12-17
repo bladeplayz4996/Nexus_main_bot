@@ -320,6 +320,7 @@ export function validate(k, value, g) {
     throw new AppError('Twitch login and server credentials required');
   }
   if(k==='profile'&&['nameStyleColor','nameStyleColor2','nameStyleColor3','nameStyleColor4','nameStyleColor5'].some(key=>!normalizeHex(v[key]))) throw new AppError('Choose valid HEX colors for the profile');
+  if(k==='levels'&&v.announcementMode==='custom'&&!v.announce)throw new AppError('Choose an announcement channel');
   if (k === 'levels' && v.min > v.max) {
     throw new AppError('Minimum XP exceeds maximum');
   }

@@ -670,6 +670,12 @@ export async function writeRecord(g, k, d, actor, id, revision) {
     : k === 'action_rules' ? (d.steps ?? []).filter(s => ['add_role','remove_role','toggle_role'].includes(s.type)).map(s => s.role) : [];
   if (assigned.some(Boolean)) await assertUnreservedRoles(g, assigned.filter(Boolean));
   const result = await tx(async (query) => {
+    if(['level_rewards','voice_level_rewards'].includes(k)&&!id){
+      await query('guild.transaction_lock',[g.id]);
+      const rows=(await query('record.list',[g.id,k])).rows;
+      if(rows.length>=10)throw new AppError('Maximum 10 reward roles per track');
+      if(rows.some(row=>row.data.role===d.role))throw new AppError('This role already has a reward',409);
+    }
     if(k==='reason_presets'){await query('guild.transaction_lock',[g.id]);if((await query('record.list',[g.id,k])).rows.some(r=>r.id!==id&&r.data.key.toLowerCase()===d.key.toLowerCase()))throw new AppError('Preset key already exists',409);}
     if(k==='persistent_role_panels'){await query('guild.transaction_lock',[g.id]);const rows=(await query('record.list',[g.id,k])).rows;if(rows.some(r=>r.id!==id&&r.data.role===d.role))throw new AppError('Only one persistent panel per role');if(id&&rows.find(r=>r.id===id)?.data.role!==d.role)throw new AppError('Create a new panel to change its role');}
     if(k==='temporary_role_panels'){await query('guild.transaction_lock',[g.id]);if((await query('record.list',[g.id,k])).rows.some(r=>r.id!==id&&r.data.role===d.role))throw new AppError('Only one temporary role panel per role');}
