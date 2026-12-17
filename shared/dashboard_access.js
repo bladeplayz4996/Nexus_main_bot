@@ -87,7 +87,7 @@ export function routeScope(method, path, body = {}) {
     'event-logs': 'Logs', audit: 'Audit Logs', tickets: 'Ticketing', cases: 'Moderation', bans:'Moderation', evidence: 'Moderation',
     'ticket-panels': 'Ticketing', 'role-panels': 'Reaction Roles', reviews: 'Recovery & Permits',
     quarantine: 'Security Settings', backups: 'Backups & Restore', leaderboard: 'Leveling',
-    'xp-adjust':'Leveling', commands: 'Slash Commands', messages: 'Message Builder', schedule: 'Message Builder', economy: 'Member Economy & Logs'
+    'xp-adjust':'Leveling','xp-import':'Leveling', commands: 'Slash Commands', messages: 'Message Builder', schedule: 'Message Builder', economy: 'Member Economy & Logs'
   };
   return Object.hasOwn(routes, root) ? routes[root] : null;
 }
