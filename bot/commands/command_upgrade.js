@@ -1,3 +1,4 @@
+import {reconcileLevelRewards} from '../features/xp_adjustment.js';
 import {inviteLeaderboardResponse} from '../features/leaderboard_card.js';
 import {randomUUID} from 'node:crypto';
 import {PermissionFlagsBits as P} from 'discord.js';
@@ -39,13 +40,14 @@ export function cowsayContent(value){
 async function adjust(i){
  requireThat(i.user.id===i.guild.ownerId,'Only the server owner can adjust XP or levels');
  const u=i.options.getUser('user',true),amount=num(i,'amount'),type=text(i,'type'),direction=text(i,'adjust')==='remove'?-1:1;
- requireThat(await i.guild.members.fetch(u.id).catch(()=>null),'Member unavailable');
+ const targetMember=await i.guild.members.fetch(u.id).catch(()=>null);requireThat(targetMember,'Member unavailable');
  const result=await tx(async query=>{
   const before=Number((await query('xp.get',[i.guildId,u.id])).rows[0]?.xp??0),level=Math.floor(Math.sqrt(before/100));
   const delta=type==='level'?(Math.max(0,level+amount*direction)**2-level**2)*100:amount*direction;
   const xp=Math.max(0,before+delta);requireThat(Number.isSafeInteger(xp)&&xp<=100000000000000,'XP limit exceeded');
   await query('xp.adjust',[i.guildId,u.id,xp,true]);await audit(i.guildId,i.user.id,'xp.adjust.command',{target:u.id,before,xp,type,amount,direction},query);return xp;
  });
+ await reconcileLevelRewards(i.guild,targetMember,Math.floor(Math.sqrt(result/100)));
  return reply(i,'Updated '+u.username+' · '+result+' XP · level '+Math.floor(Math.sqrt(result/100)));
 }
 async function reasonEvidence(i,old){
