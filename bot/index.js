@@ -667,7 +667,7 @@ const tick = setInterval(async () => {
 // Periodic cleanup and per-server maintenance.
 // Social feed checks are separate from the five-minute housekeeping timer.
 let socialFeedBusy=false;
-setInterval(async()=>{if(socialFeedBusy||!client.isReady())return;socialFeedBusy=true;try{for(const g of client.guilds.cache.values())await safe('subscriptions',()=>subscriptionTick(g))()}finally{socialFeedBusy=false}},60000);
+setInterval(async()=>{if(socialFeedBusy||!client.isReady())return;socialFeedBusy=true;try{for(const g of client.guilds.cache.values())await safe('subscriptions',()=>subscriptionTick(g))()}finally{socialFeedBusy=false}},30000);
 let feedBusy = false;
 
 const periodic = setInterval(async () => {
